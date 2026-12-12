@@ -1,14 +1,12 @@
 package co.vimagox.ladrillo.field;
 
+import co.vimagox.abanico.test.ResolvedLook;
 import co.vimagox.ladrillo.submit.Submission;
 import javafx.scene.Cursor;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.Background;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.paint.LinearGradient;
-import javafx.scene.paint.Paint;
 import javafx.util.Duration;
 import org.junit.Test;
 import org.testfx.api.FxToolkit;
@@ -17,10 +15,8 @@ import org.testfx.util.WaitForAsyncUtils;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -34,7 +30,7 @@ import static org.junit.Assert.*;
  */
 public class LadTextFieldStyleTest {
 
-    private static final Color MODENA_ACCENT = Color.web("#0096C9");
+    private static final String MODENA_ACCENT = "#0096C9";
 
     private static <T> T fx(Callable<T> work) throws Exception {
         FxToolkit.registerPrimaryStage();
@@ -45,46 +41,9 @@ public class LadTextFieldStyleTest {
         }
     }
 
-    /** A field's two colours: its border and its inner background, as Modena's text field draws them. */
-    private static final class Look {
-        final Color border;
-        final Color inner;
-
-        Look(TextField f) {
-            Background b = f.getBackground();
-            assertNotNull("no background resolved", b);
-            assertTrue("fewer fills than Modena's text field: " + b.getFills().size(), b.getFills().size() >= 2);
-            border = last(b.getFills().get(0).getFill());
-            inner = last(b.getFills().get(b.getFills().size() - 1).getFill());
-        }
-
-        /** A plain colour, or a gradient's last stop: Modena's fills end on the colour they are derived from. */
-        private static Color last(Paint p) {
-            if (p instanceof Color) {
-                return (Color) p;
-            }
-            if (p instanceof LinearGradient) {
-                List<javafx.scene.paint.Stop> stops = ((LinearGradient) p).getStops();
-                return stops.get(stops.size() - 1).getColor();
-            }
-            throw new AssertionError("unexpected fill " + p);
-        }
-
-        String key() {
-            return hex(border) + "/" + hex(inner);
-        }
-    }
-
-    private static String hex(Color c) {
-        return String.format("#%02X%02X%02X", Math.round(c.getRed() * 255), Math.round(c.getGreen() * 255), Math.round(c.getBlue() * 255));
-    }
-
-    private static void assertColor(String what, String expected, Color actual) {
-        assertEquals(what, expected.toUpperCase(), hex(actual));
-    }
-
-    private static void assertColor(String what, Color expected, Color actual) {
-        assertEquals(what, hex(expected), hex(actual));
+    /** The look JavaFX resolved for [node] in its scene. */
+    private static ResolvedLook look(Node node) {
+        return ResolvedLook.of(node);
     }
 
     /** Every state, and a plain TextField beside them; the styles applied as in a window. */
@@ -128,10 +87,10 @@ public class LadTextFieldStyleTest {
     public void atRestItLooksLikeModenasTextField() throws Exception {
         fx(() -> {
             States s = new States();
-            Look plain = new Look(s.plain);
-            Look value = new Look(s.value);
-            assertColor("border", plain.border, value.border);
-            assertColor("inner", plain.inner, value.inner);
+            ResolvedLook plain = look(s.plain);
+            ResolvedLook value = look(s.value);
+            assertEquals("border", plain.border(), value.border());
+            assertEquals("inner", plain.fill(), value.fill());
             return null;
         });
     }
@@ -139,9 +98,9 @@ public class LadTextFieldStyleTest {
     @Test
     public void anEditHasTheAccentBorderAndAFaintTint() throws Exception {
         fx(() -> {
-            Look edited = new Look(new States().edited);
-            assertColor("border", MODENA_ACCENT, edited.border);
-            assertColor("inner", "#EEF7FB", edited.inner);
+            ResolvedLook edited = look(new States().edited);
+            assertEquals("border", MODENA_ACCENT, edited.border());
+            assertEquals("inner", "#EEF7FB", edited.fill());
             return null;
         });
     }
@@ -149,9 +108,9 @@ public class LadTextFieldStyleTest {
     @Test
     public void anErrorHasTheErrorBorderAndTint() throws Exception {
         fx(() -> {
-            Look invalid = new Look(new States().invalid);
-            assertColor("border", "#C62828", invalid.border);
-            assertColor("inner", "#FCEDED", invalid.inner);
+            ResolvedLook invalid = look(new States().invalid);
+            assertEquals("border", "#C62828", invalid.border());
+            assertEquals("inner", "#FCEDED", invalid.fill());
             return null;
         });
     }
@@ -160,9 +119,9 @@ public class LadTextFieldStyleTest {
     public void aWarningHasTheWarningBorderOnly() throws Exception {
         fx(() -> {
             States s = new States();
-            Look warning = new Look(s.warning);
-            assertColor("border", "#B26A00", warning.border);
-            assertColor("inner", new Look(s.plain).inner, warning.inner);
+            ResolvedLook warning = look(s.warning);
+            assertEquals("border", "#B26A00", warning.border());
+            assertEquals("inner", look(s.plain).fill(), warning.fill());
             return null;
         });
     }
@@ -171,9 +130,9 @@ public class LadTextFieldStyleTest {
     public void aRequestOutIsFilledAndShowsTheWaitCursor() throws Exception {
         fx(() -> {
             States s = new States();
-            Look submitting = new Look(s.submitting);
-            assertColor("inner", "#CDEAF5", submitting.inner);
-            assertNotEquals("border", hex(new Look(s.plain).border), hex(submitting.border));
+            ResolvedLook submitting = look(s.submitting);
+            assertEquals("inner", "#CDEAF5", submitting.fill());
+            assertNotEquals("border", look(s.plain).border(), submitting.border());
             assertEquals(Cursor.WAIT, s.submitting.getCursor());
             return null;
         });
@@ -183,7 +142,7 @@ public class LadTextFieldStyleTest {
     public void readOnlyIsDrawnOnTheBackgroundAndDisabledIsFaded() throws Exception {
         fx(() -> {
             States s = new States();
-            assertNotEquals("inner", hex(new Look(s.plain).inner), hex(new Look(s.readOnly).inner));
+            assertNotEquals("inner", look(s.plain).fill(), look(s.readOnly).fill());
             assertTrue("opacity " + s.disabled.getOpacity(), s.disabled.getOpacity() < 1);
             return null;
         });
@@ -193,12 +152,14 @@ public class LadTextFieldStyleTest {
     public void everyStateLooksApart() throws Exception {
         fx(() -> {
             States s = new States();
-            List<LadTextField<Double>> fields = Arrays.asList(s.value, s.edited, s.invalid, s.warning, s.submitting, s.readOnly);
-            Set<String> looks = new HashSet<>();
-            for (LadTextField<Double> f : fields) {
-                looks.add(new Look(f).key());
-            }
-            assertEquals("two states look the same: " + looks, fields.size(), looks.size());
+            Map<String, ResolvedLook> looks = new LinkedHashMap<>();
+            looks.put("value", look(s.value));
+            looks.put("edited", look(s.edited));
+            looks.put("invalid", look(s.invalid));
+            looks.put("warning", look(s.warning));
+            looks.put("submitting", look(s.submitting));
+            looks.put("readOnly", look(s.readOnly));
+            ResolvedLook.assertLooksApart(looks);
             return null;
         });
     }
@@ -207,11 +168,11 @@ public class LadTextFieldStyleTest {
     public void theLadrilloPaletteTintsInPlumAndKeepsTheErrorColour() throws Exception {
         fx(() -> {
             States s = new States(LadTextField.class.getResource("/co/vimagox/ladrillo/ladrillo.css").toExternalForm());
-            Look edited = new Look(s.edited);
-            assertColor("edited border", "#9B2C8F", edited.border);
-            assertColor("edited inner", "#F8EEF6", edited.inner);
-            assertColor("submitting inner", "#EBD2E7", new Look(s.submitting).inner);
-            assertColor("invalid border", "#C62828", new Look(s.invalid).border);
+            ResolvedLook edited = look(s.edited);
+            assertEquals("edited border", "#9B2C8F", edited.border());
+            assertEquals("edited inner", "#F8EEF6", edited.fill());
+            assertEquals("submitting inner", "#EBD2E7", look(s.submitting).fill());
+            assertEquals("invalid border", "#C62828", look(s.invalid).border());
             return null;
         });
     }
@@ -223,8 +184,8 @@ public class LadTextFieldStyleTest {
         Files.write(css.toPath(), ".lad-text-field { -lad-invalid: #123456; -lad-edited: #FAFAD2; }".getBytes(StandardCharsets.UTF_8));
         fx(() -> {
             States s = new States(css.toURI().toURL().toExternalForm());
-            assertColor("invalid border", "#123456", new Look(s.invalid).border);
-            assertColor("edited inner", "#FAFAD2", new Look(s.edited).inner);
+            assertEquals("invalid border", "#123456", look(s.invalid).border());
+            assertEquals("edited inner", "#FAFAD2", look(s.edited).fill());
             return null;
         });
     }

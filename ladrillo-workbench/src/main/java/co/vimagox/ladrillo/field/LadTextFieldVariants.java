@@ -20,6 +20,12 @@ import java.util.Arrays;
 /** LadTextField's variants: every state it has, plain and submitted, each with its inputs and outputs. */
 public final class LadTextFieldVariants implements VariantSet {
 
+    /** Ladrillo's, so another workbench that has these variants from a jar shows them in a group of that name. */
+    @Override
+    public String library() {
+        return "Ladrillo";
+    }
+
     /** What the other side does with a request, in the "Submitted" variant. */
     public enum Answer { CONFIRMS, CORRECTS_TO_HALF, NEVER_ANSWERS, FAILS }
 

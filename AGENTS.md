@@ -13,8 +13,9 @@ component is, the layers, the names) and `PLAN.md` (what comes when) before writ
 - A component is written in `ladrillo`, in its final package, with its tests; its variants and checks are in
   `ladrillo-workbench`. It is released when a person has tried it there and accepted its look; agents never accept a look
   for a person.
-- No approved pictures. Each state's look is checked from the styles JavaFX resolved (a style test per component, like
-  `LadTextFieldStyleTest`: border, fill, cursor per state, the palette, an app's override), on every JavaFX version in CI.
+- No approved pictures. Each state's look is checked from the styles JavaFX resolved (a style test per component in
+  `ladrillo-workbench`, like `LadTextFieldStyleTest`: border, fill, cursor per state, the palette, an app's override, read
+  with Abanico's `ResolvedLook`), on every JavaFX version in CI.
 - The brand book is https://claude.ai/artifact/2CHaw9751HBiv78NRQDtz9: copy its logo files, never redraw them. The brick colours
   are separate solid steps, never a gradient, and never mean success or error.
 - Commits use the GitHub no-reply email in this repository's git config.
@@ -24,6 +25,7 @@ component is, the layers, the names) and `PLAN.md` (what comes when) before writ
 - `./gradlew build` builds and tests on Java 8; `-Pladrillo.java=17|21|25` on OpenJFX, with the same
   `-Pabanico.java=...` for the included Abanico build (it defaults to 8). Abanico must be cloned beside this
   repository (`../abanico`): its libraries and Gradle plugin are included builds.
-- `ladrillo` is the library and its tests (no dependency on Abanico, even in tests); `ladrillo-workbench` holds only the
-  variants and the Abanico checks (`./gradlew :ladrillo-workbench:run` opens it). No promote step: the code is already home.
+- `ladrillo` is the library and its behaviour tests (no dependency on Abanico, even in tests); `ladrillo-workbench` holds
+  only the variants, the Abanico checks and the style tests (`./gradlew :ladrillo-workbench:run` opens it). No promote
+  step: the code is already home.
 - `brand/` holds copies of the brand book's files; `site/` is vimagox.co/ladrillo, published by CI from `main`.

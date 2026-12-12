@@ -38,8 +38,8 @@ the logo is the L of bricks).
    its final package (Ladrillo is already the library, so there is nothing to promote); the workbench holds its variants and
    checks. A component is released only when every variant passes and a person has tried it there and accepted its look.
 7. **The look is checked from styles, not pictures.** Approved pictures prove a look is unchanged, not that it is right,
-   and they differ from one machine to the next. Instead, a style test per component reads back what JavaFX resolved for
-   each state (border, fill, cursor; the palette; an app's override) and runs on every JavaFX version in CI. A person looks
+   and they differ from one machine to the next. Instead, a style test per component, in the workbench with Abanico's `ResolvedLook`,
+   reads back what JavaFX resolved for each state (border, fill, cursor; the palette; an app's override) and runs on every JavaFX version in CI. A person looks
    at the real thing: in the workbench while building, and before each release on each JavaFX version
    (`./gradlew :ladrillo-workbench:run -Pladrillo.java=8|17|21|25`). Pictures may come back for components that are drawn
    rather than styled (`ladrillo-plot`).
@@ -115,11 +115,13 @@ helpers (Abanico has its own).
    `AGENTS.md`, the workbench module wired to Abanico, and an empty site at vimagox.co/ladrillo (a second deploy key on
    vimagox.co, for this repository's CI).
 2. **0.1**: the first components, each written in `ladrillo` with its variants and checks in the workbench.
-   `LadTextField` (with `Submission`), `LadCheckBox` and `LadComboBox` are in `ladrillo`, with their style tests; their
+   `LadTextField` (with `Submission`), `LadCheckBox` and `LadComboBox` are in `ladrillo`, with their style tests in the workbench; their
    looks wait for a person.
 3. **The site**: landing page, a page per component (its variants as pictures, its API, its style classes), and the catalog.
 4. **Maven Central**: needs the `co.vimagox` namespace verified (a DNS TXT record on vimagox.co, which is on Cloudflare),
-   a signing key, and Abanico published first or at the same time.
+   a signing key, and Abanico published first or at the same time. With it, the jars carry their sources (`withSourcesJar()`,
+   for Abanico's Source tab), and the variants are published as `ladrillo-variants`, from a module of their own, so another
+   app's workbench shows Ladrillo's components in a group of their own (each variant set already names its `library()`).
 5. **0.2 to 0.4**, then `ladrillo-plot`.
 
 ## Questions
