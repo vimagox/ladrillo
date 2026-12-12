@@ -27,7 +27,7 @@ the logo is the L of bricks).
    chevron, check, pencil, pin, close) as `SVGPath`s. No JavaFX internals: the few calls that moved between 8 and 9 go
    through one class.
 2. **Names with the `Lad` prefix**, as Swing's `J`: `LadTextField`, `LadSearchField`, `LadSegmentedControl`. A field extends
-   its JavaFX control and never breaks what the parent promises. Packages by kind (`co.vimagox.ladrillo.field`, `.submit`,
+   its JavaFX control and never breaks what the parent promises. Packages by kind (`co.vimagox.ladrillo.field`, `.submit`, `.search`,
    `.pane`, `.overlay`, `.tree`, `.motion`, `.window`). The needs below keep their short names; each gets the prefix.
 3. **Styled with CSS only, themable.** Each component brings its stylesheet (`getUserAgentStylesheet()`), with style classes
    and pseudo-classes documented. Colours are looked up from Modena's `-fx-accent`, `-fx-base` and `-fx-background`, so a
@@ -68,9 +68,14 @@ The needs, by the release they would go into:
     row of Modena's toggle buttons, as JavaFX has no segmented control.
   - `LadSpinner`: a value stepped or typed, with a choice of what happens to a value between steps (built;
     `design/spinner.md`).
-- `SearchField`: a `LadTextField` that reads as search, with a clear button, Escape to clear,
-  and matching that ignores case, spaces and underscores.
-- `TreeFilter`: filters a `TreeView` by text, keeping the ancestors of every match and opening them.
+- **Search** (a category of its own, package `.search`; `design/search.md`, designed):
+  - `TextMatch`: what a match is, shared by every search on a screen: every word in any order, case aside, and
+    optionally spaces, underscores and hyphens aside.
+  - `LadSearchField`: a `LadTextField` that reads as search, with a clear button, Escape to clear and a focus key for its
+    part of the window; `SearchResults`, attached to it, lists matches under it, previewed by the keys and taken with Enter.
+  - `TreeFilter`: filters a `TreeView` by text, keeping the ancestors of every match and opening them, and gives the tree
+    back as it was.
+  - `SearchHighlight`: marks the matches on a page, scrolls to the current one and opens the section around it.
 - `InlineEdit`: text edited in place, with a pencil on hover; Enter keeps the edit, Escape drops it.
 - `SteadyDigits`: a number whose digits don't move as it changes (a live reading).
 - `InfoLabel`: one line that never wraps, with the whole text in a tooltip when it is cut.

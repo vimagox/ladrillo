@@ -59,7 +59,7 @@ fields, which know nothing of it.
   `TextField` must still be right.
 - What is not a control (a model, a helper) carries the prefix only where it would clash or be unclear: `Submission<T>`,
   `Validator<T>`, `LadField<T>`.
-- Packages by kind: `co.vimagox.ladrillo.field`, `.submit`, `.pane`, `.overlay`, `.tree`, `.motion`, `.window`; the form in
+- Packages by kind: `co.vimagox.ladrillo.field`, `.submit`, `.search`, `.pane`, `.overlay`, `.tree`, `.motion`, `.window`; the form in
   `co.vimagox.ladrillo.form`.
 
 ## What a field treats as first class
