@@ -1,0 +1,99 @@
+# The first component: a field that submits
+
+A proposal, to be reviewed before anything is built. It is designed from needs and a behaviour report (what the fields of
+another app do, in words; no code of theirs was read to write this), not from any code.
+
+## The need
+
+Some values on a screen are not the app's to change: they belong to something that answers later (a device, a server, a
+slow model). A person's edit is then a request. The field has to:
+
+- send the new value and show, at once, that it is waiting for the answer;
+- take no second edit while it waits, without losing the keyboard focus;
+- show what the other side answers, whether it is what was asked for, something else (it corrected the value), or a
+  change nobody asked for (a background refresh);
+- go back to the last answered value when no answer comes in time;
+- accept the answer from any thread, and also while the request is still being sent (a handler that answers at once).
+
+The states the field supports are those of the original family, kept as they are:
+
+| State | When | What the field shows |
+|---|---|---|
+| idle | nothing is pending | the last answered value; ready for input |
+| submitting | a request is out, the timer runs | the asked-for value, the busy look, input refused, focus kept |
+| updating | an answer arrived (asked for or not) | the answered value, at once; then idle |
+| reverting | the timer ran out | the last answered value again; then idle |
+
+`updating` and `reverting` last no time: in Ladrillo they are events with a reason (`CONFIRMED`, `CORRECTED`, `UPDATED`,
+`TIMED_OUT`), so an app or a cue can react to them, and the observable state is `IDLE` or `SUBMITTING`. Besides those, a
+text field has its edit marks: **edited** (the text differs from the answered value and parses) and **invalid** (it does
+not parse or does not pass the checks), with a message.
+
+## Is it missing from JavaFX?
+
+From JavaFX 8u40 to 25, `TextFormatter` gives a text field a typed value apart from its text: the value is committed on
+Enter and on focus loss, Escape puts the text back, and a filter can refuse keystrokes. That is the editing half, and
+Ladrillo uses it rather than redoing it. Nothing in JavaFX has the other half: a value that is asked for and answered,
+a pending state, a timeout, a revert, or a way to tell a request from an answer. Every app that talks to a device or a
+server writes that again, usually once per control. That is what the field adds (the claims about `TextFormatter` become
+checks in the workbench, run on 8 and on 25, before the design relies on them).
+
+What it spares an app: the state machine and its timer, double submits, the race of an answer that arrives during the send,
+the busy look and the input gate, the revert, and keeping several controls consistent with each other.
+
+## The design
+
+**One model, many controls.** The report counts the same four-state machine written seven times, one per control, with
+the copies drifting apart (some block a second edit, some don't; one overwrites the text being typed, one drops the
+update). Ladrillo writes it once, as a model with no UI, and each control only adapts to it:
+
+- `Submission<T>`, the model: the answered value, the pending value, the state, the timeout (5 s by default, per
+  instance), the handler that sends a request, and the events. `submit(value)` sends; `answer(value)` is the other side
+  speaking (any thread: on the UI thread it runs at once, so a handler may answer inside the send; elsewhere it hops). Every
+  `answer` counts, also the same value twice. The timer stops on every settle, and `cancel()` stops it for good, so a
+  forgotten field is not kept alive by its timer.
+- `LadTextField<T>`, the first control: a `TextField` with a `TextFormatter<T>` (a strict `StringConverter<T>`). With no
+  submission it is a plain field; with one attached (`setSubmission(...)`), its committed value goes to the `Submission<T>`.
+  Then a check box, a choice and toggle buttons follow, each attaching the same model through the same glue (0.1 or 0.1.x,
+  decided after the first one is through the workbench). See `direction.md` for the layers.
+
+**Decisions the report showed were needed** (each one is a fix of something the report calls inconsistent or surprising):
+
+1. **Input is refused the same way in every control while submitting**: keyboard and mouse, popups included; the focus
+   stays. Code that sets the control's value while submitting is ignored there too.
+2. **An answer while the person is typing does not lose the typing**: the answered value is taken, the text is left alone,
+   and the edit is now measured against the new value (Escape shows it). Proposed; the alternative is to overwrite.
+3. **Nothing is changed silently.** Out of range is invalid, with a message ("at most 5"), not clamped. A request made by
+   code (a bound that moved, a list that changed) uses `submit` like the person's, and the app decides when to make one.
+4. **Checks run on what was typed**, before any conversion: one function that returns a message or nothing. Empty text is
+   either a value (`null`) or invalid with a message, as the converter says.
+5. **The answered value is kept as answered**, not as parsed back from its formatted text, so a value with more digits than
+   the pattern shows is never re-sent rounded by a stray key press.
+6. **Units and scaling are the converter's**, not the field's: a number field with its unit (`NumberField` of the plan) is
+   a converter and a field, and the scaling between what is shown and what is sent is a mapping the app gives.
+7. **Cues are pseudo-classes**, for CSS only: `:submitting`, `:edited`, `:invalid`, `:read-only`, colours from Modena
+   (the busy look from `-fx-accent`). A short `:timed-out` cue after a revert is proposed, to try in the variants.
+
+**Left out**, as one app's: the description of a field as data for tooling, a unit catalogue, the record of user actions,
+scripted input with its result (a test helper; Abanico has its own), the outside busy source, the mirror of the busy state
+into a flag (an app binds `submission.stateProperty()`), the lock look, and the extra disable flag.
+
+## The variants (in the workbench)
+
+1. Every look side by side: idle, edited, invalid with its message, submitting, read-only, disabled.
+2. A handler that answers at once with what was asked; one that answers with something else (corrected); one that never
+   answers (timed out, reverted).
+3. Answers from outside: a refresh while idle, and one while the person is typing.
+4. Checks and messages: a range, a pattern, empty text.
+5. A number with a unit, and hexadecimal, as converters.
+6. The Ladrillo palette on, beside Modena.
+
+The checks: every path ends idle; a second edit while submitting does nothing; an answer during the send; the same answer
+twice; a timeout; `cancel()` lets the field be collected; the `TextFormatter` claims above, on Java 8 and 25.
+
+## Names
+
+Decided in `direction.md`: the `Lad` prefix, the field extends its JavaFX control (`LadTextField extends TextField`), the
+model is `Submission<T>` in `co.vimagox.ladrillo.submit`. A submitting text field is a `LadTextField` with a submission,
+not a class of its own. Other words considered for the model: *confirm* (reads as a dialog), *sync* (two-way replication),
+*remote* (says where, not what), *ack* (jargon).

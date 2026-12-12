@@ -14,15 +14,21 @@ the logo is the L of bricks).
 - Java 8 bytecode (`--release 8`), tested on Java 8 (JavaFX bundled with the JDK) and on 17, 21 and 25 (OpenJFX), as Abanico is.
   `-Pladrillo.java` picks the JDK.
 - Site at vimagox.co/ladrillo, built and published by CI the way vimagox.co/abanico is.
+- **Default look**: Modena's colours (`-fx-accent`, `-fx-base`, `-fx-background`), so a component fits any app; the Ladrillo
+  palette (`-ladrillo-*`) is an optional theme that the site and the demos turn on.
+- The points of "The shape of the library", below.
+- **The direction**: `design/direction.md`: why Ladrillo exists, its three layers (fields; plain or submitted values;
+  forms from a schema in `ladrillo-form`), what a field treats as first class, hooks rather than a language, no FXML.
 
-## Proposed (to confirm)
+## The shape of the library (decided)
 
 1. **No runtime dependencies but JavaFX.** Icon libraries such as Ikonli have no version that works on both JavaFX 8 and
    OpenJFX 11+, so an app would have to pick the right one. Ladrillo draws the dozen glyphs it needs (magnifier, clear,
    chevron, check, pencil, pin, close) as `SVGPath`s. No JavaFX internals: the few calls that moved between 8 and 9 go
    through one class.
-2. **Names without a prefix**: `SearchField`, `SegmentedControl`, `InlineEdit`, in packages by kind (`co.vimagox.ladrillo.field`,
-   `.pane`, `.overlay`, `.tree`, `.motion`, `.window`).
+2. **Names with the `Lad` prefix**, as Swing's `J`: `LadTextField`, `LadSearchField`, `LadSegmentedControl`. A field extends
+   its JavaFX control and never breaks what the parent promises. Packages by kind (`co.vimagox.ladrillo.field`, `.submit`,
+   `.pane`, `.overlay`, `.tree`, `.motion`, `.window`). The needs below keep their short names; each gets the prefix.
 3. **Styled with CSS only, themable.** Each component brings its stylesheet (`getUserAgentStylesheet()`), with style classes
    and pseudo-classes documented. Colours are looked up from Modena's `-fx-accent`, `-fx-base` and `-fx-background`, so a
    component fits any app; the Ladrillo palette (`-ladrillo-*`) is an optional theme the site and the demos use.
@@ -105,6 +111,9 @@ helpers (Abanico has its own).
 
 ## Questions
 
-- The default look: Modena colours, with the Ladrillo palette as an option (proposed), or the Ladrillo palette by default?
-- Is 0.1 the right first set, and is anything missing from the candidates (something your apps keep rebuilding)?
-- Abanico to Maven Central before Ladrillo's phase 4, or both at once?
+- The direction (`design/direction.md`): agreed as written?
+- The first schema: what a field description must hold, gathered from a real app (`design/briefs/metadata-needs.md`,
+  the result in `design/metadata-needs.md`).
+- The first field: `LadTextField`, plain and submitted (`design/submitting-field.md`). An answer that comes while the
+  person is typing: keep the typing (proposed) or overwrite it?
+- Is 0.1 the right first set, given the fields and the form?
