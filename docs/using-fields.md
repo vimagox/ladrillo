@@ -221,6 +221,8 @@ LadSpinner<String> size = LadSpinner.of(Steps.items(Arrays.asList("Small", "Medi
   when the focus leaves (`commitPolicy`), on every JavaFX version.
 - **A step is a commit.** Up and Down (and the arrows) take one step, Page Up and Page Down ten; holding an arrow repeats.
   The steps stop at their ends unless you `setWrapAround(true)`. A step from text not yet taken takes the text first.
+- **The arrows** are stacked, as in a `Spinner`. `setArrows(LadSpinner.Arrows.SIDE_BY_SIDE)` puts them next to each
+  other, each as tall as the field, so they are easier to hit.
 - **Out of range is invalid**, with a message ("From 1 to 99"), and the value stays: it is never pulled in.
 - **A value between steps** follows `fit`: kept (`Fit.ANY`, the default, as a `Spinner` does), rounded to the nearest step
   when typed (`Fit.NEAREST`: 0.37 in steps of 0.1 becomes 0.40), or refused (`Fit.EXACT`: "Not a step: 0.30 or 0.40").
@@ -282,7 +284,7 @@ public class CopiesSpinner extends LadSpinner<Integer> {
 ## The look
 
 At rest, each field looks exactly like its Modena control (a segmented control like Modena's toggle buttons, a spinner
-like Modena's spinner with its arrows side by side, each as tall as the field). Each state
+like Modena's spinner). Each state
 has its own look, through pseudo-classes (only a text field and a spinner have `:edited` and `:read-only`; a check box shows its states
 on its box, a segmented control on its segments):
 

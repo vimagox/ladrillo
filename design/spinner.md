@@ -52,9 +52,11 @@ What a `LadSpinner` spares an app:
 
 `LadSpinner<T> extends Control implements LadField<T>`. It cannot extend `Spinner`: `Spinner.valueProperty()` is final and
 returns a read-only property, which `LadField<T>` cannot override. It keeps the `spinner` style class and Modena's look:
-an editor and two arrow buttons side by side on its right, down then up, in Modena's `arrows-on-right-horizontal` layout.
-Each arrow is as tall as the field and at least 24 px wide, so it is easy to hit; Modena's default layout stacks them,
-each half the field's height (13 px), under what a target should be. Modena's other layouts are not drawn.
+an editor and two arrow buttons on its right. `arrows` says how they sit: `STACKED`, one above the other, each half
+the field's height (the default, Modena's spinner), or `SIDE_BY_SIDE`, down then up, each as tall as the field and easier
+to hit (Modena's `arrows-on-right-horizontal`). Either way the spinner is as wide as a `Spinner`: the arrows take their
+room from the editor. Modena's other layouts (arrows on the left, split around the editor) are not offered; more looks
+can come later, with themes.
 
 ```java
 LadSpinner<Integer> size  = LadSpinner.forInteger(8, 72);

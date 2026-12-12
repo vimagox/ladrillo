@@ -64,7 +64,6 @@ public class LadSpinnerStyleTest {
 
         States(String... stylesheets) {
             plain.setEditable(true);
-            plain.getStyleClass().add("arrows-on-right-horizontal");
             edited.getEditor().setText("7");
             invalid.setValue(42);
             warning.validate("high", Validators.rule(v -> v < 3, Message.warning("3 or more")));
@@ -109,17 +108,35 @@ public class LadSpinnerStyleTest {
     }
 
     @Test
-    public void theArrowsAreSideBySideAndBigEnoughToHit() throws Exception {
+    public void bothArrowLayoutsAreModenas() throws Exception {
         fx(() -> {
-            States s = new States();
-            Node up = s.value.lookup(".increment-arrow-button");
-            Node down = s.value.lookup(".decrement-arrow-button");
-            for (Node arrow : new Node[]{up, down}) {
-                assertTrue("width " + arrow.getLayoutBounds().getWidth(), arrow.getLayoutBounds().getWidth() >= 24);
-                assertEquals("as tall as the field", s.value.getHeight(), arrow.getLayoutBounds().getHeight(), 0.01);
+            for (boolean sideBySide : new boolean[]{false, true}) {
+                Spinner<Integer> plain = new Spinner<>(0, 10, 3);
+                plain.setEditable(true);
+                LadSpinner<Integer> lad = LadSpinner.forInteger(0, 10);
+                lad.setValue(3);
+                if (sideBySide) {
+                    plain.getStyleClass().add("arrows-on-right-horizontal");
+                    lad.setArrows(LadSpinner.Arrows.SIDE_BY_SIDE);
+                }
+                VBox root = new VBox(plain, lad);
+                new Scene(root, 300, 200);
+                root.applyCss();
+                root.layout();
+                String layout = sideBySide ? "side by side: " : "stacked: ";
+                assertEquals(layout + "width", plain.getWidth(), lad.getWidth(), 0.01);
+                assertEquals(layout + "height", plain.getHeight(), lad.getHeight(), 0.01);
+                for (String arrow : new String[]{".increment-arrow-button", ".decrement-arrow-button"}) {
+                    Node p = plain.lookup(arrow);
+                    Node l = lad.lookup(arrow);
+                    assertEquals(layout + arrow + " x", p.getLayoutX(), l.getLayoutX(), 0.01);
+                    assertEquals(layout + arrow + " y", p.getLayoutY(), l.getLayoutY(), 0.01);
+                    assertEquals(layout + arrow + " width", p.getLayoutBounds().getWidth(), l.getLayoutBounds().getWidth(), 0.01);
+                    assertEquals(layout + arrow + " height", p.getLayoutBounds().getHeight(), l.getLayoutBounds().getHeight(), 0.01);
+                    assertEquals(layout + arrow, String.valueOf(look(p).fills()), String.valueOf(look(l).fills()));
+                }
+                assertEquals(layout + "the style class", sideBySide, lad.getStyleClass().contains("arrows-on-right-horizontal"));
             }
-            assertTrue("down, then up", down.getLayoutX() < up.getLayoutX());
-            assertTrue("on the right of the editor", down.getLayoutX() >= s.value.getEditor().getLayoutBounds().getWidth());
             return null;
         });
     }

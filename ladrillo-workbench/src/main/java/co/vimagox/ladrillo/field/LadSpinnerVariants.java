@@ -58,7 +58,6 @@ public final class LadSpinnerVariants implements VariantSet {
         spinner.variantWith("Between steps", ctx -> {
             Spinner<Double> plain = new Spinner<>(0.0, 1.0, 0.0, 0.1);
             plain.setEditable(true);
-            plain.getStyleClass().add("arrows-on-right-horizontal");
             LadSpinner<Double> any = tenths(LadSpinner.Fit.ANY);
             LadSpinner<Double> nearest = tenths(LadSpinner.Fit.NEAREST);
             LadSpinner<Double> exact = tenths(LadSpinner.Fit.EXACT);
@@ -72,6 +71,20 @@ public final class LadSpinnerVariants implements VariantSet {
                 + "makes it 0.40, EXACT refuses it with its message. Then type 5: JavaFX's spinner pulls it in to 1; every "
                 + "LadSpinner keeps its value and says 5 is out of range. Leave a field with Tab instead of Enter, on each "
                 + "JavaFX version: the LadSpinners take the text the same way. The values are outputs.");
+
+        spinner.variantWith("Arrows", ctx -> {
+            Spinner<Integer> plainStacked = new Spinner<>(0, 10, 3);
+            Spinner<Integer> plainSide = new Spinner<>(0, 10, 3);
+            plainSide.getStyleClass().add("arrows-on-right-horizontal");
+            LadSpinner<Integer> stacked = count(3);
+            LadSpinner<Integer> sideBySide = count(3);
+            sideBySide.setArrows(LadSpinner.Arrows.SIDE_BY_SIDE);
+            LadSpinner<Integer> chosen = count(3);
+            chosen.arrowsProperty().bind(ctx.choice("Arrows", LadSpinner.Arrows.STACKED));
+            return grid(new Object[][]{{"Modena's, stacked", plainStacked}, {"Stacked (the default)", stacked},
+                    {"Modena's, side by side", plainSide}, {"Side by side", sideBySide}, {"Chosen above", chosen}});
+        }).description("The two ways the arrows sit, each beside Modena's spinner drawn the same way: stacked, each half the "
+                + "field's height (the default), or side by side, each as tall as the field and easier to hit.");
 
         spinner.variantWith("Steps that change", ctx -> {
             LadSegmentedControl<Month> month = LadSegmentedControl.of(Month.JANUARY, Month.JANUARY, Month.FEBRUARY, Month.APRIL);
@@ -137,7 +150,6 @@ public final class LadSpinnerVariants implements VariantSet {
     private static Node states() {
         Spinner<Integer> plain = new Spinner<>(0, 10, 3);
         plain.setEditable(true);
-        plain.getStyleClass().add("arrows-on-right-horizontal");
         LadSpinner<Integer> value = count(3);
         LadSpinner<Integer> edited = count(3);
         edited.getEditor().setText("7");
