@@ -1,0 +1,74 @@
+/* Ladrillo's buttons: Modena's look, with kinds made from Modena's own colours. Busy is not disabled: not faded. */
+
+.lad-button,
+.lad-toggle-button {
+    -lad-danger: #C62828;
+    -lad-attention: -fx-accent;
+}
+
+/* the main action: the default button's colour */
+.lad-button.primary,
+.lad-toggle-button.primary {
+    -fx-base: -fx-default-button;
+}
+
+/* an action that destroys something: Modena works out the text colour from the base */
+.lad-button.destructive,
+.lad-toggle-button.destructive {
+    -fx-base: -lad-danger;
+}
+
+/* flat until pointed at */
+.lad-button.quiet,
+.lad-toggle-button.quiet {
+    -fx-background-color: transparent;
+}
+
+.lad-button.quiet:hover,
+.lad-button.quiet:focused,
+.lad-toggle-button.quiet:hover,
+.lad-toggle-button.quiet:focused,
+.lad-toggle-button.quiet:selected {
+    -fx-background-color: -fx-shadow-highlight-color, -fx-outer-border, -fx-inner-border, -fx-body-color;
+}
+
+/* a link in the text: the accent, darker than Modena's hyperlink so it reads at 4.5:1 */
+.lad-button.link,
+.lad-toggle-button.link {
+    -fx-background-color: transparent;
+    -fx-text-fill: derive(-fx-accent, -30%);
+    -fx-padding: 0.166667em 0.25em;
+    -fx-cursor: hand;
+}
+
+.lad-button.link:hover,
+.lad-toggle-button.link:hover {
+    -fx-underline: true;
+}
+
+.lad-button.link:focused,
+.lad-toggle-button.link:focused {
+    -fx-background-color: -fx-focus-color, -fx-background;
+    -fx-background-insets: -1, 0;
+    -fx-background-radius: 2, 1;
+}
+
+/* an icon-only button: square */
+.lad-button.icon-only,
+.lad-toggle-button.icon-only {
+    -fx-padding: 0.4em;
+}
+
+.lad-button > .attention-dot,
+.lad-toggle-button > .attention-dot {
+    -fx-fill: -lad-attention;
+}
+
+.lad-button > .busy-spinner {
+    -fx-pref-width: 1em;
+    -fx-pref-height: 1em;
+}
+
+.lad-button:busy {
+    -fx-cursor: wait;
+}
