@@ -1,5 +1,6 @@
 package co.vimagox.ladrillo.field;
 
+import co.vimagox.ladrillo.Words;
 import javafx.beans.Observable;
 import javafx.beans.value.ObservableValue;
 
@@ -21,16 +22,20 @@ public final class Validators {
 
     /** Not empty. */
     public static <T> Validator<T> required() {
-        return required("Required");
+        return v -> isEmpty(v) ? Message.error(Words.get("field.required")) : null;
+    }
+
+    private static boolean isEmpty(Object v) {
+        return v == null || (v instanceof String && ((String) v).trim().isEmpty());
     }
 
     public static <T> Validator<T> required(String message) {
-        return v -> v == null || (v instanceof String && ((String) v).trim().isEmpty()) ? Message.error(message) : null;
+        return v -> isEmpty(v) ? Message.error(message) : null;
     }
 
     /** At least {@code min}. */
     public static <T extends Number> Validator<T> atLeast(Number min) {
-        return atLeast(constant(min), b -> "At least " + tidy(b));
+        return atLeast(constant(min), b -> Words.get("field.atLeast", tidy(b)));
     }
 
     /** At least a bound that may change (another field's value, a value from the other side): {@code null} means none. */
@@ -40,7 +45,7 @@ public final class Validators {
 
     /** At most {@code max}. */
     public static <T extends Number> Validator<T> atMost(Number max) {
-        return atMost(constant(max), b -> "At most " + tidy(b));
+        return atMost(constant(max), b -> Words.get("field.atMost", tidy(b)));
     }
 
     /** At most a bound that may change; {@code null} means none. */

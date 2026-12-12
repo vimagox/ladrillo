@@ -1,5 +1,6 @@
 package co.vimagox.ladrillo.field;
 
+import co.vimagox.ladrillo.Words;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.beans.InvalidationListener;
@@ -130,9 +131,9 @@ public class LadSpinner<T> extends Control implements LadField<T> {
         });
         setFocusTraversable(false);                          // the editor is: it is the spinner's stop for Tab
 
-        editor.getValidators().put("range", rangeCheck((first, last) -> "From " + first + " to " + last));
-        editor.getValidators().put("step", stepCheck((below, above) -> "Not a step: " + below + " or " + above,
-                "Not one of the choices"));
+        editor.getValidators().put("range", rangeCheck((first, last) -> Words.get("spinner.range", first, last)));
+        editor.getValidators().put("step", stepCheck((below, above) -> Words.get("spinner.step", below, above),
+                null));
 
         this.steps.addListener((o, was, now) -> {
             Objects.requireNonNull(now, "steps");
@@ -439,7 +440,7 @@ public class LadSpinner<T> extends Control implements LadField<T> {
     /**
      * The step check, as {@code "step"} holds it: under {@link Fit#EXACT}, a value in range that is not a step says
      * {@code between} (of the steps below and above it, as shown), or {@code notAChoice} for steps that cannot measure
-     * distance.
+     * distance ({@code null}: Ladrillo's words for it).
      */
     public Validator<T> stepCheck(BiFunction<String, String, String> between, String notAChoice) {
         return v -> {
@@ -448,12 +449,12 @@ public class LadSpinner<T> extends Control implements LadField<T> {
                 return null;
             }
             if (s.nearest(v) == null) {
-                return Message.error(notAChoice);
+                return Message.error(notAChoice != null ? notAChoice : Words.get("field.notAChoiceShort"));
             }
             T below = s.step(v, -1);
             T above = s.step(v, 1);
             if (below == null || above == null) {
-                return Message.error(notAChoice);
+                return Message.error(notAChoice != null ? notAChoice : Words.get("field.notAChoiceShort"));
             }
             return Message.error(between.apply(text(below), text(above)));
         };
@@ -477,7 +478,7 @@ public class LadSpinner<T> extends Control implements LadField<T> {
                     }
                     at = steps.step(at, 1);
                 }
-                throw new IllegalArgumentException("Not one of the choices");
+                throw new IllegalArgumentException(Words.get("field.notAChoiceShort"));
             }
         };
     }

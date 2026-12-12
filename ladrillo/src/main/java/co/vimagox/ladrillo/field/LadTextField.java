@@ -1,5 +1,6 @@
 package co.vimagox.ladrillo.field;
 
+import co.vimagox.ladrillo.Words;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ReadOnlyBooleanProperty;
@@ -310,7 +311,7 @@ public class LadTextField<T> extends TextField implements LadField<T> {
             } catch (RuntimeException e) {
                 isEdited = true;
                 String m = e.getMessage();
-                found.add(Message.error(m == null || m.isEmpty() ? "Not a valid value" : m));
+                found.add(Message.error(m == null || m.isEmpty() ? Words.get("field.notAValue") : m));
             }
         }
         support.show(found, isEdited, isPending, !isEditable());

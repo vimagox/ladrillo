@@ -14,6 +14,8 @@ the logo is the L of bricks).
 - Java 8 bytecode (`--release 8`), tested on Java 8 (JavaFX bundled with the JDK) and on 17, 21 and 25 (OpenJFX), as Abanico is.
   `-Pladrillo.java` picks the JDK.
 - Site at vimagox.co/ladrillo, built and published by CI the way vimagox.co/abanico is.
+- **Words**: every word a component writes itself comes from `Words`, in English and Spanish, with an app's words first
+  (`design/words.md`); an English app writes nothing.
 - **Default look**: Modena's colours (`-fx-accent`, `-fx-base`, `-fx-background`), so a component fits any app; the Ladrillo
   palette (`-ladrillo-*`) is an optional theme that the site and the demos turn on.
 - The points of "The shape of the library", below.

@@ -623,4 +623,22 @@ public class LadTextFieldTest {
             return null;
         });
     }
+
+    @Test
+    public void rightToLeftTheUnitIsAtTheLeft() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = LadTextField.forDecimal("0.0##", "kg");
+            f.setValue(2.5);
+            f.setNodeOrientation(javafx.geometry.NodeOrientation.RIGHT_TO_LEFT);
+            laidOut(f);
+            f.getParent().layout();
+            javafx.geometry.Bounds unit = f.unitNode().localToScene(f.unitNode().getLayoutBounds());
+            javafx.geometry.Bounds box = f.localToScene(f.getLayoutBounds());
+            javafx.scene.Node text = f.lookup(".text");
+            javafx.geometry.Bounds number = text.localToScene(text.getLayoutBounds());
+            assertTrue("in the left half: " + unit + " of " + box, unit.getMaxX() < box.getMinX() + box.getWidth() / 2);
+            assertTrue("left of the number: " + unit + ", " + number, unit.getMaxX() <= number.getMinX());
+            return null;
+        });
+    }
 }

@@ -1,5 +1,6 @@
 package co.vimagox.ladrillo.field;
 
+import co.vimagox.ladrillo.Words;
 import javafx.beans.InvalidationListener;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ObjectProperty;
@@ -244,7 +245,7 @@ public class LadCheckBox<T> extends CheckBox implements LadField<T> {
         T v = isPending && hasPendingValue ? pendingValue : getValue();
         List<Message> found = new ArrayList<>();
         if (v != null && !Objects.equals(v, onValue) && !Objects.equals(v, offValue)) {
-            found.add(Message.error("Neither of the two values: " + v));
+            found.add(Message.error(Words.get("field.neitherValue", v)));
         }
         support.check(v, found);
         support.show(found, false, isPending, false);

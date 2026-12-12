@@ -1,5 +1,6 @@
 package co.vimagox.ladrillo.field;
 
+import co.vimagox.ladrillo.Words;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ReadOnlyBooleanProperty;
@@ -324,7 +325,7 @@ public class LadSegmentedControl<T> extends Control implements LadField<T> {
         T v = isPending && hasPendingValue ? pendingValue : getValue();
         List<Message> found = new ArrayList<>();
         if (v != null && (getItems() == null || !getItems().contains(v))) {
-            found.add(Message.error("Not one of the choices: " + text(v)));
+            found.add(Message.error(Words.get("field.notAChoice", text(v))));
         }
         support.check(v, found);
         support.show(found, false, isPending, false);

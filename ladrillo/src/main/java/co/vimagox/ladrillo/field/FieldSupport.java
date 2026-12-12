@@ -1,5 +1,6 @@
 package co.vimagox.ladrillo.field;
 
+import co.vimagox.ladrillo.Words;
 import javafx.beans.InvalidationListener;
 import javafx.beans.Observable;
 import javafx.beans.property.ObjectProperty;
@@ -154,7 +155,7 @@ final class FieldSupport<T> {
         if (u.isEmpty()) {
             return label.get();
         }
-        return label.get() == null || label.get().isEmpty() ? u : label.get() + ", " + u;
+        return label.get() == null || label.get().isEmpty() ? u : Words.get("field.labelAndUnit", label.get(), u);
     }
 
     /** The messages in the tooltip and the accessible help, the label as the accessible text: the app's own wherever it set them. */

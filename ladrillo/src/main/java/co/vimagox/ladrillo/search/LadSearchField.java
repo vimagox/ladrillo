@@ -1,5 +1,6 @@
 package co.vimagox.ladrillo.search;
 
+import co.vimagox.ladrillo.Words;
 import co.vimagox.ladrillo.field.Converters;
 import co.vimagox.ladrillo.field.LadTextField;
 import javafx.animation.PauseTransition;
@@ -63,7 +64,7 @@ public class LadSearchField extends LadTextField<String> {
     public LadSearchField(String text) {
         super(Converters.text(), text == null ? "" : text);
         getStyleClass().add("lad-search-field");
-        setPromptText("Search");
+        setPromptText(Words.get("search.prompt"));
 
         magnifier.setContent(MAGNIFIER);
         magnifier.getStyleClass().add("search-glyph");
@@ -87,7 +88,7 @@ public class LadSearchField extends LadTextField<String> {
         clear.setManaged(false);
         clear.setCursor(Cursor.DEFAULT);
         clear.setAccessibleRole(AccessibleRole.BUTTON);
-        clear.setAccessibleText("Clear");
+        clear.setAccessibleText(Words.get("search.clear"));
         clear.visibleProperty().bind(textProperty().isNotEmpty().and(editableProperty()).and(disabledProperty().not()));
         // the field's own mouse handling (caret, selection) never sees a press on the button
         EventHandler<MouseEvent> swallow = MouseEvent::consume;

@@ -243,4 +243,18 @@ public class LadSearchFieldTest {
     private static boolean isMac() {
         return System.getProperty("os.name").toLowerCase().contains("mac");
     }
+
+    @Test
+    public void rightToLeftTheGlyphsSwapSides() throws Exception {
+        fx(() -> {
+            LadSearchField f = new LadSearchField("max");
+            f.setNodeOrientation(javafx.geometry.NodeOrientation.RIGHT_TO_LEFT);
+            inScene(f);
+            javafx.geometry.Bounds box = f.localToScene(f.getLayoutBounds());
+            double middle = box.getMinX() + box.getWidth() / 2;
+            assertTrue("the magnifier at the right", f.magnifier().localToScene(f.magnifier().getLayoutBounds()).getMinX() > middle);
+            assertTrue("the clear button at the left", f.clearButton().localToScene(f.clearButton().getLayoutBounds()).getMaxX() < middle);
+            return null;
+        });
+    }
 }
