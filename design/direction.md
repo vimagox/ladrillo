@@ -67,7 +67,11 @@ Every field implements one contract, `LadField<T>`, so a form, a test or an agen
 entry below is a JavaFX property (bindable, observable) or a plain function, never a string to be interpreted.
 
 **The value**
-- `value`: the typed value (`T`), and `null` when empty, if the field allows empty.
+- `value`: the typed value (`T`), and `null` when empty, if the field allows empty. A field does not say which Java types it
+  supports: it is generic in `T`, the app's type, and holds the mapping between `T` and what the control shows. A
+  `LadCheckBox<T>` shows on or off and holds an `on` and an `off` value (`true`/`false` by default; `1`/`0`, `"ON"`/`"OFF"`
+  or any two values of `T`); a `LadTextField<T>` holds a converter between `T` and text; a `LadChoice<T>` holds items of `T`
+  and how to label one.
 - `text ↔ value`: a parser and a formatter (a `StringConverter<T>` for text fields), so number, hexadecimal, date or any type
   is a converter, not a new field.
 - **The edit**: `edited` (differs from the value it started from), `revert()`, `commit()`; and when the value is taken:
@@ -124,6 +128,12 @@ A language for expressions is not planned; it would be added only if names and b
 its own module.
 
 ## The schema, later and small
+
+**The schema describes the value, never the component.** It says "an integer, 0 or 1", "a decimal from 0 to 5 in V", "one of
+A, B or C"; the form picks the field from that, by rules an app can replace (two values: a check box; a few: toggle
+buttons; many: a choice; a number: a text field with a number converter). Where the pick is not what a screen wants, the
+schema may carry a presentation hint (`x-presentation: "toggles"`): a preference the form may follow, never something the
+value needs to be understood.
 
 The form layer starts with a small schema and grows by cases seen in real apps: field type, constraints, unit and
 format, label and help, messages per check, read-only and enabled-when (one field's value), and named rules. It follows

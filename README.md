@@ -1,0 +1,32 @@
+<img src="brand/ladrillo-logo.svg" alt="Ladrillo" width="280">
+
+**The building blocks for your JavaFX components.**
+
+Ladrillo is an open-source library of generic JavaFX components, a level above the built-in controls, for composing your own
+app-specific components. One artifact for JavaFX 8 to 25, with no dependency but JavaFX.
+
+Nothing is released yet. [`design/direction.md`](design/direction.md) says what Ladrillo is and how its components are layered;
+[`PLAN.md`](PLAN.md) says what comes when.
+
+## Building
+
+Ladrillo is built beside [Abanico](https://github.com/vimagox/abanico), the workbench where each component is shown in all its
+variants and checked before it comes into the library. Until Abanico is on Maven Central, clone both side by side:
+
+```sh
+git clone https://github.com/vimagox/abanico.git
+git clone https://github.com/vimagox/ladrillo.git
+cd ladrillo
+./gradlew build                         # Java 8 (a JDK that bundles JavaFX: Liberica Full, Zulu FX)
+./gradlew build -Pladrillo.java=21      # or 17, 21, 25 with OpenJFX
+./gradlew :ladrillo-workbench:run       # the workbench
+```
+
+| Module | What it is |
+|---|---|
+| `ladrillo` | The library: what apps depend on (`co.vimagox:ladrillo`). Java 8 bytecode, no dependency but JavaFX. |
+| `ladrillo-workbench` | Every component in all its variants, with its checks and its approved pictures (Abanico). |
+
+## License
+
+MIT

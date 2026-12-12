@@ -100,7 +100,7 @@ helpers (Abanico has its own).
 
 ## Phases
 
-1. **Skeleton**: the repo, the Gradle build on Java 8/17/21/25, CI, the brand files from the brand book, `README.md`,
+1. **Skeleton** (done 2026-12-11, but CI and the site, which wait for the first push): the repo, the Gradle build on Java 8/17/21/25, CI, the brand files from the brand book, `README.md`,
    `AGENTS.md`, the workbench module wired to Abanico, and an empty site at vimagox.co/ladrillo (a second deploy key on
    vimagox.co, for this repository's CI).
 2. **0.1**: the first components, each through the workbench: variants, checks, approved pictures, then promoted.

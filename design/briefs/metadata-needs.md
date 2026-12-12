@@ -39,7 +39,10 @@ have done: forms, settings pages, inspectors, dialogs, and the layer (if there i
    "advanced" or hidden by default).
 7. **The value's life**: written at once or sent and answered later; committed on Enter, on focus loss, on each change;
    a form-wide submit and reset; dirty tracking; read-only fields and why they are read-only.
-8. **Dynamic data**: lists of choices or bounds that come from the data source; what happens to a value that leaves the
+8. **Value or widget**: the schema describes the value, never the component (see the direction). For each field kind, say
+   what the screens show it as (a check box, a choice, toggle buttons, a text field) and whether a rule on the value alone
+   (its type, how many allowed values) would have picked that; list the cases where it would not, and what told the screen.
+9. **Dynamic data**: lists of choices or bounds that come from the data source; what happens to a value that leaves the
    list.
 
 ## The report
