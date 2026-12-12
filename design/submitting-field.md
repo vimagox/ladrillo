@@ -98,7 +98,7 @@ model is `Submission<T>` in `co.vimagox.ladrillo.submit`. A submitting text fiel
 not a class of its own. Other words considered for the model: *confirm* (reads as a dialog), *sync* (two-way replication),
 *remote* (says where, not what), *ack* (jargon).
 
-## As built (first pass, in the workbench)
+## As built (first pass)
 
 `co.vimagox.ladrillo.submit`: `Submission<T>`, `Settlement<T>` (reasons `CONFIRMED`, `CORRECTED`, `UPDATED`, `TIMED_OUT`,
 `FAILED`: the sender threw, `CANCELLED`: `cancel()`). `co.vimagox.ladrillo.field`: `LadField<T>`, `LadTextField<T>`,

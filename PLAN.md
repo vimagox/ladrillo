@@ -34,9 +34,9 @@ the logo is the L of bricks).
    component fits any app; the Ladrillo palette (`-ladrillo-*`) is an optional theme the site and the demos use.
 4. **Accessible by default**: keyboard use for everything, a visible keyboard focus (`:key-focus`), accessible roles and text.
 5. **Built in Abanico first.** A `ladrillo-workbench` module (the Abanico Gradle plugin, through `includeBuild("../abanico")`
-   until Abanico is on Maven Central; CI checks out vimagox/abanico beside it). Each component gets its variants, its JUnit
-   checks and its approved pictures there, then `abanico promote` moves it into `ladrillo`. A component is in Ladrillo only
-   when every variant passes and its pictures are approved.
+   until Abanico is on Maven Central; CI checks out vimagox/abanico beside it). The component itself is written in `ladrillo`, in
+   its final package (Ladrillo is already the library, so there is nothing to promote); the workbench holds its variants and
+   checks. A component is released only when every variant passes and a person has tried it there and accepted its look.
 6. **Fresh implementations.** Ladrillo starts from the needs below, not from existing code: each component is designed and
    written new, with a small public API, no application words, no singletons, and tests.
 
@@ -103,8 +103,8 @@ helpers (Abanico has its own).
 1. **Skeleton** (done 2026-12-11, but CI and the site, which wait for the first push): the repo, the Gradle build on Java 8/17/21/25, CI, the brand files from the brand book, `README.md`,
    `AGENTS.md`, the workbench module wired to Abanico, and an empty site at vimagox.co/ladrillo (a second deploy key on
    vimagox.co, for this repository's CI).
-2. **0.1**: the first components, each through the workbench: variants, checks, approved pictures, then promoted.
-   `LadTextField` (with `Submission`) is in the workbench, its pictures waiting for approval.
+2. **0.1**: the first components, each written in `ladrillo` with its variants and checks in the workbench.
+   `LadTextField` (with `Submission`) is in `ladrillo`, its look waiting for a person.
 3. **The site**: landing page, a page per component (its variants as pictures, its API, its style classes), and the catalog.
 4. **Maven Central**: needs the `co.vimagox` namespace verified (a DNS TXT record on vimagox.co, which is on Cloudflare),
    a signing key, and Abanico published first or at the same time.

@@ -1,6 +1,7 @@
 package co.vimagox.ladrillo.field;
 
-import co.vimagox.abanico.check.FxStarter;
+import org.testfx.api.FxToolkit;
+import org.testfx.util.WaitForAsyncUtils;
 import co.vimagox.ladrillo.submit.Submission;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.css.PseudoClass;
@@ -15,13 +16,20 @@ import org.junit.Test;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
 
 import static org.junit.Assert.*;
 
 public class LadTextFieldTest {
 
     private static <T> T fx(Callable<T> work) throws Exception {
-        return FxStarter.call(work, 30);
+        FxToolkit.registerPrimaryStage();
+        try {
+            return WaitForAsyncUtils.asyncFx(work).get(30, TimeUnit.SECONDS);
+        } catch (ExecutionException e) {
+            throw e.getCause() instanceof Exception ? (Exception) e.getCause() : e;
+        }
     }
 
     private static LadTextField<Double> volts(double v) {

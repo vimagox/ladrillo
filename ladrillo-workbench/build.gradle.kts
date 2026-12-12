@@ -1,5 +1,5 @@
-// The workbench: each component is built here with Abanico (its variants, its checks, its approved pictures), then
-// promoted into :ladrillo with  ./gradlew :ladrillo-workbench:abanicoPromote -Ppackage=co.vimagox.ladrillo.<kind> -Pto=../ladrillo
+// The workbench: the variants of every component in :ladrillo, shown and checked with Abanico. The components themselves
+// live in :ladrillo; nothing is promoted from here.
 plugins {
     id("ladrillo-java-library")
     application

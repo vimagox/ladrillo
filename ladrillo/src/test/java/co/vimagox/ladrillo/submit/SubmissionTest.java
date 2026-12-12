@@ -1,12 +1,15 @@
 package co.vimagox.ladrillo.submit;
 
-import co.vimagox.abanico.check.FxStarter;
+import org.testfx.api.FxToolkit;
+import org.testfx.util.WaitForAsyncUtils;
 import javafx.util.Duration;
 import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
 
 import static co.vimagox.ladrillo.submit.Settlement.Reason.*;
 import static co.vimagox.ladrillo.submit.Submission.State.IDLE;
@@ -25,7 +28,12 @@ public class SubmissionTest {
     }
 
     private static <T> T fx(Callable<T> work) throws Exception {
-        return FxStarter.call(work, 30);
+        FxToolkit.registerPrimaryStage();
+        try {
+            return WaitForAsyncUtils.asyncFx(work).get(30, TimeUnit.SECONDS);
+        } catch (ExecutionException e) {
+            throw e.getCause() instanceof Exception ? (Exception) e.getCause() : e;
+        }
     }
 
     @Test
