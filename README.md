@@ -3,10 +3,10 @@
   <img src="brand/ladrillo-brick-wordmark-light.svg" alt="Ladrillo" width="280">
 </picture>
 
-**The building blocks for your JavaFX components.**
+**The building blocks for your JavaFX app.**
 
-Ladrillo is an open-source library of generic JavaFX components, a level above the built-in controls, for composing your own
-app-specific components. One artifact for JavaFX 8 to 25, with no dependency but JavaFX.
+Ladrillo is an open-source library of generic JavaFX components, a level above the built-in controls, ready to go straight into
+your app or to compose into your own app-specific components. One artifact for JavaFX 8 to 25, with no dependency but JavaFX.
 
 Nothing is released yet. [`docs/using-fields.md`](docs/using-fields.md) shows how to use the fields: `LadTextField`, `LadCheckBox`, `LadComboBox` and `LadSegmentedControl`.
 [`design/direction.md`](design/direction.md) says what Ladrillo is and how its components are layered;
