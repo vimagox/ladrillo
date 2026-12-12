@@ -61,7 +61,7 @@ widens its column and is one line tall even when empty. `.lad-info-label > .info
 LadMeter disk = new LadMeter(0, 128, Zone.fromMarks(0, 128, Double.NaN, Double.NaN, 96, 115));
 disk.setLabel("Disk");
 disk.setValue(used);                              // NaN: no value, no tick
-readout.pseudoClassStateChanged(...);             // or follow disk.kindProperty()
+disk.kindProperty().addListener((o, was, zone) -> ...);   // GOOD, WARNING, CRITICAL: for the words beside it
 ```
 
 Restyle the zones with `-lad-meter-good`, `-lad-meter-warning` and `-lad-meter-critical` on `.lad-meter`. The design is
