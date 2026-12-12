@@ -1,0 +1,15 @@
+# AGENTS.md
+
+Ladrillo is an open-source library of generic JavaFX components, the sibling of Abanico (`../abanico`, github.com/vimagox/abanico),
+where each component is built, shown in all its variants and checked before it comes here. Nothing is built yet: read `PLAN.md`
+first; it says what is decided, what is proposed and which components are candidates.
+
+## Rules
+
+- Java 8 bytecode that runs on JavaFX 8 and on OpenJFX 17, 21 and 25. No JavaFX internals, and no runtime dependency but JavaFX.
+- Generic only: a component's names and words are UI words, never one application's (project, device, rail, factor).
+- A component comes in through the Abanico workbench: its variants, its checks and its pictures approved by a person, then
+  promoted. Agents never approve pictures.
+- The brand book is https://claude.ai/artifact/2CHaw9751HBiv78NRQDtz9: copy its logo files, never redraw them. The brick colours
+  are separate solid steps, never a gradient, and never mean success or error.
+- Commits use the GitHub no-reply email in this repository's git config.
