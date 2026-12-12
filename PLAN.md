@@ -88,8 +88,8 @@ The needs, by the release they would go into:
 - `LadBusyOverlay`: a veil and a spinner over a node while something runs (built; `design/overlays.md`).
 - `LadConfirmOverlay`: a confirmation inside the window (a scrim and a card), not a new window (built).
 - `Motion`, the one switch for motion, came early with the overlays; its reveal, press and slide wait for 0.2.
-- `NoticeBar`: a slim message at the top of a pane, with actions and a close button.
-- `OperationStatus`: one line: a spinner while working, a check that fades when done, an alert that stays.
+- `LadNoticeBar`: a slim message at the top of a pane, with actions and a close button (built; `design/feedback.md`).
+- `LadOperationStatus`: one line: a spinner while working, a check that fades when done, an alert that stays (built).
 - `KeyFocus`: the `:key-focus` pseudo-class, a focus ring only when the focus came from the keyboard (built;
   `design/key-focus.md`).
 - `Tooltips`: tooltips that show in time and stay long enough to read, on Java 8 too (built; `design/tooltips.md`).

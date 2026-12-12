@@ -65,4 +65,6 @@ its text comes later. `cut` is a read-only property, worked out at each layout.
   is a pixel taller than the font's line on some versions, and the read-out must match it exactly.
 - The info label's glyph sits in a transparent border at its right, outside the padding, so the text is cut before it and
   an app's padding stays its own.
+- The info label has no stylesheet of its own: JavaFX uses the nearest user-agent stylesheet up the tree, so with one, a
+  notice bar could not colour its text. Its glyph is the text's colour at 55 %, set from code, so CSS still overrides it.
 - The pale parts were first at 45 %, below 4.5:1 on a read-only fill; they are at 30 %, also for the units of the fields.

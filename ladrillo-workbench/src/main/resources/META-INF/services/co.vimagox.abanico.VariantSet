@@ -11,3 +11,4 @@ co.vimagox.ladrillo.field.LadLabelVariants
 co.vimagox.ladrillo.display.DisplayVariants
 co.vimagox.ladrillo.FocusAndTooltipVariants
 co.vimagox.ladrillo.overlay.OverlayVariants
+co.vimagox.ladrillo.pane.PaneVariants

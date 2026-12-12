@@ -1,0 +1,61 @@
+/* A slim message at the top of a pane: a pale fill and a coloured edge at the start, per kind. The text is dark or light
+   by the fill, so a dark theme that sets the fills gets readable text. The error and warning colours are the fields'. */
+
+.lad-notice-bar {
+    -lad-info: #E5F3FB;
+    -lad-info-edge: #0B76A8;
+    -lad-success: #E6F4EA;
+    -lad-success-edge: #2E7D32;
+    -lad-warning: #FFF4E0;
+    -lad-warning-edge: #B26A00;
+    -lad-error: #FCEDED;
+    -lad-error-edge: #C62828;
+    -lad-notice-fill: -lad-info;
+    -lad-notice-edge: -lad-info-edge;
+    -fx-background-color: -lad-notice-edge, -lad-notice-fill;
+    -fx-background-insets: 0, 0 0 0 3;
+    -fx-padding: 0.4em 0.4em 0.4em 0.9em;
+    -fx-spacing: 0.6em;
+}
+
+.lad-notice-bar:success {
+    -lad-notice-fill: -lad-success;
+    -lad-notice-edge: -lad-success-edge;
+}
+
+.lad-notice-bar:warning {
+    -lad-notice-fill: -lad-warning;
+    -lad-notice-edge: -lad-warning-edge;
+}
+
+.lad-notice-bar:error {
+    -lad-notice-fill: -lad-error;
+    -lad-notice-edge: -lad-error-edge;
+}
+
+.lad-notice-bar > .glyph {
+    -fx-fill: -lad-notice-edge;
+}
+
+.lad-notice-bar > .text {
+    -fx-text-fill: ladder(-lad-notice-fill, -fx-light-text-color 45%, -fx-dark-text-color 46%);
+}
+
+.lad-notice-bar > .actions {
+    -fx-spacing: 0.4em;
+}
+
+.lad-notice-bar > .close {
+    -fx-background-color: transparent;
+    -fx-padding: 0.35em;
+}
+
+.lad-notice-bar > .close:hover {
+    -fx-background-color: derive(-lad-notice-fill, -8%);
+}
+
+.lad-notice-bar > .close > .close-glyph {
+    -fx-fill: ladder(-lad-notice-fill, -fx-light-text-color 45%, -fx-dark-text-color 46%);
+    -fx-scale-x: 0.75;
+    -fx-scale-y: 0.75;
+}

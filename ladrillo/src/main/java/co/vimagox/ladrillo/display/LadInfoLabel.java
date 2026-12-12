@@ -29,8 +29,8 @@ import javafx.scene.text.Text;
  * details, or whenever there is text with {@link TooltipWhen#ALWAYS}. A screen reader reads the whole text, and the
  * details as help.
  *
- * <p>Style class {@code lad-info-label} (and {@code label}); the glyph is {@code info-glyph}; pseudo-classes {@code :cut}
- * and {@code :empty}.
+ * <p>Style class {@code lad-info-label} (and {@code label}); the glyph is {@code info-glyph}, in the text's colour, paler;
+ * pseudo-classes {@code :cut} and {@code :empty}. It has no stylesheet of its own, so a pane it sits in can style it.
  */
 public class LadInfoLabel extends Label {
 
@@ -71,6 +71,12 @@ public class LadInfoLabel extends Label {
         glyph.getStyleClass().add("info-glyph");
         glyph.setManaged(false);
         glyph.setVisible(false);
+        // no stylesheet of its own, so the pane it sits in can colour its text: the glyph follows the text's colour,
+        // paler, full on hover; set from code, so an app's CSS on .info-glyph still wins
+        javafx.beans.InvalidationListener tint = o -> tintGlyph();
+        textFillProperty().addListener(tint);
+        hoverProperty().addListener(tint);
+        tintGlyph();
         tip.setWrapText(true);
         tip.setMaxWidth(420);
         textProperty().addListener(o -> update());
@@ -87,6 +93,12 @@ public class LadInfoLabel extends Label {
         if (getSkin() != null) {
             getChildren().add(glyph);
         }
+    }
+
+    private void tintGlyph() {
+        javafx.scene.paint.Paint p = getTextFill();
+        glyph.setFill(p instanceof javafx.scene.paint.Color && !isHover()
+                ? ((javafx.scene.paint.Color) p).deriveColor(0, 1, 1, 0.55) : p);
     }
 
     /** Whether the tooltip and the glyph have something to say. */
@@ -176,11 +188,6 @@ public class LadInfoLabel extends Label {
     @Override
     protected double computeMaxHeight(double width) {
         return computePrefHeight(width);
-    }
-
-    @Override
-    public String getUserAgentStylesheet() {
-        return LadInfoLabel.class.getResource("lad-info-label.css").toExternalForm();
     }
 
     // ---- properties

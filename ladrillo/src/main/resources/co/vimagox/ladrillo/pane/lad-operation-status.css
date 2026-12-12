@@ -1,0 +1,28 @@
+/* One line beside a button: the mark coloured by the outcome, the text in the label's colour. */
+
+.lad-operation-status {
+    -lad-success: #2E7D32;
+    -lad-error: #C62828;
+    -fx-spacing: 0.4em;
+}
+
+.lad-operation-status > .mark > .progress-indicator {
+    -fx-pref-width: 1.15em;
+    -fx-pref-height: 1.15em;
+}
+
+.lad-operation-status > .mark > .check {
+    -fx-fill: -lad-success;
+}
+
+.lad-operation-status > .mark > .alert {
+    -fx-fill: -lad-error;
+}
+
+.lad-operation-status > .text {
+    -fx-text-fill: -fx-text-background-color;
+}
+
+.lad-operation-status:failed > .text {
+    -fx-text-fill: -lad-error;
+}

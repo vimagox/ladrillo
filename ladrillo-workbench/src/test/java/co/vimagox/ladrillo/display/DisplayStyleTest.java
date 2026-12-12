@@ -116,6 +116,26 @@ public class DisplayStyleTest {
     }
 
     @Test
+    public void aPaneColoursAnInfoLabelAndAnAppItsGlyph() throws Exception {
+        fx(() -> {
+            File css = File.createTempFile("info", ".css");
+            css.deleteOnExit();
+            Files.write(css.toPath(), (".box > .lad-info-label { -fx-text-fill: #7A3E9D; }"
+                    + ".lad-info-label > .info-glyph { -fx-fill: #00796B; }").getBytes(StandardCharsets.UTF_8));
+            LadInfoLabel l = new LadInfoLabel("Short");
+            l.setDetails("Longer words");
+            VBox box = new VBox(l);
+            box.getStyleClass().add("box");
+            Scene scene = new Scene(new VBox(box), 300, 100);
+            scene.getStylesheets().add(css.toURI().toString());
+            scene.getRoot().applyCss();
+            assertEquals(Color.web("#7A3E9D"), l.getTextFill());
+            assertEquals(Color.web("#00796B"), l.glyph().getFill());
+            return null;
+        });
+    }
+
+    @Test
     public void anAppOverridesTheReadout() throws Exception {
         fx(() -> {
             File css = File.createTempFile("readout", ".css");
@@ -129,7 +149,7 @@ public class DisplayStyleTest {
     }
 
     @Test
-    public void theInfoGlyphIsPalerThanTheText() throws Exception {
+    public void theInfoGlyphIsTheTextsColourPaler() throws Exception {
         fx(() -> {
             LadInfoLabel l = new LadInfoLabel("Short");
             l.setDetails("Longer words");
@@ -141,7 +161,7 @@ public class DisplayStyleTest {
             assertEquals("the text as a label's", plain.getTextFill(), l.getTextFill());
             Color text = colour(l.getTextFill());
             Color glyph = colour(l.glyph().getFill());
-            assertTrue(glyph.getBrightness() > text.getBrightness());
+            assertEquals("the text's colour", text.deriveColor(0, 1, 1, 0.55), glyph);
             assertEquals("as tall as a label", plain.getHeight(), l.getHeight(), 0.5);
             return null;
         });

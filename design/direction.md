@@ -59,7 +59,8 @@ fields, which know nothing of it.
   `TextField` must still be right.
 - What is not a control (a model, a helper) carries the prefix only where it would clash or be unclear: `Submission<T>`,
   `Validator<T>`, `LadField<T>`.
-- Packages by kind: `co.vimagox.ladrillo.field`, `.submit`, `.search`, `.pane`, `.overlay`, `.tree`, `.motion`, `.window`; the form in
+- Packages by kind: `co.vimagox.ladrillo.field`, `.submit`, `.search`, `.display`, `.pane`, `.overlay`, `.tree`, `.window`; what
+  serves every node (`Words`, `KeyFocus`, `Tooltips`, `Motion`) in `co.vimagox.ladrillo` itself; the form in
   `co.vimagox.ladrillo.form`.
 
 ## What a field treats as first class
@@ -119,6 +120,27 @@ language)
 submission settled (confirmed, corrected, updated, timed out).
 
 **Text**: every message and every word a component shows comes from one replaceable source, so an app translates them.
+
+## Every component
+
+What each component has, or says why it has not:
+
+- **A need JavaFX does not meet**, written in its design note: a missing behaviour, or a few lines every app would write
+  again.
+- **Words** from `Words`, never fixed in the code, in English and Spanish; an app's own words through `Words.addBundle`.
+  A component that shows only the app's words has none of its own.
+- **Themes**: Modena's colours by default, and every colour of its own a looked-up colour, made from the theme's where it
+  can be (`-fx-background`, `-fx-text-background-color`), so a dark theme works without a line of code. Pale text still
+  reads at 4.5:1. The error, warning and pending colours are the fields' (`-lad-invalid`, `#B26A00`, `-lad-pending`).
+- **A stylesheet only where it is needed.** JavaFX uses the nearest user-agent stylesheet up the tree. A component that
+  sits inside others (a label, a line of text) does without one and is coloured from code, so the component it sits in
+  can style it.
+- **Accessible**: a role and a text a screen reader reads, in `Words`; keys for everything the mouse does.
+- **Right to left**: what it draws is placed by layout, so it mirrors.
+- **Motion** through `Motion`; timing that is not motion (a delay before a spinner) stays when motion is off.
+- **Checks and submission** where it takes a value (`LadField`); none where it only shows one.
+- **Listening only while in a scene** when it listens to something that outlives it.
+- **Tests**: its behaviour in `ladrillo`, its look in a style test in the workbench, its variants in the workbench.
 
 ## Hooks, not a language
 
