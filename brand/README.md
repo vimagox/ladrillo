@@ -3,6 +3,18 @@
 Copied byte for byte from the brand book (https://claude.ai/artifact/2CHaw9751HBiv78NRQDtz9): never redraw or edit them.
 The brand book also has mono and wordmark versions and PNG icons; copy them from there when they are needed.
 
+## Slogan
+
+**The building blocks for your JavaFX app.**<br>
+**Ready to use, ready to build on.**
+
+The first line says what Ladrillo is; the second, that its components go straight into an app or into your own app-specific
+components. Use both together, in this order: the first as the headline, the second under it. Where only one line fits, use the first.
+Its sibling Abanico says "The workbench for your JavaFX components. Every variant, side by side.": side by side, Ladrillo is the
+parts and Abanico is where they are built and checked.
+
+## Files
+
 | File | Use |
 |---|---|
 | `ladrillo-logo.svg` | The logo on light backgrounds |
