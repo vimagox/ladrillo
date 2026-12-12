@@ -64,7 +64,7 @@ public final class Converters {
 
     /**
      * A decimal number shown with {@code pattern} ({@link DecimalFormat}'s, always with a {@code .}) and {@code unit} after it
-     * ("12.5 V"); typing the unit is optional. {@code unit} may be empty.
+     * ("12.5 kg"); typing the unit is optional. {@code unit} may be empty.
      */
     public static StringConverter<Double> decimal(String pattern, String unit) {
         return decimal(pattern, unit, "Not a number");

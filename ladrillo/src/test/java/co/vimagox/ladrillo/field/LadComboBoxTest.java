@@ -233,7 +233,7 @@ public class LadComboBoxTest {
             StringConverter<Integer> hz = new StringConverter<Integer>() {
                 @Override
                 public String toString(Integer v) {
-                    return v == null ? "" : v + " Hz";
+                    return v == null ? "" : v + " px";
                 }
 
                 @Override
@@ -242,9 +242,9 @@ public class LadComboBoxTest {
                 }
             };
             LadComboBox<Integer> b = skinned(LadComboBox.of(60, hz, Arrays.asList(50, 60)));
-            assertEquals("60 Hz", showing(b));
+            assertEquals("60 px", showing(b));
             b.setValue(400);
-            assertEquals("Not one of the choices: 400 Hz", b.getMessages().get(0).getText());
+            assertEquals("Not one of the choices: 400 px", b.getMessages().get(0).getText());
             return null;
         });
     }

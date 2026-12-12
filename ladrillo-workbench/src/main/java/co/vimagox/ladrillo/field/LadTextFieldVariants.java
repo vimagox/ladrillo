@@ -50,37 +50,37 @@ public final class LadTextFieldVariants implements VariantSet {
                 + "their own colours, never a brick's.");
 
         field.variantWith("Checked as you type", ctx -> {
-            LadTextField<Double> level = LadTextField.forDecimal("0.0##", "V");
-            level.setValue(1.2);
-            level.setLabel("Level");
-            level.setHelp("Between the two bounds; above the warning line it is allowed but flagged.");
-            level.validate("required", Validators.required())
+            LadTextField<Double> weight = LadTextField.forDecimal("0.0##", "kg");
+            weight.setValue(1.2);
+            weight.setLabel("Weight");
+            weight.setHelp("Between the two bounds; above the warning line it is allowed but flagged.");
+            weight.validate("required", Validators.required())
                     .validate("min", Validators.atLeast(ctx.number("Minimum", 0, -10, 10), b -> "At least " + Validators.tidy(b)))
                     .validate("max", Validators.atMost(ctx.number("Maximum", 5, 0, 20), b -> "At most " + Validators.tidy(b)))
                     .validate("high", Validators.rule(v -> v <= 4, Message.warning("Above 4: is that intended?")));
-            ctx.watch("value", level.valueProperty());
-            ctx.watch("valid", level.validProperty());
-            return row(level, "Level");
+            ctx.watch("value", weight.valueProperty());
+            ctx.watch("valid", weight.validProperty());
+            return row(weight, "Weight");
         }).description("A decimal with its unit, used as a plain field. Type 12, 4.5, abc or nothing: the message says why, "
                 + "and the value follows only text no check says error about; Enter or leaving writes it with its unit. Minimum "
                 + "and Maximum are inputs: the field checks again when they move.");
 
         field.variant("Bound to another field", () -> {
-            LadTextField<Double> limit = LadTextField.forDecimal("0.0##", "A");
+            LadTextField<Double> limit = LadTextField.forDecimal("0.0##", "kg");
             limit.setValue(8.0);
             limit.setLabel("Limit");
-            LadTextField<Double> share = LadTextField.forDecimal("0.0##", "A");
+            LadTextField<Double> share = LadTextField.forDecimal("0.0##", "kg");
             share.setValue(1.5);
             share.setLabel("Share");
             ObservableValue<Number> quarter = Bindings.createObjectBinding(
                     () -> limit.getValue() == null ? null : limit.getValue() / 4, limit.valueProperty());
-            share.validate("max", Validators.atMost(quarter, b -> "At most a quarter of the limit (" + Validators.tidy(b) + " A)"));
+            share.validate("max", Validators.atMost(quarter, b -> "At most a quarter of the limit (" + Validators.tidy(b) + " kg)"));
             return grid(new Object[][]{{"Limit", limit}, {"Share", share}});
         }).description("One field's bound is another's value, by a binding, not an expression: type a Limit of 4 and the "
                 + "Share of 1.5 turns invalid.");
 
         field.variantWith("Submitted", ctx -> {
-            LadTextField<Double> target = LadTextField.forDecimal("0.0##", "V");
+            LadTextField<Double> target = LadTextField.forDecimal("0.0##", "kg");
             target.setLabel("Target");
             Submission<Double> submission = new Submission<>(3.3);
             ObservableValue<Number> timeout = ctx.number("Timeout (s)", 3, 0.5, 10);
@@ -109,7 +109,7 @@ public final class LadTextFieldVariants implements VariantSet {
                 + "in time or the request fails. Every settlement is an output.");
 
         field.variant("Submitting", () -> {
-            LadTextField<Double> target = LadTextField.forDecimal("0.0##", "V");
+            LadTextField<Double> target = LadTextField.forDecimal("0.0##", "kg");
             target.setLabel("Target");
             Submission<Double> submission = new Submission<>(3.3, v -> { });
             submission.setTimeout(Duration.INDEFINITE);
@@ -122,14 +122,14 @@ public final class LadTextFieldVariants implements VariantSet {
 
         field.variant("Converters", () -> {
             LadTextField<String> name = LadTextField.forText();
-            name.setValue("Main board");
+            name.setValue("Front page");
             LadTextField<Integer> count = LadTextField.forInteger();
             count.setValue(12);
-            LadTextField<Double> level = LadTextField.forDecimal("0.00", "mV");
-            level.setValue(250.0);
+            LadTextField<Double> amount = LadTextField.forDecimal("0.00", "g");
+            amount.setValue(250.0);
             LadTextField<Double> plain = LadTextField.forDecimal("#.###", "");
             plain.setValue(0.125);
-            return grid(new Object[][]{{"Text", name}, {"Whole number", count}, {"Decimal with a unit", level},
+            return grid(new Object[][]{{"Text", name}, {"Whole number", count}, {"Decimal with a unit", amount},
                     {"Decimal", plain}});
         }).description("One field, any type: the converter says how a value is written and read (text, whole numbers, "
                 + "decimals with a pattern and a unit). Each parses strictly: 12a is not a number.");
@@ -160,7 +160,7 @@ public final class LadTextFieldVariants implements VariantSet {
     }
 
     private static LadTextField<Double> decimal(double v) {
-        LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
+        LadTextField<Double> f = LadTextField.forDecimal("0.0##", "kg");
         f.setValue(v);
         return f;
     }

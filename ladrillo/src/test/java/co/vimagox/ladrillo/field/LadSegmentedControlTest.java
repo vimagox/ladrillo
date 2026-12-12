@@ -216,7 +216,7 @@ public class LadSegmentedControlTest {
             StringConverter<Integer> hz = new StringConverter<Integer>() {
                 @Override
                 public String toString(Integer v) {
-                    return v == null ? "" : v + " Hz";
+                    return v == null ? "" : v + " px";
                 }
 
                 @Override
@@ -225,10 +225,10 @@ public class LadSegmentedControlTest {
                 }
             };
             LadSegmentedControl<Integer> c = LadSegmentedControl.of(60, hz, Arrays.asList(50, 60));
-            assertEquals("60 Hz", c.segments().get(1).getText());
+            assertEquals("60 px", c.segments().get(1).getText());
             assertTrue(c.segments().get(1).isSelected());
             c.setValue(400);
-            assertEquals("Not one of the choices: 400 Hz", c.getMessages().get(0).getText());
+            assertEquals("Not one of the choices: 400 px", c.getMessages().get(0).getText());
             return null;
         });
     }

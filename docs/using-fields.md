@@ -21,9 +21,9 @@ the value somewhere that answers later (a device, a server), attach a `Submissio
 ## As a plain field
 
 ```java
-LadTextField<Double> level = LadTextField.forDecimal("0.0##", "V");   // also forText(), forInteger()
-level.setValue(2.5);                                                   // shows "2.5 V"
-level.valueProperty().addListener((o, was, now) -> apply(now));
+LadTextField<Double> weight = LadTextField.forDecimal("0.0##", "kg");  // also forText(), forInteger()
+weight.setValue(2.5);                                                  // shows "2.5 kg"
+weight.valueProperty().addListener((o, was, now) -> apply(now));
 ```
 
 On its own (no commit handler, the default policy) the field acts as a `TextField`:
@@ -31,7 +31,7 @@ On its own (no commit handler, the default policy) the field acts as a `TextFiel
 - **The value follows the text** as the person types, whenever the text is a value that no check says error about. Typing
   `3`, then `3.5`, sets 3.0, then 3.5. Text that is not a value (`3.5x`) leaves the value as it was, and shows why.
 - **What the person types is never rewritten while they type.** Enter, or leaving the field, writes it the value's way
-  (`3.5 V`).
+  (`3.5 kg`).
 - **Enter goes on** for a value, so `onAction` and a dialog's default button work as usual. It is consumed only when the text
   is not a value, so a default button never acts on it.
 - **Escape** drops text that is not the value and shows the value again. When there is nothing to drop it goes on (it closes
@@ -43,9 +43,9 @@ A value set from code shows at once, unless the person is in the middle of an ed
 ## Checks and messages
 
 ```java
-level.validate("required", Validators.required())
-     .validate("max", Validators.atMost(5))                                        // "At most 5"
-     .validate("high", Validators.rule(v -> v <= 4, Message.warning("Above 4: is that intended?")));
+weight.validate("required", Validators.required())
+      .validate("max", Validators.atMost(5))                                        // "At most 5"
+      .validate("high", Validators.rule(v -> v <= 4, Message.warning("Above 4: is that intended?")));
 ```
 
 - Checks are kept by name (`getValidators()`, an observable map) and run in order. A check returns a `Message` or `null`.
@@ -108,7 +108,7 @@ edit: it is only written again.
 
 ```java
 Submission<Double> target = new Submission<>(3.3, v -> device.request(v));   // the other side's value, and the sender
-target.attach(level);
+target.attach(weight);
 
 device.onReply(v -> target.answer(v));       // from any thread
 ```
@@ -131,7 +131,7 @@ Once attached:
   target.addSettlementListener(s -> log(s.getReason(), s.getRequested(), s.getValue()));
   ```
 
-- **`target.detach(level)`** makes the field plain again. One submission may be attached to several fields: they all show
+- **`target.detach(weight)`** makes the field plain again. One submission may be attached to several fields: they all show
   it.
 
 `Submission` knows nothing of a UI. It can be tested without a screen, and drives any `LadField`.
@@ -141,7 +141,7 @@ Once attached:
 A submission attaches through two hooks that every field has, and you can use them directly:
 
 - **A commit handler** takes the person's commits in place of the field's value:
-  `level.setCommitHandler(v -> { save(v); return true; })`. The field's value is then yours to set, when you have one.
+  `weight.setCommitHandler(v -> { save(v); return true; })`. The field's value is then yours to set, when you have one.
 - **`setPending(true)`** holds the field: it takes no input and shows `:pending` until `setPending(false)`, which shows its
   value again. Use it while loading, for example.
 
@@ -318,8 +318,8 @@ Plum. Errors and warnings keep their own colours.
 
 ## Accessibility
 
-- `setLabel("Level")` is the field's accessible text, unless you set your own with `setAccessibleText`. Use it as the
-  `Label` beside it, and give that label `setLabelFor(level)`.
+- `setLabel("Weight")` is the field's accessible text, unless you set your own with `setAccessibleText`. Use it as the
+  `Label` beside it, and give that label `setLabelFor(weight)`.
 - `setHelp("...")` is the accessible help when no message is shown.
 - The messages are read as the accessible help while there are any.
 

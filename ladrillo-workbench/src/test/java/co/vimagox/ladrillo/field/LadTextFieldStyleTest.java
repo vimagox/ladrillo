@@ -48,7 +48,7 @@ public class LadTextFieldStyleTest {
 
     /** Every state, and a plain TextField beside them; the styles applied as in a window. */
     private static final class States {
-        final TextField plain = new TextField("2.5 V");
+        final TextField plain = new TextField("2.5 kg");
         final LadTextField<Double> value = decimal(2.5);
         final LadTextField<Double> edited = decimal(2.5);
         final LadTextField<Double> invalid = decimal(2.5);
@@ -77,7 +77,7 @@ public class LadTextFieldStyleTest {
         }
 
         private static LadTextField<Double> decimal(double v) {
-            LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
+            LadTextField<Double> f = LadTextField.forDecimal("0.0##", "kg");
             f.setValue(v);
             return f;
         }

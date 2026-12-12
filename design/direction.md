@@ -101,7 +101,7 @@ language)
 - `id` and user data are JavaFX's own: enough for a form, a test or an agent to find a field.
 
 **Units and numbers**
-- A unit shown inside the field ("12.5 V"), typed or not; a display unit apart from the value's unit, through a scale
+- A unit shown inside the field ("12.5 kg"), typed or not; a display unit apart from the value's unit, through a scale
   (milli ↔ unit) that the converter does, exactly in decimal.
 - Precision and pattern; the locale's decimal separator, by choice (a fixed `.` is common in technical apps).
 - Radix: hexadecimal with or without `0x`, padded to a width.
@@ -130,7 +130,7 @@ its own module.
 
 ## The schema, later and small
 
-**The schema describes the value, never the component.** It says "an integer, 0 or 1", "a decimal from 0 to 5 in V", "one of
+**The schema describes the value, never the component.** It says "an integer, 0 or 1", "a decimal from 0 to 5 in kg", "one of
 A, B or C"; the form picks the field from that, by rules an app can replace (two values: a check box; a few: toggle
 buttons; many: a choice; a number: a text field with a number converter). Where the pick is not what a screen wants, the
 schema may carry a presentation hint (`x-presentation: "toggles"`): a preference the form may follow, never something the
