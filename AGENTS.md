@@ -7,6 +7,8 @@ first; it says what is decided, what is proposed and which components are candid
 ## Rules
 
 - Java 8 bytecode that runs on JavaFX 8 and on OpenJFX 17, 21 and 25. No JavaFX internals, and no runtime dependency but JavaFX.
+- Fresh code only: every component is designed and written new from the needs in `PLAN.md`. Never copy, port or open the
+  sources of another JavaFX codebase while writing one.
 - Generic only: a component's names and words are UI words, never one application's (project, device, rail, factor).
 - A component comes in through the Abanico workbench: its variants, its checks and its pictures approved by a person, then
   promoted. Agents never approve pictures.
