@@ -37,6 +37,12 @@ the logo is the L of bricks).
    until Abanico is on Maven Central; CI checks out vimagox/abanico beside it). The component itself is written in `ladrillo`, in
    its final package (Ladrillo is already the library, so there is nothing to promote); the workbench holds its variants and
    checks. A component is released only when every variant passes and a person has tried it there and accepted its look.
+7. **The look is checked from styles, not pictures.** Approved pictures prove a look is unchanged, not that it is right,
+   and they differ from one machine to the next. Instead, a style test per component reads back what JavaFX resolved for
+   each state (border, fill, cursor; the palette; an app's override) and runs on every JavaFX version in CI. A person looks
+   at the real thing: in the workbench while building, and before each release on each JavaFX version
+   (`./gradlew :ladrillo-workbench:run -Pladrillo.java=8|17|21|25`). Pictures may come back for components that are drawn
+   rather than styled (`ladrillo-plot`).
 6. **Fresh implementations.** Ladrillo starts from the needs below, not from existing code: each component is designed and
    written new, with a small public API, no application words, no singletons, and tests.
 
@@ -104,7 +110,7 @@ helpers (Abanico has its own).
    `AGENTS.md`, the workbench module wired to Abanico, and an empty site at vimagox.co/ladrillo (a second deploy key on
    vimagox.co, for this repository's CI).
 2. **0.1**: the first components, each written in `ladrillo` with its variants and checks in the workbench.
-   `LadTextField` (with `Submission`) is in `ladrillo`, its look waiting for a person.
+   `LadTextField` (with `Submission`) is in `ladrillo`, with its style test; its look waits for a person.
 3. **The site**: landing page, a page per component (its variants as pictures, its API, its style classes), and the catalog.
 4. **Maven Central**: needs the `co.vimagox` namespace verified (a DNS TXT record on vimagox.co, which is on Cloudflare),
    a signing key, and Abanico published first or at the same time.

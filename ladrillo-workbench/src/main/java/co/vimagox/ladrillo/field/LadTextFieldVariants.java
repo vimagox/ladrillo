@@ -110,7 +110,7 @@ public final class LadTextFieldVariants implements VariantSet {
             target.commit();
             return row(target, "Target");
         }).description("A request that is out and never answered: the field shows the value asked for, waits, and takes no "
-                + "input. (Its timeout is turned off so the picture holds still.)");
+                + "input. (Its timeout is turned off, so it stays this way.)");
 
         field.variant("Converters", () -> {
             LadTextField<String> name = LadTextField.forText();

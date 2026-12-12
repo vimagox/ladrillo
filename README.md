@@ -25,7 +25,7 @@ cd ladrillo
 | Module | What it is |
 |---|---|
 | `ladrillo` | The library: what apps depend on (`co.vimagox:ladrillo`). Java 8 bytecode, no dependency but JavaFX. |
-| `ladrillo-workbench` | Every component in all its variants, with its checks and its approved pictures (Abanico). |
+| `ladrillo-workbench` | Every component in all its variants, to try them, with Abanico's checks (each variant builds and is accessible). |
 
 ## License
 

@@ -11,7 +11,10 @@ component is, the layers, the names) and `PLAN.md` (what comes when) before writ
   sources of another JavaFX codebase while writing one.
 - Generic only: a component's names and words are UI words, never one application's (project, device, rail, factor).
 - A component is written in `ladrillo`, in its final package, with its tests; its variants and checks are in
-  `ladrillo-workbench`. It is released when a person has tried it there and accepted its look. Agents never approve pictures.
+  `ladrillo-workbench`. It is released when a person has tried it there and accepted its look; agents never accept a look
+  for a person.
+- No approved pictures. Each state's look is checked from the styles JavaFX resolved (a style test per component, like
+  `LadTextFieldStyleTest`: border, fill, cursor per state, the palette, an app's override), on every JavaFX version in CI.
 - The brand book is https://claude.ai/artifact/2CHaw9751HBiv78NRQDtz9: copy its logo files, never redraw them. The brick colours
   are separate solid steps, never a gradient, and never mean success or error.
 - Commits use the GitHub no-reply email in this repository's git config.

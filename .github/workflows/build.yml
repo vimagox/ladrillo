@@ -71,7 +71,7 @@ jobs:
         with:
           name: site
           path: ladrillo/build/site
-      - name: Pictures
+      - name: Pictures to look at (never compared or approved)
         if: always()
         uses: actions/upload-artifact@v5
         with:

@@ -12,7 +12,6 @@ public final class Workbench {
         Abanico.create()
                 .title("Ladrillo workbench")
                 .sourceRoot("src/main/java")
-                .checks("src/test/abanico", "build/abanico")
                 .launch(args);
     }
 }
