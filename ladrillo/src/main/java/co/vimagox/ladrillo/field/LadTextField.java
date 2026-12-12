@@ -140,6 +140,24 @@ public class LadTextField<T> extends TextField implements LadField<T> {
         return take(v, true);
     }
 
+    /**
+     * Commits {@code v} as if the person had typed it (a spinner's step): refused while pending, and when a check says error
+     * about it, in which case the field shows it as the person's edit, with its message. Returns whether it was taken.
+     */
+    boolean commitValue(T v) {
+        if (isPending()) {
+            return false;
+        }
+        List<Message> found = new ArrayList<>();
+        support.check(v, found);
+        if (Objects.equals(v, getValue()) || found.stream().anyMatch(Message::isError)) {
+            setTextQuietly(format(v));
+            refresh();
+            return false;
+        }
+        return take(v, true);
+    }
+
     private boolean take(T v, boolean rewrite) {
         CommitHandler<T> handler = getCommitHandler();
         if (handler == null) {

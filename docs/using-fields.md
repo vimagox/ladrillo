@@ -1,8 +1,8 @@
 # Using the fields
 
 A Ladrillo field is a JavaFX control with a typed value: `LadTextField<T> extends TextField`, `LadCheckBox<T> extends
-CheckBox`, `LadComboBox<T> extends ComboBox<T>`, and `LadSegmentedControl<T>`, a row of toggle buttons (JavaFX has no
-segmented control). Used on its own each acts as its JavaFX control does; what it adds is the value of your type, checks with their messages, and a look for each state. To send
+CheckBox`, `LadComboBox<T> extends ComboBox<T>`, `LadSegmentedControl<T>`, a row of toggle buttons (JavaFX has no
+segmented control), and `LadSpinner<T>`, a text field with arrows. Used on its own each acts as its JavaFX control does; what it adds is the value of your type, checks with their messages, and a look for each state. To send
 the value somewhere that answers later (a device, a server), attach a `Submission`: the field then waits for the answer.
 
 ## Which one to use
@@ -14,6 +14,7 @@ the value somewhere that answers later (a device, a server), attach a `Submissio
 | One of two values: on or off, 1 or 0, `"ON"` or `"OFF"` | `LadCheckBox` (a plain `CheckBox` for a boolean with no checks) |
 | One of a list of items, above all a list that changes | `LadComboBox` |
 | One of a few words, all in sight: a mode, a unit, a range | `LadSegmentedControl` |
+| A value stepped or typed: a size, a quantity, a percentage, one of an ordered list | `LadSpinner` |
 | A value that is sent and answered later | either field, with a `Submission` attached |
 | The Ladrillo colours, on any control | `ladrillo.css` on the scene (see [The look](#the-look)) |
 
@@ -206,10 +207,83 @@ zoom.validate("required", Validators.required());
   through until the answer, which is then shown.
 - For a few short words that fit in a row; for more, or longer ones, use a `LadComboBox`.
 
+## A value stepped or typed
+
+`LadSpinner<T>` is a `LadTextField` with arrows: small moves are steps, a value far away is typed.
+
+```java
+LadSpinner<Integer> copies = LadSpinner.forInteger(1, 99);
+LadSpinner<Double> share = LadSpinner.forDecimal(0, 100, 5, "0", "%");
+LadSpinner<String> size = LadSpinner.of(Steps.items(Arrays.asList("Small", "Medium", "Large")));
+```
+
+- **Typing** is the text field's: the same checks and messages, Escape to drop the edit, and the text is taken on Enter or
+  when the focus leaves (`commitPolicy`), on every JavaFX version.
+- **A step is a commit.** Up and Down (and the arrows) take one step, Page Up and Page Down ten; holding an arrow repeats.
+  The steps stop at their ends unless you `setWrapAround(true)`. A step from text not yet taken takes the text first.
+- **Out of range is invalid**, with a message ("From 1 to 99"), and the value stays: it is never pulled in.
+- **A value between steps** follows `fit`: kept (`Fit.ANY`, the default, as a `Spinner` does), rounded to the nearest step
+  when typed (`Fit.NEAREST`: 0.37 in steps of 0.1 becomes 0.40), or refused (`Fit.EXACT`: "Not a step: 0.30 or 0.40").
+  A value you set in code is never rounded.
+- **The value stays when the steps change** (`setSteps`, or a list given to `Steps.items` that changes). To move it onto
+  the new steps, commit the nearest: `spinner.commitValue(spinner.getSteps().nearest(spinner.getValue()))`.
+- **Submitted**: a step is sent and the spinner waits, with its arrows off; steps go on from the answered value.
+- The built-in checks are `"range"` and `"step"` in `getValidators()`. Replace one for another message:
+  `spinner.validate("range", spinner.rangeCheck((first, last) -> first + "–" + last + " only"))`.
+
+### Making it your own
+
+A spinner is meant to be built on. Four hooks, each a property or a function, make most spinners an app needs; set them in
+the constructor of a class of your own when you use it in many places.
+
+**The steps: what comes next.** `Steps.integers`, `Steps.decimals` and `Steps.items` cover the common cases. A list of
+anything becomes steps, and a measure (a number for each item) lets it round to the nearest:
+
+```java
+// zoom levels that double; 130 typed becomes 100 %
+LadSpinner<Double> zoom = LadSpinner.of(Steps.items(Arrays.asList(25.0, 50.0, 100.0, 200.0, 400.0), z -> z),
+        Converters.decimal("0", "%"));
+zoom.setFit(LadSpinner.Fit.NEAREST);
+```
+
+The list may compute its items when asked (an `AbstractList`), so long ranges cost nothing. For anything else, implement
+`Steps<T>`: `step(from, count)`, `first()`, `last()`, `contains(value)`, and, to round, `nearest(value)` and
+`inRange(value)`.
+
+**The converter: what is shown and how text is read.** Any `StringConverter<T>`; its `fromString` throws an
+`IllegalArgumentException` with a message for text that is not a value:
+
+```java
+// minutes since midnight, in steps of 15, shown as 9:15
+LadSpinner<Integer> time = new LadSpinner<>(Steps.integers(0, 24 * 60 - 15, 15), hoursAndMinutes(), 9 * 60);
+time.setWrapAround(true);
+```
+
+When something the converter reads changes (a unit chosen elsewhere), call `refresh()`.
+
+**The checks: what is allowed.** Add your own, as on every field. A bound that depends on another value marks the steps
+beyond it invalid; it does not take them away:
+
+```java
+copies.validate("stock", Validators.atMost(stock, n -> "Only " + n + " in stock"));
+```
+
+**Where the value goes.** A commit handler, or a `Submission`, as on every field.
+
+```java
+public class CopiesSpinner extends LadSpinner<Integer> {
+    public CopiesSpinner(ObservableValue<Number> stock) {
+        super(Steps.integers(1, 99, 1), Converters.integer(), 1);
+        validate("stock", Validators.atMost(stock, n -> "Only " + n + " in stock"));
+    }
+}
+```
+
 ## The look
 
-At rest, each field looks exactly like its Modena control (a segmented control like Modena's toggle buttons). Each state
-has its own look, through pseudo-classes (only a text field has `:edited` and `:read-only`; a check box shows its states
+At rest, each field looks exactly like its Modena control (a segmented control like Modena's toggle buttons, a spinner
+like Modena's spinner). Each state
+has its own look, through pseudo-classes (only a text field and a spinner have `:edited` and `:read-only`; a check box shows its states
 on its box, a segmented control on its segments):
 
 | Pseudo-class | When | Look |
@@ -221,7 +295,7 @@ on its box, a segmented control on its segments):
 | `:read-only` | not `editable` | drawn on the background, not as a box to type in |
 
 The colours are looked-up colours, which you set with a rule on `.lad-text-field` (or `.lad-check-box`, `.lad-combo-box`,
-`.lad-segmented-control`) in
+`.lad-segmented-control`, `.lad-spinner`) in
 a stylesheet of the scene or of any parent. A value set on a parent alone does not reach the field.
 
 ```css

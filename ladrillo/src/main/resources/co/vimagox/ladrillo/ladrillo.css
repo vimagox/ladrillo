@@ -27,7 +27,8 @@
 .lad-text-field,
 .lad-check-box,
 .lad-combo-box,
-.lad-segmented-control {
+.lad-segmented-control,
+.lad-spinner {
     -lad-edited: #F8EEF6;
     -lad-pending: #EBD2E7;
 }

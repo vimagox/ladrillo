@@ -1,6 +1,6 @@
 # The fifth field: a value stepped or typed
 
-A design note, to be reviewed before the first version is built in the workbench.
+Written with the first version, to be reviewed with it in the workbench.
 
 ## The need
 
@@ -39,8 +39,8 @@ What a spinner also lacks is what every Ladrillo field adds:
 - a pending state that a submission drives;
 - `LadField`.
 
-Still to be confirmed on each version in the workbench: whether text typed into a JavaFX 8 spinner is kept when the
-focus leaves it, or only on Enter.
+And on JavaFX 8, text typed into an editable `Spinner` is not taken when the focus leaves it: the text shows 7 while the
+value stays 3, until Enter (probed while building this; the "Between steps" variant shows it on each version).
 
 What a `LadSpinner` spares an app:
 - the rounding, written once and exact in decimal;
@@ -52,12 +52,13 @@ What a `LadSpinner` spares an app:
 
 `LadSpinner<T> extends Control implements LadField<T>`. It cannot extend `Spinner`: `Spinner.valueProperty()` is final and
 returns a read-only property, which `LadField<T>` cannot override. It keeps the `spinner` style class and Modena's look:
-an editor and two arrow buttons.
+an editor and two arrow buttons on its right (Modena's other arrow layouts are not drawn).
 
 ```java
 LadSpinner<Integer> size  = LadSpinner.forInteger(8, 72);
-LadSpinner<Double>  share = LadSpinner.forDecimal(0.0, 100.0, 5.0, "0", "%").fit(Fit.NEAREST);
-LadSpinner<Integer> iso   = LadSpinner.of(Steps.items(isoSpeeds, n -> n)).fit(Fit.NEAREST);
+LadSpinner<Double>  share = LadSpinner.forDecimal(0.0, 100.0, 5.0, "0", "%");
+LadSpinner<Integer> iso   = LadSpinner.of(Steps.items(isoSpeeds, n -> n), Converters.integer());
+iso.setFit(LadSpinner.Fit.NEAREST);
 ```
 
 ### Typing: a `LadTextField` with arrows
@@ -69,23 +70,35 @@ editor's. Typing therefore follows the text field's rules on every JavaFX versio
 - Escape to revert;
 - `edited` while the text differs from the value.
 
+The editor takes the focus, and the spinner shows it as its own (it is `:focused` while its editor is), so Modena draws
+the spinner's focus as it does for a `Spinner`. The spinner's states are mirrored from the editor and styled on the
+spinner, through looked-up colours that reach the editor; the editor's own `lad-text-field` class is taken off, so an
+app themes one thing, `.lad-spinner`. The app's tooltip, accessible text and accessible help set on the spinner go to the
+editor, which a screen reader reads.
+
 ### The steps
 
 The steps are one hook, a property of the spinner:
 
 ```java
 public interface Steps<T> {
-    T step(T from, int count);   // the value count steps from `from` (negative is down); null when there is none
-    T nearest(T value);          // the step closest to value; null when the steps cannot measure distance
+    T step(T from, int count);    // count steps from `from` (negative is down), or the last step that way; null when at the end
+    T first();
+    T last();
+    boolean contains(T value);    // whether value is a step
+    default T nearest(T value)  { return null; }   // the closest step; null when the steps cannot measure distance
+    default boolean inRange(T value) { return true; }
+    default List<Observable> dependencies() { return emptyList(); }   // a list that may change
 }
 ```
 
-- `count` lets one call make a big move: Page Up/Down is ten steps, Home and End are the first and last.
+- `count` lets one call make a big move: Page Up/Down is ten steps. Home and End stay the editor's (the caret).
 - It is a pure function of the value. The spinner holds the value; the steps never change it, only answer.
-- The arrows and the keys go through `step`. A step outside the steps (`null`) does nothing: the list does not wrap
-  unless the steps wrap (`Steps.wrapping(steps)`).
+- The arrows and the keys go through `step`. At the end (`null`), nothing happens and that arrow is off, unless the
+  spinner wraps (`wrapAround`, a property of the spinner, as on a `SpinnerValueFactory`).
 - `step` from a value that is not on a step goes to the nearest step in that direction, so stepping always gets back
-  onto the steps.
+  onto the steps. From outside the range it comes back in at the near end; from a value the steps cannot place (an item
+  not in a list with no measure), the first step going up and the last going down.
 
 The built-ins cover the expected cases:
 
@@ -93,7 +106,7 @@ The built-ins cover the expected cases:
 |---|---|---|
 | `Steps.integers(min, max, step)` | `min`, `min + step`, … up to `max` | by value |
 | `Steps.decimals(min, max, step)` | the same, exact in decimal | by value |
-| `Steps.items(list)` | along an `ObservableList<T>`, in its order | none: an item matches or it doesn't |
+| `Steps.items(list)` | along a `List<T>`, in its order (watched when it is an `ObservableList`) | none: an item matches or it doesn't |
 | `Steps.items(list, measure)` | the same | by a number for each item (`T -> double`) |
 
 The measure is what lets a list of anything sit on a scale. ISO speeds are numbers and measure as themselves. A list of
@@ -112,9 +125,10 @@ in a list.
 | `EXACT` | refused, invalid | "Not a step: 0.3 or 0.4" (the two around it) |
 
 - `ANY` is the default because it is what a `Spinner` does: a plain field acts as its JavaFX control.
-- `NEAREST` and `EXACT` need `nearest`. Setting either on steps that cannot measure distance is refused with an
-  `IllegalArgumentException`, not left to fail later.
-- **Out of range is invalid whatever the `fit`**, with a message giving the range ("Between 0 and 100 %"). It is never
+- `NEAREST` rounds only where the steps can measure distance; on a list with no measure it is `ANY`. `EXACT` works on
+  any steps: on such a list, a value not in it is "Not one of the choices". (Refusing `NEAREST` there was considered and
+  left out: the steps can change after the fit is set, so the refusal could only come late.)
+- **Out of range is invalid whatever the `fit`**, with a message giving the range ("From 0 to 100 %", the first and the last step as shown). It is never
   pulled in: resolution is rounded, range is not.
 - A value set by code is never rounded: it is shown as it is, and marked invalid when `EXACT` or out of range. Only what
   the person types is fitted, as only what the person types is parsed.
@@ -123,7 +137,7 @@ in a list.
 
 `steps` is a property, and a list given to `Steps.items` may change. **The value stays.** If it is no longer on the
 steps, it is shown, and it is invalid under `EXACT` or out of range. Moving to the new steps is the app's act:
-`spinner.commit(spinner.getSteps().nearest(spinner.getValue()))`, or nothing, to keep the value and show it as invalid.
+`spinner.commitValue(spinner.getSteps().nearest(spinner.getValue()))`, or nothing, to keep the value and show it as invalid.
 `refresh()` shows the value again when something the converter reads has changed, as on the text field.
 
 ### Stepping and commits
@@ -136,17 +150,22 @@ steps, it is shown, and it is invalid under `EXACT` or out of range. Moving to t
   for its answer.
 - A step from typed text that has not been committed commits the text first. If the text is invalid, the step is
   refused and the message stays.
+- A step that a check says error about (beyond an app's bound) is not taken: it is shown as the person's edit, with its
+  message, as if typed.
+- `step(count)`, `increment()` and `decrement()` are public, for an app's own buttons; `commitValue(v)` commits a value
+  as if typed.
 
 ### Checks
 
-The built-in checks are validators, each with a default message an app can replace: the range, and under `EXACT`, on a
-step. The app adds its own by name, as on every field. A bound that depends on another field (a maximum that is another
+The built-in checks are validators in the spinner's checks, as `"range"` and `"step"` (under `EXACT`, on a step). An app
+replaces one for another message (`rangeCheck(message)`, `stepCheck(between, notAChoice)` make them) or removes it. The app adds its own by name, as on every field. A bound that depends on another field (a maximum that is another
 value times two) is a validator on a property: it marks steps beyond it invalid, and does not take them away.
 
 ### States and the look
 
-- `:invalid`, `:warning`, `:pending`, `:edited`, `:read-only`, `:disabled`, `:key-focus`, on the spinner and its editor,
-  styled as the text field is. The arrows are disabled while pending and at the ends of the steps.
+- `:invalid`, `:warning`, `:pending`, `:edited`, `:read-only`, on the spinner, styled as the text field is, on the
+  spinner's border and the editor. The arrows are off (faded) while pending, read-only, and at the ends of the steps.
+  The wait cursor shows over the editor too: the editor uses the spinner's stylesheet for that rule.
 - At rest, the look is Modena's spinner. `LadSpinnerStyleTest`, in the workbench, reads each state back.
 
 ### Making it your own
@@ -167,16 +186,19 @@ The user documentation shows the common uses and one example of each hook. It do
 
 ## The variants (in the workbench)
 
-1. An integer range, a decimal range with a unit, and a list of items, each with `ANY`, `NEAREST` and `EXACT` side by side.
-2. A plain `Spinner` beside a `LadSpinner`: type a value off the steps, and one out of range, then leave the field. Shown
-   on each JavaFX version.
-3. Steps that change while the value stays, beside a spinner that commits `nearest` when they change.
-4. Steps of an app's own (zoom levels that double) and items with a measure (paper sizes by width).
+1. States, beside Modena's spinner, and the same with the Ladrillo palette.
+2. Between steps: Modena's spinner, then `ANY`, `NEAREST` and `EXACT` on steps of 0.1. Type a value off the steps, and
+   one out of range, then leave the field, on each JavaFX version.
+3. Steps that change: the days of the month chosen above, one spinner keeping its value, one committing `nearest`.
+4. Steps and text of an app's own: a time of day in steps of 15 minutes with a converter of its own, wrapping; zoom
+   levels that double, measured by themselves.
 5. Submitted, with a slow answer and a fast run of steps.
 
 ## Open
 
 - Two items with the same measure: `nearest` picks the first in list order. Should `Steps.items` refuse such a list?
 - Under `NEAREST`, is the rewritten text enough, or should the field say so ("Rounded to 0.40")?
-- `step` from a value off the steps goes to the nearest step in that direction. For items with no measure there is no
-  direction; proposed: the first item going up, the last going down.
+- The arrows are 13 px tall, as Modena's are: under the 24 px a target should have. The keys reach every step; should
+  the spinner be taller, or the arrows side by side, for touch?
+- Assistive tools read the editor, a text field: they get the value and the messages, but not a spinner's role or its
+  increment and decrement actions. Worth adding when it is tried with a screen reader.

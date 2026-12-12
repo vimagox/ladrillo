@@ -66,7 +66,7 @@ The needs, by the release they would go into:
     cells, no prompt text and weaker accessibility. A value no longer among the items is invalid, not changed.
   - `LadSegmentedControl`: one of a few words, and one is always chosen (built; `design/segmented-control.md`). A
     row of Modena's toggle buttons, as JavaFX has no segmented control.
-  - `LadSpinner`: a value stepped or typed, with a choice of what happens to a value between steps (designed;
+  - `LadSpinner`: a value stepped or typed, with a choice of what happens to a value between steps (built;
     `design/spinner.md`).
 - `SearchField`: a `LadTextField` that reads as search, with a clear button, Escape to clear,
   and matching that ignores case, spaces and underscores.
@@ -118,7 +118,7 @@ helpers (Abanico has its own).
    `AGENTS.md`, the workbench module wired to Abanico, and an empty site at vimagox.co/ladrillo (a second deploy key on
    vimagox.co, for this repository's CI).
 2. **0.1**: the first components, each written in `ladrillo` with its variants and checks in the workbench.
-   `LadTextField` (with `Submission`), `LadCheckBox`, `LadComboBox` and `LadSegmentedControl` are in `ladrillo`, with
+   `LadTextField` (with `Submission`), `LadCheckBox`, `LadComboBox`, `LadSegmentedControl` and `LadSpinner` are in `ladrillo`, with
    their style tests in the workbench; their looks wait for a person.
 3. **The site**: landing page, a page per component (its variants as pictures, its API, its style classes), and the catalog.
 4. **Maven Central**: needs the `co.vimagox` namespace verified (a DNS TXT record on vimagox.co, which is on Cloudflare),
