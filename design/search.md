@@ -123,7 +123,7 @@ Each gets its own note; their needs shaped `TextMatch`.
   them, opened; the words of an item are a function the app gives (they need not be shown in the tree). Clearing gives
   back the tree as it was: the same items, the same branches open and closed, the same selection. It can also list one
   result per matching word, for a `SearchResults`.
-- **`SearchHighlight`**, over any node: marks every text on it that matches (a style class), one of them as the current
+- **`SearchHighlight`** (built; `design/search-highlight.md`), over any node: marks every text on it that matches (a style class), one of them as the current
   match, opens a collapsed `TitledPane` around the current one and scrolls it into view; `next()` and `previous()` move
   through them.
 

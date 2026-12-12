@@ -1,8 +1,8 @@
 # Using search
 
 The search parts help a screen find things: `TextMatch`, one rule for what a match is; `LadSearchField`, a box that
-reads as search; `SearchResults`, the matches in a list under it; and `TreeFilter`, a tree filtered by text. They are in
-`co.vimagox.ladrillo.search`.
+reads as search; `SearchResults`, the matches in a list under it; `TreeFilter`, a tree filtered by text; and
+`SearchHighlight`, the matches marked on a page. They are in `co.vimagox.ladrillo.search`.
 
 ## What a match is
 
@@ -81,6 +81,22 @@ filter.bindTo(field.queryProperty());                  // filters at each query 
   `filter.changeTree(() -> ...)`, which gives it back, runs your change and filters again.
 - **One result per word**: `results.setFind(q -> filter.matches(q, 50))` lists every matching word with its item, for
   a `SearchResults` under the field.
+
+## The matches marked on a page
+
+```java
+SearchHighlight marks = SearchHighlight.over(page);
+marks.bindTo(field.queryProperty());
+next.setOnAction(e -> marks.next());                  // and previous(); both stop at the ends
+```
+
+- Every label, button, titled pane title or `Text` under the page that matches gets the style class `search-match` and a
+  pale warm tint; the current one, `search-match-current` and a stronger tint. A stylesheet of yours changes them:
+  `.search-match { -fx-background-color: ...; }`.
+- The current match is shown: the closed sections around it open, its tab is selected, the page scrolls to it. The focus
+  stays in the search box.
+- `setTarget(n -> n.getParent())` marks the row rather than the label. `setIncludesFieldText(true)` searches what is
+  typed in fields too. `setRoot(otherPage)` moves the marks; `reapply()` after the page changed.
 
 ## The look
 
