@@ -1,0 +1,15 @@
+/* Modena's focus ring only for the keyboard. Modena draws a focused control's ring in place of its border, so without
+   :key-focus the ring takes the border's own colour, and with it (set by KeyFocus) the focus colour. Change
+   -lad-focus-color and -lad-faint-focus-color to give the ring another colour. */
+
+.root {
+    -lad-focus-color: #039ED3;
+    -lad-faint-focus-color: #039ED322;
+    -fx-focus-color: -fx-outer-border;
+    -fx-faint-focus-color: transparent;
+}
+
+*:key-focus {
+    -fx-focus-color: -lad-focus-color;
+    -fx-faint-focus-color: -lad-faint-focus-color;
+}

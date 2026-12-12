@@ -89,8 +89,9 @@ The needs, by the release they would go into:
 - `ConfirmOverlay`: a confirmation inside the window (a scrim and a card), not a new window.
 - `NoticeBar`: a slim message at the top of a pane, with actions and a close button.
 - `OperationStatus`: one line: a spinner while working, a check that fades when done, an alert that stays.
-- `KeyFocus`: the `:key-focus` pseudo-class, a focus ring only when the focus came from the keyboard.
-- `Tooltips`: tooltips that show in time and stay long enough to read, on Java 8 too.
+- `KeyFocus`: the `:key-focus` pseudo-class, a focus ring only when the focus came from the keyboard (built;
+  `design/key-focus.md`).
+- `Tooltips`: tooltips that show in time and stay long enough to read, on Java 8 too (built; `design/tooltips.md`).
 
 **0.2, layout and motion**
 - `CardGrid`: cards in as many columns as the width allows.
