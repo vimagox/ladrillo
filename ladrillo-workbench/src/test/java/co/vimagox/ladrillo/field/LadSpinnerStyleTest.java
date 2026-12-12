@@ -64,6 +64,7 @@ public class LadSpinnerStyleTest {
 
         States(String... stylesheets) {
             plain.setEditable(true);
+            plain.getStyleClass().add("arrows-on-right-horizontal");
             edited.getEditor().setText("7");
             invalid.setValue(42);
             warning.validate("high", Validators.rule(v -> v < 3, Message.warning("3 or more")));
@@ -100,6 +101,25 @@ public class LadSpinnerStyleTest {
                 assertEquals(arrow, String.valueOf(look(s.plain.lookup(arrow)).fills()), String.valueOf(look(s.value.lookup(arrow)).fills()));
             }
             assertEquals("height", s.plain.getHeight(), s.value.getHeight(), 0.01);
+            for (String arrow : new String[]{".increment-arrow", ".decrement-arrow"}) {
+                assertEquals(arrow + " turned", s.plain.lookup(arrow).getRotate(), s.value.lookup(arrow).getRotate(), 0.01);
+            }
+            return null;
+        });
+    }
+
+    @Test
+    public void theArrowsAreSideBySideAndBigEnoughToHit() throws Exception {
+        fx(() -> {
+            States s = new States();
+            Node up = s.value.lookup(".increment-arrow-button");
+            Node down = s.value.lookup(".decrement-arrow-button");
+            for (Node arrow : new Node[]{up, down}) {
+                assertTrue("width " + arrow.getLayoutBounds().getWidth(), arrow.getLayoutBounds().getWidth() >= 24);
+                assertEquals("as tall as the field", s.value.getHeight(), arrow.getLayoutBounds().getHeight(), 0.01);
+            }
+            assertTrue("down, then up", down.getLayoutX() < up.getLayoutX());
+            assertTrue("on the right of the editor", down.getLayoutX() >= s.value.getEditor().getLayoutBounds().getWidth());
             return null;
         });
     }

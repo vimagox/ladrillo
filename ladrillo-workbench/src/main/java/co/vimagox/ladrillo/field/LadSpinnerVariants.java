@@ -58,6 +58,7 @@ public final class LadSpinnerVariants implements VariantSet {
         spinner.variantWith("Between steps", ctx -> {
             Spinner<Double> plain = new Spinner<>(0.0, 1.0, 0.0, 0.1);
             plain.setEditable(true);
+            plain.getStyleClass().add("arrows-on-right-horizontal");
             LadSpinner<Double> any = tenths(LadSpinner.Fit.ANY);
             LadSpinner<Double> nearest = tenths(LadSpinner.Fit.NEAREST);
             LadSpinner<Double> exact = tenths(LadSpinner.Fit.EXACT);
@@ -136,6 +137,7 @@ public final class LadSpinnerVariants implements VariantSet {
     private static Node states() {
         Spinner<Integer> plain = new Spinner<>(0, 10, 3);
         plain.setEditable(true);
+        plain.getStyleClass().add("arrows-on-right-horizontal");
         LadSpinner<Integer> value = count(3);
         LadSpinner<Integer> edited = count(3);
         edited.getEditor().setText("7");

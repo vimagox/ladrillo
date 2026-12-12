@@ -52,7 +52,9 @@ What a `LadSpinner` spares an app:
 
 `LadSpinner<T> extends Control implements LadField<T>`. It cannot extend `Spinner`: `Spinner.valueProperty()` is final and
 returns a read-only property, which `LadField<T>` cannot override. It keeps the `spinner` style class and Modena's look:
-an editor and two arrow buttons on its right (Modena's other arrow layouts are not drawn).
+an editor and two arrow buttons side by side on its right, down then up, in Modena's `arrows-on-right-horizontal` layout.
+Each arrow is as tall as the field and at least 24 px wide, so it is easy to hit; Modena's default layout stacks them,
+each half the field's height (13 px), under what a target should be. Modena's other layouts are not drawn.
 
 ```java
 LadSpinner<Integer> size  = LadSpinner.forInteger(8, 72);
@@ -198,7 +200,5 @@ The user documentation shows the common uses and one example of each hook. It do
 
 - Two items with the same measure: `nearest` picks the first in list order. Should `Steps.items` refuse such a list?
 - Under `NEAREST`, is the rewritten text enough, or should the field say so ("Rounded to 0.40")?
-- The arrows are 13 px tall, as Modena's are: under the 24 px a target should have. The keys reach every step; should
-  the spinner be taller, or the arrows side by side, for touch?
 - Assistive tools read the editor, a text field: they get the value and the messages, but not a spinner's role or its
   increment and decrement actions. Worth adding when it is tried with a screen reader.

@@ -57,7 +57,8 @@ import java.util.function.Function;
  * steps sends one value at a time, each from the answered one. Holding an arrow repeats steps only without a handler.
  *
  * <p>Style classes {@code lad-spinner} and Modena's {@code spinner}: an editor ({@code text-field}) and two arrow buttons
- * ({@code increment-arrow-button}, {@code decrement-arrow-button}), on the right. Pseudo-classes {@code :edited},
+ * ({@code increment-arrow-button}, {@code decrement-arrow-button}), side by side on the right, as Modena's
+ * {@code arrows-on-right-horizontal} draws them, each as tall as the field and at least 24 px wide. Pseudo-classes {@code :edited},
  * {@code :invalid}, {@code :warning}, {@code :pending}, {@code :read-only}; looked-up colours {@code -lad-edited},
  * {@code -lad-invalid}, {@code -lad-invalid-tint}, {@code -lad-warning}, {@code -lad-pending}. The editor takes the
  * focus, the label as its accessible text and the messages as its accessible help; the app's tooltip, accessible text and
@@ -78,6 +79,7 @@ public class LadSpinner<T> extends Control implements LadField<T> {
     }
 
     private static final int PAGE = 10;
+    private static final double MIN_TARGET = 24;
 
     private final ObjectProperty<Steps<T>> steps;
     private final ObjectProperty<StringConverter<T>> converter;
@@ -109,7 +111,8 @@ public class LadSpinner<T> extends Control implements LadField<T> {
         };
         editor.getStyleClass().remove("lad-text-field");     // the spinner's states style it, from the spinner
         editor.setCommitPolicy(LadTextField.CommitPolicy.ENTER_OR_FOCUS_LOSS);
-        getStyleClass().addAll("spinner", "lad-spinner");
+        // Modena's layout with the arrows side by side on the right: each as tall as the field, so easy to hit
+        getStyleClass().addAll("spinner", "lad-spinner", "arrows-on-right-horizontal");
         setFocusTraversable(false);                          // the editor is: it is the spinner's stop for Tab
 
         editor.getValidators().put("range", rangeCheck((first, last) -> "From " + first + " to " + last));
@@ -459,7 +462,7 @@ public class LadSpinner<T> extends Control implements LadField<T> {
         return new ArrowsSkin(this);
     }
 
-    /** The editor, and the two arrows stacked on its right, each half its height. */
+    /** The editor, and the two arrows side by side on its right (down, then up), each as tall as the field. */
     private static final class ArrowsSkin extends SkinBase<LadSpinner<?>> {
         private final TextField editor;
         private final StackPane up;
@@ -473,27 +476,27 @@ public class LadSpinner<T> extends Control implements LadField<T> {
             getChildren().addAll(editor, up, down);
         }
 
+        /** One arrow's width: Modena's, and at least a target's (24 px). */
         private double arrowWidth() {
-            return Math.max(up.prefWidth(-1), down.prefWidth(-1));
+            return Math.ceil(Math.max(MIN_TARGET, Math.max(up.prefWidth(-1), down.prefWidth(-1))));
         }
 
         @Override
         protected void layoutChildren(double x, double y, double w, double h) {
-            double aw = Math.ceil(arrowWidth());
-            double half = Math.round(h / 2);
-            editor.resizeRelocate(x, y, Math.max(0, w - aw), h);
-            up.resizeRelocate(x + w - aw, y, aw, half);
-            down.resizeRelocate(x + w - aw, y + half, aw, h - half);
+            double aw = arrowWidth();
+            editor.resizeRelocate(x, y, Math.max(0, w - 2 * aw), h);
+            down.resizeRelocate(x + w - 2 * aw, y, aw, h);
+            up.resizeRelocate(x + w - aw, y, aw, h);
         }
 
         @Override
         protected double computeMinWidth(double height, double top, double right, double bottom, double left) {
-            return left + editor.minWidth(height) + arrowWidth() + right;
+            return left + editor.minWidth(height) + 2 * arrowWidth() + right;
         }
 
         @Override
         protected double computePrefWidth(double height, double top, double right, double bottom, double left) {
-            return left + editor.prefWidth(height) + arrowWidth() + right;
+            return left + editor.prefWidth(height) + 2 * arrowWidth() + right;
         }
 
         @Override
@@ -503,7 +506,7 @@ public class LadSpinner<T> extends Control implements LadField<T> {
 
         @Override
         protected double computePrefHeight(double width, double top, double right, double bottom, double left) {
-            return top + editor.prefHeight(-1) + bottom;     // the arrows share its height, as in Modena's spinner
+            return top + editor.prefHeight(-1) + bottom;     // the arrows are as tall as the editor
         }
 
         @Override

@@ -282,7 +282,7 @@ public class CopiesSpinner extends LadSpinner<Integer> {
 ## The look
 
 At rest, each field looks exactly like its Modena control (a segmented control like Modena's toggle buttons, a spinner
-like Modena's spinner). Each state
+like Modena's spinner with its arrows side by side, each as tall as the field). Each state
 has its own look, through pseudo-classes (only a text field and a spinner have `:edited` and `:read-only`; a check box shows its states
 on its box, a segmented control on its segments):
 
