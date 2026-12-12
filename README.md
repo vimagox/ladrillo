@@ -1,4 +1,7 @@
-<img src="brand/ladrillo-logo.svg" alt="Ladrillo" width="280">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/ladrillo-brick-wordmark-dark.svg">
+  <img src="brand/ladrillo-brick-wordmark-light.svg" alt="Ladrillo" width="280">
+</picture>
 
 **The building blocks for your JavaFX components.**
 
