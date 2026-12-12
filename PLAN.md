@@ -64,7 +64,8 @@ The needs, by the release they would go into:
   - `LadCheckBox`: one of two values of any type (built; `design/check-box.md`).
   - `LadComboBox`: one of many items (built; `design/combo-box.md`), on `ComboBox` rather than `ChoiceBox`, which has no
     cells, no prompt text and weaker accessibility. A value no longer among the items is invalid, not changed.
-  - `SegmentedControl`, as a field: one of a few words, and one is always chosen.
+  - `LadSegmentedControl`: one of a few words, and one is always chosen (built; `design/segmented-control.md`). A
+    row of Modena's toggle buttons, as JavaFX has no segmented control.
 - `SearchField`: a `LadTextField` that reads as search, with a clear button, Escape to clear,
   and matching that ignores case, spaces and underscores.
 - `TreeFilter`: filters a `TreeView` by text, keeping the ancestors of every match and opening them.
@@ -115,8 +116,8 @@ helpers (Abanico has its own).
    `AGENTS.md`, the workbench module wired to Abanico, and an empty site at vimagox.co/ladrillo (a second deploy key on
    vimagox.co, for this repository's CI).
 2. **0.1**: the first components, each written in `ladrillo` with its variants and checks in the workbench.
-   `LadTextField` (with `Submission`), `LadCheckBox` and `LadComboBox` are in `ladrillo`, with their style tests in the workbench; their
-   looks wait for a person.
+   `LadTextField` (with `Submission`), `LadCheckBox`, `LadComboBox` and `LadSegmentedControl` are in `ladrillo`, with
+   their style tests in the workbench; their looks wait for a person.
 3. **The site**: landing page, a page per component (its variants as pictures, its API, its style classes), and the catalog.
 4. **Maven Central**: needs the `co.vimagox` namespace verified (a DNS TXT record on vimagox.co, which is on Cloudflare),
    a signing key, and Abanico published first or at the same time. With it, the jars carry their sources (`withSourcesJar()`,

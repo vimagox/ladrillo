@@ -5,7 +5,7 @@
 Ladrillo is an open-source library of generic JavaFX components, a level above the built-in controls, for composing your own
 app-specific components. One artifact for JavaFX 8 to 25, with no dependency but JavaFX.
 
-Nothing is released yet. [`docs/using-fields.md`](docs/using-fields.md) shows how to use the fields: `LadTextField`, `LadCheckBox` and `LadComboBox`.
+Nothing is released yet. [`docs/using-fields.md`](docs/using-fields.md) shows how to use the fields: `LadTextField`, `LadCheckBox`, `LadComboBox` and `LadSegmentedControl`.
 [`design/direction.md`](design/direction.md) says what Ladrillo is and how its components are layered;
 [`PLAN.md`](PLAN.md) says what comes when.
 

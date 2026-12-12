@@ -1,0 +1,41 @@
+/*
+ * LadSegmentedControl: a row of Modena's toggle buttons, drawn as one piece with Modena's pill classes (left-pill,
+ * center-pill, right-pill), with the states of a field. Modena draws each segment from looked-up colours; these rules
+ * change them on the segments, so the chosen look, the hover and the focus stay Modena's. Every colour is a looked-up
+ * colour: an app re-themes the row with a rule of its own on .lad-segmented-control (the Ladrillo palette does).
+ */
+.lad-segmented-control {
+    -lad-pending: #CDEAF5;
+    -lad-invalid: #C62828;
+    -lad-invalid-tint: #FCEDED;
+    -lad-warning: #B26A00;
+}
+
+/* a check says error (or the value is not among the items): every segment's border, the others' fill and the focus ring */
+.lad-segmented-control:invalid > .segments > .segment {
+    -fx-outer-border: -lad-invalid;
+    -fx-body-color: -lad-invalid-tint;
+    -fx-focus-color: -lad-invalid;
+    -fx-faint-focus-color: transparent;
+}
+
+/* a check warns: every segment's border and the focus ring */
+.lad-segmented-control:warning > .segments > .segment {
+    -fx-outer-border: -lad-warning;
+    -fx-focus-color: -lad-warning;
+    -fx-faint-focus-color: transparent;
+}
+
+/* a click is out (a request waits for its answer): the clicked segment is filled, the wait cursor, no click */
+.lad-segmented-control:pending {
+    -fx-cursor: wait;
+}
+
+.lad-segmented-control:pending > .segments > .segment {
+    -fx-outer-border: derive(-fx-accent, 30%);
+}
+
+/* Modena's chosen segment is a highlight, a border and a body drawn from -fx-color: the body is the pending fill */
+.lad-segmented-control:pending > .segments > .segment:selected {
+    -fx-background-color: -fx-shadow-highlight-color, -fx-outer-border, -lad-pending;
+}

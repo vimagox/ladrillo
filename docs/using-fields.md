@@ -1,7 +1,8 @@
 # Using the fields
 
 A Ladrillo field is a JavaFX control with a typed value: `LadTextField<T> extends TextField`, `LadCheckBox<T> extends
-CheckBox`, `LadComboBox<T> extends ComboBox<T>`. Used on its own it acts as its JavaFX control does; what it adds is the value of your type, checks with their messages, and a look for each state. To send
+CheckBox`, `LadComboBox<T> extends ComboBox<T>`, and `LadSegmentedControl<T>`, a row of toggle buttons (JavaFX has no
+segmented control). Used on its own each acts as its JavaFX control does; what it adds is the value of your type, checks with their messages, and a look for each state. To send
 the value somewhere that answers later (a device, a server), attach a `Submission`: the field then waits for the answer.
 
 ## Which one to use
@@ -12,6 +13,7 @@ the value somewhere that answers later (a device, a server), attach a `Submissio
 | Text that stands for a value: a number, a unit, text with rules | `LadTextField` |
 | One of two values: on or off, 1 or 0, `"ON"` or `"OFF"` | `LadCheckBox` (a plain `CheckBox` for a boolean with no checks) |
 | One of a list of items, above all a list that changes | `LadComboBox` |
+| One of a few words, all in sight: a mode, a unit, a range | `LadSegmentedControl` |
 | A value that is sent and answered later | either field, with a `Submission` attached |
 | The Ladrillo colours, on any control | `ladrillo.css` on the scene (see [The look](#the-look)) |
 
@@ -184,10 +186,31 @@ rate.validate("required", Validators.required());
   Tab gets through until the answer, which is then shown.
 - Not editable, and its selection model is its own: do not replace it.
 
+## One of a few words
+
+`LadSegmentedControl<T>` shows every item as a segment of one row, the value's chosen:
+
+```java
+LadSegmentedControl<String> range = LadSegmentedControl.of("Mid", "Low", "Mid", "High");
+LadSegmentedControl<Integer> zoom = LadSegmentedControl.of(null, 50, 100, 200);
+zoom.validate("required", Validators.required());
+```
+
+- **A click is a commit**, or the space bar on a segment; then `onAction` runs. One segment is always chosen: a click on
+  the chosen one does nothing. `items` and `converter` work as a combo box's.
+- **The keys**: Tab stops once, on the chosen segment (or the first); the arrow keys move between the segments, and Home
+  and End to the ends, without choosing: Space chooses.
+- **The value stays when the items change**, as in a `LadComboBox`: a value not among them has no segment and is marked
+  invalid until it is among them again or a segment is clicked. `null` is no value yet: no segment is chosen.
+- **Submitted**: the clicked segment is chosen and filled while the request waits, and no click and no key but Tab gets
+  through until the answer, which is then shown.
+- For a few short words that fit in a row; for more, or longer ones, use a `LadComboBox`.
+
 ## The look
 
-At rest, each field looks exactly like its Modena control. Each state has its own look, through pseudo-classes (a check box
-and a combo box have no `:edited` or `:read-only`; a check box shows its states on its box):
+At rest, each field looks exactly like its Modena control (a segmented control like Modena's toggle buttons). Each state
+has its own look, through pseudo-classes (only a text field has `:edited` and `:read-only`; a check box shows its states
+on its box, a segmented control on its segments):
 
 | Pseudo-class | When | Look |
 |---|---|---|
@@ -197,7 +220,8 @@ and a combo box have no `:edited` or `:read-only`; a check box shows its states 
 | `:pending` | a commit is out, or you set it pending | filled, with the wait cursor |
 | `:read-only` | not `editable` | drawn on the background, not as a box to type in |
 
-The colours are looked-up colours, which you set with a rule on `.lad-text-field` (or `.lad-check-box`, `.lad-combo-box`) in
+The colours are looked-up colours, which you set with a rule on `.lad-text-field` (or `.lad-check-box`, `.lad-combo-box`,
+`.lad-segmented-control`) in
 a stylesheet of the scene or of any parent. A value set on a parent alone does not reach the field.
 
 ```css

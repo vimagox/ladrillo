@@ -26,7 +26,8 @@
 /* the fields' tints, pale steps of Plum: set on the fields, where their own stylesheet sets the defaults */
 .lad-text-field,
 .lad-check-box,
-.lad-combo-box {
+.lad-combo-box,
+.lad-segmented-control {
     -lad-edited: #F8EEF6;
     -lad-pending: #EBD2E7;
 }
