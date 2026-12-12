@@ -1,32 +1,21 @@
 package co.vimagox.ladrillo.field;
 
-import javafx.beans.InvalidationListener;
-import javafx.beans.Observable;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ReadOnlyBooleanProperty;
-import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleObjectProperty;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
-import javafx.beans.value.ObservableValue;
-import javafx.collections.FXCollections;
-import javafx.collections.MapChangeListener;
 import javafx.collections.ObservableList;
 import javafx.collections.ObservableMap;
-import javafx.css.PseudoClass;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Tooltip;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.util.StringConverter;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 
 /**
  * A text field with a typed value: a {@link TextField} whose text is the person's edit of a value of the app's type, through
@@ -71,52 +60,16 @@ public class LadTextField<T> extends TextField implements LadField<T> {
         EXPLICIT
     }
 
-    /** Where the field shows what its checks say. */
-    public enum MessageDisplay {
-        /** In the field's tooltip, in place of the app's own while there are messages (the default). */
-        TOOLTIP,
-        /** Nowhere but the accessible help: whoever lays the field out shows {@link #getMessages()}. */
-        NONE
-    }
-
-    private static final PseudoClass EDITED = PseudoClass.getPseudoClass("edited");
-    private static final PseudoClass INVALID = PseudoClass.getPseudoClass("invalid");
-    private static final PseudoClass WARNING = PseudoClass.getPseudoClass("warning");
-    private static final PseudoClass PENDING = PseudoClass.getPseudoClass("pending");
-    private static final PseudoClass READ_ONLY = PseudoClass.getPseudoClass("read-only");
-
     private final ObjectProperty<StringConverter<T>> converter;
     private final ObjectProperty<T> value = new SimpleObjectProperty<>(this, "value");
-    private final ReadOnlyBooleanWrapper edited = new ReadOnlyBooleanWrapper(this, "edited");
-    private final ReadOnlyBooleanWrapper valid = new ReadOnlyBooleanWrapper(this, "valid", true);
-    private final ObservableList<Message> messages = FXCollections.observableArrayList();
-    private final ObservableList<Message> messagesView = FXCollections.unmodifiableObservableList(messages);
-    private final ObservableMap<String, Validator<? super T>> validators = FXCollections.observableMap(new LinkedHashMap<>());
     private final ObjectProperty<CommitHandler<T>> commitHandler = new SimpleObjectProperty<>(this, "commitHandler");
     private final BooleanProperty pending = new SimpleBooleanProperty(this, "pending");
     private final ObjectProperty<CommitPolicy> commitPolicy = new SimpleObjectProperty<>(this, "commitPolicy", CommitPolicy.AUTO);
-    private final ObjectProperty<MessageDisplay> messageDisplay = new SimpleObjectProperty<>(this, "messageDisplay", MessageDisplay.TOOLTIP);
-    private final StringProperty label = new SimpleStringProperty(this, "label");
-    private final StringProperty help = new SimpleStringProperty(this, "help");
-
-    private final Tooltip messageTooltip = new Tooltip();
-    // reads what changed, so that it tells again next time (an observable not read since its last change says nothing more)
-    private final InvalidationListener recheck = o -> {
-        if (o instanceof ObservableValue) {
-            ((ObservableValue<?>) o).getValue();
-        }
-        refresh();
-    };
-    private final List<Observable> watched = new ArrayList<>();
+    private final FieldSupport<T> support = new FieldSupport<>(this, this::pseudoClassStateChanged, this::refresh);
 
     private T candidate;              // the text as a value, when it is one
     private T pendingValue;           // what was committed, while pending
     private boolean settingText;
-    // what the app set itself: shown whenever the field has nothing of its own to show there
-    private boolean settingOwn;
-    private Tooltip appTooltip;
-    private String appAccessibleText;
-    private String appAccessibleHelp;
 
     /** A field whose value goes to and from text through {@code converter}. */
     public LadTextField(StringConverter<T> converter) {
@@ -135,31 +88,9 @@ public class LadTextField<T> extends TextField implements LadField<T> {
             setTextQuietly(format(getValue()));
             refresh();
         });
-        validators.addListener((MapChangeListener<String, Validator<? super T>>) c -> {
-            rewatch();
-            refresh();
-        });
         pending.addListener((o, was, now) -> onPending(now));
-        commitHandler.addListener(recheck);
-        editableProperty().addListener(recheck);
-        messageDisplay.addListener(recheck);
-        help.addListener(recheck);
-        label.addListener(recheck);
-        tooltipProperty().addListener((o, was, now) -> {
-            if (!settingOwn) {
-                appTooltip = now;
-            }
-        });
-        accessibleTextProperty().addListener((o, was, now) -> {
-            if (!settingOwn) {
-                appAccessibleText = now;
-            }
-        });
-        accessibleHelpProperty().addListener((o, was, now) -> {
-            if (!settingOwn) {
-                appAccessibleHelp = now;
-            }
-        });
+        commitHandler.addListener(support.recheck);
+        editableProperty().addListener(support.recheck);
 
         addEventFilter(KeyEvent.KEY_PRESSED, this::onKey);
         focusedProperty().addListener((o, was, now) -> {
@@ -304,19 +235,6 @@ public class LadTextField<T> extends TextField implements LadField<T> {
 
     // ---- the checks
 
-    private void rewatch() {
-        for (Observable o : watched) {
-            o.removeListener(recheck);
-        }
-        watched.clear();
-        for (Validator<? super T> v : validators.values()) {
-            for (Observable o : v.dependencies()) {
-                o.addListener(recheck);
-                watched.add(o);
-            }
-        }
-    }
-
     /** Checks again what the field shows: after something a check reads changed in a way the field cannot see. */
     public void refresh() {
         boolean isPending = isPending();
@@ -327,74 +245,26 @@ public class LadTextField<T> extends TextField implements LadField<T> {
         if (isPending) {
             isEdited = false;
             candidate = pendingValue != null ? pendingValue : getValue();
-            check(candidate, found);
+            support.check(candidate, found);
         } else if (text.equals(format(getValue()))) {
             isEdited = false;
             candidate = getValue();
-            check(candidate, found);
+            support.check(candidate, found);
         } else if (text.trim().isEmpty()) {
             isEdited = getValue() != null;
-            check(null, found);
+            support.check(null, found);
         } else {
             try {
                 candidate = getConverter().fromString(text);
                 isEdited = !Objects.equals(candidate, getValue());
-                check(candidate, found);
+                support.check(candidate, found);
             } catch (RuntimeException e) {
                 isEdited = true;
                 String m = e.getMessage();
                 found.add(Message.error(m == null || m.isEmpty() ? "Not a valid value" : m));
             }
         }
-        found.sort((a, b) -> a.getSeverity().compareTo(b.getSeverity()));
-        if (!found.equals(messages)) {
-            messages.setAll(found);
-        }
-        boolean hasError = found.stream().anyMatch(Message::isError);
-        boolean hasWarning = found.stream().anyMatch(m -> m.getSeverity() == Message.Severity.WARNING);
-
-        edited.set(isEdited);
-        valid.set(!hasError);
-        pseudoClassStateChanged(EDITED, isEdited);
-        pseudoClassStateChanged(INVALID, hasError);
-        pseudoClassStateChanged(WARNING, !hasError && hasWarning);
-        pseudoClassStateChanged(PENDING, isPending);
-        pseudoClassStateChanged(READ_ONLY, !isEditable());
-        showOwn(found);
-    }
-
-    /** The messages in the tooltip and the accessible help, the label as the accessible text: the app's own wherever it set them. */
-    private void showOwn(List<Message> found) {
-        String said = found.stream().map(Message::getText).collect(Collectors.joining("\n"));
-        settingOwn = true;
-        try {
-            if (appAccessibleText == null && !Objects.equals(getAccessibleText(), getLabel())) {
-                setAccessibleText(getLabel());
-            }
-            String helpNow = !said.isEmpty() ? said : appAccessibleHelp != null ? appAccessibleHelp : getHelp();
-            if (!Objects.equals(getAccessibleHelp(), helpNow)) {
-                setAccessibleHelp(helpNow);
-            }
-            if (getMessageDisplay() == MessageDisplay.TOOLTIP && !said.isEmpty()) {
-                messageTooltip.setText(said);
-                if (getTooltip() != messageTooltip) {
-                    setTooltip(messageTooltip);
-                }
-            } else if (getTooltip() == messageTooltip) {
-                setTooltip(appTooltip);
-            }
-        } finally {
-            settingOwn = false;
-        }
-    }
-
-    private void check(T v, List<Message> found) {
-        for (Validator<? super T> validator : validators.values()) {
-            Message m = validator.validate(v);
-            if (m != null) {
-                found.add(m);
-            }
-        }
+        support.show(found, isEdited, isPending, !isEditable());
     }
 
     // ---- helpers
@@ -444,7 +314,7 @@ public class LadTextField<T> extends TextField implements LadField<T> {
         return LadTextField.class.getResource("lad-text-field.css").toExternalForm();
     }
 
-// ---- properties
+    // ---- properties
 
     @Override
     public ObjectProperty<T> valueProperty() {
@@ -453,35 +323,35 @@ public class LadTextField<T> extends TextField implements LadField<T> {
 
     @Override
     public ReadOnlyBooleanProperty editedProperty() {
-        return edited.getReadOnlyProperty();
+        return support.edited.getReadOnlyProperty();
     }
 
     public boolean isEdited() {
-        return edited.get();
+        return support.edited.get();
     }
 
     @Override
     public ReadOnlyBooleanProperty validProperty() {
-        return valid.getReadOnlyProperty();
+        return support.valid.getReadOnlyProperty();
     }
 
     public boolean isValid() {
-        return valid.get();
+        return support.valid.get();
     }
 
     @Override
     public ObservableList<Message> getMessages() {
-        return messagesView;
+        return support.messagesView;
     }
 
     @Override
     public ObservableMap<String, Validator<? super T>> getValidators() {
-        return validators;
+        return support.validators;
     }
 
     /** Adds or replaces the check named {@code name}; returns this field. */
     public LadTextField<T> validate(String name, Validator<? super T> validator) {
-        validators.put(name, validator);
+        support.validators.put(name, validator);
         return this;
     }
 
@@ -520,40 +390,40 @@ public class LadTextField<T> extends TextField implements LadField<T> {
     }
 
     public ObjectProperty<MessageDisplay> messageDisplayProperty() {
-        return messageDisplay;
+        return support.messageDisplay;
     }
 
     public MessageDisplay getMessageDisplay() {
-        return messageDisplay.get();
+        return support.messageDisplay.get();
     }
 
     public void setMessageDisplay(MessageDisplay value) {
-        messageDisplay.set(value);
+        support.messageDisplay.set(value);
     }
 
     @Override
     public StringProperty labelProperty() {
-        return label;
+        return support.label;
     }
 
     public String getLabel() {
-        return label.get();
+        return support.label.get();
     }
 
     public void setLabel(String value) {
-        label.set(value);
+        support.label.set(value);
     }
 
     @Override
     public StringProperty helpProperty() {
-        return help;
+        return support.help;
     }
 
     public String getHelp() {
-        return help.get();
+        return support.help.get();
     }
 
     public void setHelp(String value) {
-        help.set(value);
+        support.help.set(value);
     }
 }

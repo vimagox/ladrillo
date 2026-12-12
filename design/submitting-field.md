@@ -114,7 +114,7 @@ not a class of its own. Other words considered for the model: *confirm* (reads a
 - **The tints are fixed colours**, pale steps of Modena's accent (`-lad-edited`, `-lad-pending`, `-lad-invalid-tint`): JavaFX
   CSS can brighten a colour but not pale it, so they cannot be derived from `-fx-accent`. A theme sets them on
   `.lad-text-field` (the Ladrillo palette does, in Plum); set on a parent alone they do not reach the field.
-- **Messages** show in the field's tooltip by default (`MessageDisplay.TOOLTIP`), and are its accessible help; `NONE` leaves
+- **Messages** show in the field's tooltip by default (`MessageDisplay.TOOLTIP`, an enum of its own since the check box shares it), and are its accessible help; `NONE` leaves
   them to whoever lays the field out. Default message texts are English, and every built-in check takes its own text.
 
 ### Second pass: a plain field by default, and the submission behind `LadField`
