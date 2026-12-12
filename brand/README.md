@@ -7,6 +7,8 @@ The brand book also has mono and wordmark versions and PNG icons; copy them from
 |---|---|
 | `ladrillo-logo.svg` | The logo on light backgrounds |
 | `ladrillo-logo-reversed.svg` | The logo on Ink or dark backgrounds |
+| `ladrillo-brick-wordmark-light.svg` | The name with the brick L as its first letter, on light backgrounds: the site's title |
+| `ladrillo-brick-wordmark-dark.svg` | The same, on Ink or dark backgrounds |
 | `ladrillo-mark.svg` | The L of bricks alone (below 120 px, use this or the icon) |
 | `ladrillo-icon-dark.svg` | The app icon (default) |
 | `ladrillo-icon-light.svg` | The app icon on light contexts |

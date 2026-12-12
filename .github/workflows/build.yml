@@ -65,7 +65,7 @@ jobs:
         run: |
           mkdir -p build/site
           cp -R site/. build/site/
-          cp brand/favicon.svg brand/ladrillo-logo.svg brand/ladrillo-logo-reversed.svg brand/ladrillo-mark.svg build/site/
+          cp brand/favicon.svg brand/ladrillo-brick-wordmark-light.svg brand/ladrillo-brick-wordmark-dark.svg build/site/
       - name: Keep the site
         if: matrix.java == 21
         uses: actions/upload-artifact@v5

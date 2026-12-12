@@ -21,8 +21,9 @@
   body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--ground);
          color: var(--ink); font: 400 17px/1.6 Inter, system-ui, sans-serif; }
   main { max-width: 640px; padding: 64px 24px; }
-  .logo { width: 280px; height: auto; display: block; margin-bottom: 40px; }
-  h1 { font: 700 32px/1.2 Sora, sans-serif; letter-spacing: -0.02em; margin: 0 0 16px; }
+  h1 { margin: 0 0 32px; line-height: 0; }
+  .logo { width: 280px; height: auto; }
+  .lead { font: 700 28px/1.25 Sora, sans-serif; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 16px; }
   p { margin: 0 0 16px; color: var(--muted); }
   a { color: var(--link); font-weight: 500; }
   code { font-family: "JetBrains Mono", monospace; font-size: 15px; }
@@ -30,9 +31,8 @@
 </head>
 <body>
 <main>
-  <img class="logo logo-light" src="ladrillo-logo.svg" alt="Ladrillo">
-  <img class="logo logo-dark" src="ladrillo-logo-reversed.svg" alt="Ladrillo">
-  <h1>The building blocks for your JavaFX components.</h1>
+  <h1><img class="logo logo-light" src="ladrillo-brick-wordmark-light.svg" alt="Ladrillo"><img class="logo logo-dark" src="ladrillo-brick-wordmark-dark.svg" alt="Ladrillo"></h1>
+  <p class="lead">The building blocks for your JavaFX components.</p>
   <p>Ladrillo is an open-source library of generic JavaFX components, a level above the built-in controls, for composing your own
      app-specific components. One artifact for JavaFX 8 to 25, with no dependency but JavaFX.</p>
   <p>Nothing is released yet: the first components are being built, each shown in all its variants and checked in
