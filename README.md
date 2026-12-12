@@ -19,7 +19,7 @@ git clone https://github.com/vimagox/abanico.git
 git clone https://github.com/vimagox/ladrillo.git
 cd ladrillo
 ./gradlew build                         # Java 8 (a JDK that bundles JavaFX: Liberica Full, Zulu FX)
-./gradlew build -Pladrillo.java=21      # or 17, 21, 25 with OpenJFX
+./gradlew build -Pladrillo.java=21 -Pabanico.java=21   # or 17, 25 with OpenJFX (Abanico, built with it, has its own setting)
 ./gradlew :ladrillo-workbench:run       # the workbench
 ```
 

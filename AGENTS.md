@@ -21,7 +21,8 @@ component is, the layers, the names) and `PLAN.md` (what comes when) before writ
 
 ## Build
 
-- `./gradlew build` builds and tests on Java 8; `-Pladrillo.java=17|21|25` on OpenJFX. Abanico must be cloned beside this
+- `./gradlew build` builds and tests on Java 8; `-Pladrillo.java=17|21|25` on OpenJFX, with the same
+  `-Pabanico.java=...` for the included Abanico build (it defaults to 8). Abanico must be cloned beside this
   repository (`../abanico`): its libraries and Gradle plugin are included builds.
 - `ladrillo` is the library and its tests (no dependency on Abanico, even in tests); `ladrillo-workbench` holds only the
   variants and the Abanico checks (`./gradlew :ladrillo-workbench:run` opens it). No promote step: the code is already home.

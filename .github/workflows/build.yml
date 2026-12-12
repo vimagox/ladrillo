@@ -53,12 +53,13 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v5
+      # abanico.java too: the included Abanico build takes its own Java setting (8 by default), and only one JDK is here
       - name: Build and test
-        run: ./gradlew build -Pladrillo.java=${{ matrix.java }} -Porg.gradle.java.installations.auto-download=false --continue
+        run: ./gradlew build -Pladrillo.java=${{ matrix.java }} -Pabanico.java=${{ matrix.java }} -Porg.gradle.java.installations.auto-download=false --continue
       - name: The workbench's variants, checked by Abanico
         run: >
           ./gradlew :ladrillo-workbench:abanicoCheck :ladrillo-workbench:abanicoManifest
-          -Pladrillo.java=${{ matrix.java }} -Porg.gradle.java.installations.auto-download=false
+          -Pladrillo.java=${{ matrix.java }} -Pabanico.java=${{ matrix.java }} -Porg.gradle.java.installations.auto-download=false
       - name: The site (vimagox.co/ladrillo)
         if: matrix.java == 21
         run: |
