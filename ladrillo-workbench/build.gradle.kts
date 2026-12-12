@@ -10,6 +10,8 @@ description = "Ladrillo's workbench: its components in all their variants, shown
 
 abanico {
     title.set("Ladrillo")
+    // looks are checked from resolved styles in :ladrillo's tests (PLAN.md, item 7): abanicoCheck checks builds and accessibility
+    pictures.set(false)
 }
 
 dependencies {

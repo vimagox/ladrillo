@@ -1,0 +1,185 @@
+# Using the fields
+
+A Ladrillo field is a JavaFX control with a typed value: `LadTextField<T> extends TextField`. Used on its own it acts as its
+JavaFX control does; what it adds is the value of your type, checks with their messages, and a look for each state. To send
+the value somewhere that answers later (a device, a server), attach a `Submission`: the field then waits for the answer.
+
+## Which one to use
+
+| You need | Use |
+|---|---|
+| Free text, no checks | `TextField` (a `LadTextField` adds nothing there) |
+| Text that stands for a value: a number, a unit, text with rules | `LadTextField` |
+| A value that is sent and answered later | `LadTextField` with a `Submission` attached |
+| The Ladrillo colours, on any control | `ladrillo.css` on the scene (see [The look](#the-look)) |
+
+## As a plain field
+
+```java
+LadTextField<Double> level = LadTextField.forDecimal("0.0##", "V");   // also forText(), forInteger()
+level.setValue(2.5);                                                   // shows "2.5 V"
+level.valueProperty().addListener((o, was, now) -> apply(now));
+```
+
+On its own (no commit handler, the default policy) the field acts as a `TextField`:
+
+- **The value follows the text** as the person types, whenever the text is a value that no check says error about. Typing
+  `3`, then `3.5`, sets 3.0, then 3.5. Text that is not a value (`3.5x`) leaves the value as it was, and shows why.
+- **What the person types is never rewritten while they type.** Enter, or leaving the field, writes it the value's way
+  (`3.5 V`).
+- **Enter goes on** for a value, so `onAction` and a dialog's default button work as usual. It is consumed only when the text
+  is not a value, so a default button never acts on it.
+- **Escape** drops text that is not the value and shows the value again. When there is nothing to drop it goes on (it closes
+  a dialog).
+- `textProperty()`, `onAction`, `promptText`, `editable` and the rest are the `TextField`'s, unchanged.
+
+A value set from code shows at once, unless the person is in the middle of an edit, which stays.
+
+## Checks and messages
+
+```java
+level.validate("required", Validators.required())
+     .validate("max", Validators.atMost(5))                                        // "At most 5"
+     .validate("high", Validators.rule(v -> v <= 4, Message.warning("Above 4: is that intended?")));
+```
+
+- Checks are kept by name (`getValidators()`, an observable map) and run in order. A check returns a `Message` or `null`.
+- **An error** (`Message.error`) makes the field invalid (`validProperty()`, `:invalid`): it stops the value from being
+  taken. **A warning** or **info** is shown, and the value is taken all the same.
+- **Nothing is clamped.** A value out of range stays as typed, marked invalid with its message, until the person fixes it.
+- **An empty field is `null`.** Only `required()` minds it.
+- **A bound that moves** is a check like any other: give it an `ObservableValue`, and the field checks again when it changes.
+
+  ```java
+  ObservableValue<Number> quarter = Bindings.createObjectBinding(
+          () -> limit.getValue() == null ? null : limit.getValue() / 4, limit.valueProperty());
+  share.validate("max", Validators.atMost(quarter, b -> "At most a quarter of the limit (" + b + " A)"));
+  ```
+
+- **Your own check** is a lambda, `v -> v == null || v % 2 == 0 ? null : Message.error("Even numbers only")`. If it reads something
+  that can change, implement `Validator` and return it from `dependencies()`.
+- **Messages** (`getMessages()`, errors first) show in the field's tooltip by default and are its accessible help.
+  `setMessageDisplay(MessageDisplay.NONE)` leaves them to your layout, under the field for example.
+
+## Values of your type
+
+The converter says how a value is written and read. The built-in ones read strictly: `12a` is not a number.
+
+```java
+Converters.text()                         // String as it is
+Converters.integer()                      // whole numbers
+Converters.decimal("0.00", "mV")          // "250.00 mV"; typing the unit is optional
+```
+
+Any `StringConverter<T>` will do. To say why text is not a value, `fromString` throws an exception with that message, and
+the field shows it as an error:
+
+```java
+LadTextField<Duration> wait = new LadTextField<>(new StringConverter<Duration>() {
+    public String toString(Duration d) { return d == null ? "" : (long) d.toSeconds() + " s"; }
+    public Duration fromString(String s) {
+        String t = s.trim().replaceFirst("\\s*s$", "");
+        if (!t.matches("\\d+")) throw new IllegalArgumentException("Seconds, as a whole number");
+        return Duration.seconds(Long.parseLong(t));
+    }
+});
+```
+
+## When the edit is taken
+
+`setCommitPolicy(...)`:
+
+| Policy | The edit is taken |
+|---|---|
+| `AUTO` (the default) | as `EVERY_CHANGE` on its own, as `ENTER_OR_FOCUS_LOSS` with a submission or another commit handler |
+| `EVERY_CHANGE` | at every change of the text that is a value no check says error about |
+| `ENTER_OR_FOCUS_LOSS` | on Enter, or when the field loses the focus; until then it is an edit (`editedProperty()`, `:edited`) |
+| `EXPLICIT` | only when your code calls `commit()` |
+
+`commit()` and `revert()` can be called at any time. Text that is another way to write the value (`2.50` for 2.5) is no
+edit: it is only written again.
+
+## Submitted: a value that is asked for and answered
+
+```java
+Submission<Double> target = new Submission<>(3.3, v -> device.request(v));   // the other side's value, and the sender
+target.attach(level);
+
+device.onReply(v -> target.answer(v));       // from any thread
+```
+
+Once attached:
+
+- **The value is the other side's.** The field shows the answered value. An edit waits for Enter or for the person to leave,
+  then goes to the sender.
+- **While a request is out** the field is pending (`:pending`). It shows the value asked for, takes no input, and keeps the
+  focus; `editable` stays yours. A second request is refused.
+- **The answer** ends the wait. The field shows what the other side said: the same value, or a corrected one. With no answer
+  in time (the timeout is 5 s by default; `setTimeout(Duration.INDEFINITE)` waits for ever), or when the sender throws, the
+  field shows the old value again.
+- **An answer nobody asked for** (the other side changed it on its own) is taken as the value. If the person is typing, the
+  typing stays.
+- Every way back is reported as a `Settlement`, whose reason is `CONFIRMED`, `CORRECTED`, `UPDATED`, `TIMED_OUT`, `FAILED`
+  or `CANCELLED`:
+
+  ```java
+  target.addSettlementListener(s -> log(s.getReason(), s.getRequested(), s.getValue()));
+  ```
+
+- **`target.detach(level)`** makes the field plain again. One submission may be attached to several fields: they all show
+  it.
+
+`Submission` knows nothing of a UI. It can be tested without a screen, and drives any `LadField`.
+
+## A wait of your own
+
+A submission attaches through two hooks that every field has, and you can use them directly:
+
+- **A commit handler** takes the person's commits in place of the field's value:
+  `level.setCommitHandler(v -> { save(v); return true; })`. The field's value is then yours to set, when you have one.
+- **`setPending(true)`** holds the field: it takes no input and shows `:pending` until `setPending(false)`, which shows its
+  value again. Use it while loading, for example.
+
+## The look
+
+At rest, a `LadTextField` looks exactly like Modena's text field. Each state has its own look, through pseudo-classes:
+
+| Pseudo-class | When | Look |
+|---|---|---|
+| `:edited` | an edit waits to be taken (Enter or leaving) | the accent's border, a faint tint |
+| `:invalid` | a check says error | the error border and tint |
+| `:warning` | a check warns | the warning border |
+| `:pending` | a commit is out, or you set it pending | filled, with the wait cursor |
+| `:read-only` | not `editable` | drawn on the background, not as a box to type in |
+
+The colours are looked-up colours, which you set with a rule on `.lad-text-field` in a stylesheet of the scene or of any
+parent. A value set on a parent alone does not reach the field.
+
+```css
+.lad-text-field {
+    -lad-edited: #EEF7FB;       /* the edit's tint */
+    -lad-pending: #CDEAF5;      /* the waiting fill */
+    -lad-invalid: #C62828;      /* the error border */
+    -lad-invalid-tint: #FCEDED; /* the error tint */
+    -lad-warning: #B26A00;      /* the warning border */
+}
+```
+
+**The Ladrillo palette** is optional: `scene.getStylesheets().add(LadTextField.class.getResource("/co/vimagox/ladrillo/ladrillo.css").toExternalForm())`.
+It sets Modena's own colours (`-fx-accent`, `-fx-base`, ...), so plain JavaFX controls take it too, and tints the fields in
+Plum. Errors and warnings keep their own colours.
+
+**What you set stays yours.** Your tooltip comes back when the messages go; so does your accessible help.
+
+## Accessibility
+
+- `setLabel("Level")` is the field's accessible text, unless you set your own with `setAccessibleText`. Use it as the
+  `Label` beside it, and give that label `setLabelFor(level)`.
+- `setHelp("...")` is the accessible help when no message is shown.
+- The messages are read as the accessible help while there are any.
+
+## Through `LadField`
+
+Every field implements `LadField<T>`: value, edited, valid, messages, checks, `commit()`, `revert()`, the commit handler,
+pending, label and help. A form, a test or an agent can drive any kind of field through it, without knowing which control it
+is.
