@@ -374,6 +374,16 @@ name.textProperty().addListener(...);                  // the field is still you
 Enter keeps, Escape puts the old text back. With a `LadTextField`, Enter commits through its checks and submission. The
 design is in [`design/inline-edit.md`](../design/inline-edit.md).
 
+## Widths from texts: `Fit`
+
+```java
+Fit.toText(nameField, 4);                       // as wide as its text, at least 4 characters
+Fit.toSamples(timeField, "00:00:00");           // as wide as the widest it will hold
+Fit.toItems(sizeBox);                           // a combo box as wide as its widest item: choosing does not resize it
+```
+
+The design is in [`design/fit.md`](../design/fit.md).
+
 ## Through `LadField`
 
 Every field implements `LadField<T>`: value, edited, valid, messages, checks, `commit()`, `revert()`, the commit handler,

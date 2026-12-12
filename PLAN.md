@@ -122,8 +122,10 @@ The needs, by the release they would go into:
 **A module of its own, later: `ladrillo-plot`**: a canvas plot with traces, axes, zoom and pan, much faster than
 the built-in charts for many points. Worth it, but it is a library in itself.
 
-**Maybe**: `Meter` and `Gauge` (a value over zones), `ActionCard` (an in-page decision), `StatusPill` (a status bar entry),
-`ChoiceTile` (a choice shown as a preview), `SplitToggleButton`, `FitText` (a field as wide as its text).
+**Built early**: `LadMeter` (a value over zones; `design/meter.md`) and `Fit` (widths from texts; `design/fit.md`).
+
+**Maybe**: `Gauge` (a round meter), `ActionCard` (an in-page decision), `StatusPill` (a status bar entry),
+`ChoiceTile` (a choice shown as a preview), `SplitToggleButton`.
 
 **Not for Ladrillo**: anything about one application, wrappers that only set defaults, non-UI utilities, and test
 helpers (Abanico has its own).

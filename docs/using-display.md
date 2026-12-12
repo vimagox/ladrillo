@@ -54,3 +54,15 @@ copies.setDetails("Copies are made every night and kept for thirty days.");
 
 When the text is cut, or there are details, an info glyph shows at the right and the tooltip has the whole. It never
 widens its column and is one line tall even when empty. `.lad-info-label > .info-glyph` styles the glyph.
+
+## `LadMeter`: a value against its range
+
+```java
+LadMeter disk = new LadMeter(0, 128, Zone.fromMarks(0, 128, Double.NaN, Double.NaN, 96, 115));
+disk.setLabel("Disk");
+disk.setValue(used);                              // NaN: no value, no tick
+readout.pseudoClassStateChanged(...);             // or follow disk.kindProperty()
+```
+
+Restyle the zones with `-lad-meter-good`, `-lad-meter-warning` and `-lad-meter-critical` on `.lad-meter`. The design is
+in [`design/meter.md`](../design/meter.md).

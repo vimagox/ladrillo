@@ -10,9 +10,9 @@ Ladrillo is an open-source library of generic JavaFX components, a level above t
 your app or to compose into your own app-specific components. One artifact for JavaFX 8 to 25, with no dependency but JavaFX.
 
 Nothing is released yet. [`docs/using-fields.md`](docs/using-fields.md) shows how to use the fields: `LadTextField`, `LadCheckBox`, `LadComboBox`, `LadSegmentedControl`, `LadSpinner`,
-`LadLabel` and `LadInlineEdit`.
+`LadLabel`, `LadInlineEdit` and `Fit`.
 [`docs/using-search.md`](docs/using-search.md) shows the search parts: `TextMatch`, `LadSearchField`, `SearchResults`, `TreeFilter` and `SearchHighlight`.
-[`docs/using-display.md`](docs/using-display.md) shows the display components: `LadReadout`, `LadSteadyDigits` and `LadInfoLabel`.
+[`docs/using-display.md`](docs/using-display.md) shows the display components: `LadReadout`, `LadSteadyDigits`, `LadInfoLabel` and `LadMeter`.
 [`docs/using-focus-and-tooltips.md`](docs/using-focus-and-tooltips.md) shows `KeyFocus` and `Tooltips`.
 [`docs/using-overlays.md`](docs/using-overlays.md) shows `LadBusyOverlay` and `LadConfirmOverlay`.
 [`docs/using-feedback.md`](docs/using-feedback.md) shows `LadNoticeBar` and `LadOperationStatus`.
