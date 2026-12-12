@@ -1,6 +1,6 @@
 # Search: finding things on a screen
 
-A design note. `TextMatch` and `LadSearchField` are built, to be reviewed in the workbench; `SearchResults` is next. It opens a second category beside the
+A design note. `TextMatch`, `LadSearchField` and `SearchResults` are built, to be reviewed in the workbench. It opens a second category beside the
 fields: **Search**, in the package `co.vimagox.ladrillo.search`. This note designs its first two parts, `TextMatch` and
 `LadSearchField` (with `SearchResults`); the two that follow, a tree filter and a highlight over a page, are sketched at the
 end and get notes of their own.
@@ -141,10 +141,15 @@ Each gets its own note; their needs shaped `TextMatch`.
 5. `TextMatch` on its own: a query and a few texts, with their spans marked, words and loose.
 6. Beside an editable `ComboBox`, typing and arrowing through the same items.
 
-## Open
 
-- Should Down past the last row wrap to the first? Proposed: no.
-- Enter with no row highlighted: take nothing (proposed) or take the first row?
+## Decided while building
 
-Decided while building: accents are an option, `ignoringAccents()`, off by default; `debounce` is in the field, none by
+- Down past the last row stays on it, and Up from the first goes back to no highlight: no wrapping, in this list or any
+  other of Ladrillo's.
+- Enter with no row highlighted takes nothing and goes on to the field's `onAction`.
+- The list is a `Popup` that never has the focus: keys reach the field, whose filter handles the list's. The popup does
+  not hide itself on Escape, so Escape keeps the text.
+- `setSource(collection, text)` is the short form for a list filtered by the rule, whose rows show their text with the
+  match in bold.
+- Accents are an option, `ignoringAccents()`, off by default; `debounce` is in the field, none by
 default, and an emptied field empties the query at once.

@@ -71,8 +71,7 @@ The needs, by the release they would go into:
     row of Modena's toggle buttons, as JavaFX has no segmented control.
   - `LadSpinner`: a value stepped or typed, with a choice of what happens to a value between steps (built;
     `design/spinner.md`).
-- **Search** (a category of its own, package `.search`; `design/search.md`; `TextMatch` and `LadSearchField` built,
-  `SearchResults` next):
+- **Search** (a category of its own, package `.search`; `design/search.md`; `TextMatch`, `LadSearchField` and `SearchResults` built):
   - `TextMatch`: what a match is, shared by every search on a screen: every word in any order, case aside, and
     optionally spaces, underscores and hyphens aside.
   - `LadSearchField`: a `LadTextField` that reads as search, with a clear button, Escape to clear and a focus key for its

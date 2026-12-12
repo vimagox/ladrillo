@@ -1,7 +1,7 @@
 # Using search
 
-The search parts help a screen find things: `TextMatch`, one rule for what a match is, and `LadSearchField`, a box that
-reads as search. They are in `co.vimagox.ladrillo.search`. A list of results under the field comes next.
+The search parts help a screen find things: `TextMatch`, one rule for what a match is; `LadSearchField`, a box that
+reads as search; and `SearchResults`, the matches in a list under it. They are in `co.vimagox.ladrillo.search`.
 
 ## What a match is
 
@@ -39,6 +39,28 @@ shown.predicateProperty().bind(Bindings.createObjectBinding(
   the part that has the focus takes it. When the field may be hidden (in a closed pane), pass what shows it:
   `search.focusOn(key, part, () -> pane.setExpanded(true))`.
 - **It is a `LadTextField`**: a label, help, checks and the look of each state work as on any field.
+
+## Results under the field
+
+```java
+SearchResults<City> results = SearchResults.attach(field);
+results.setSource(cities, c -> c.getName() + " " + c.getCountry());    // or setFind(query -> ...), or getItems()
+results.highlightedProperty().addListener((o, was, now) -> preview(now)); // the keys move: a preview
+results.setOnTake(c -> open(c));                                          // Enter or a click: a take
+```
+
+- **The focus stays in the text.** Down and Up move the highlight, Page Down and Page Up a page; typing, Left and Right
+  are the text's as always. Up from the first row goes back to none; Down past the last stays on it.
+- **A preview and a take are two events.** Enter takes the highlighted row; with nothing highlighted it takes nothing
+  and goes on to the field's `onAction`, so "search" and "go to this one" stay apart.
+- **Escape closes the list and keeps the text.** It stays closed until the text changes, or Down opens it again. With the
+  list closed, Escape is the field's (it empties the text).
+- **It is open** while the field has the focus, the query is not blank and there are rows. New rows clear the highlight.
+- **The rows are yours.** `setSource` filters a collection by the rule (`setRule(q -> TextMatch.of(q).ignoringAccents())`)
+  and draws each row as its text with the match in bold; `setFind` calls your search at each query; `getItems()` you fill
+  yourself, at once or later. `setCellFactory` draws a row your way, as for a `ListView`.
+- **Where and how big**: under the field and as wide as it, by default; `setAnchor(list, Side.RIGHT)` opens it beside
+  another node. It shows `visibleRows` rows (10), then scrolls. `resultCount` says how many there are.
 
 ## The look
 

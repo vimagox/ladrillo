@@ -1,0 +1,29 @@
+/* The list of a search field's results, in a popup under it: a raised list, its highlighted row in the selection's colour
+   whether or not the list has the focus (it never has it: the focus stays in the text). */
+
+.lad-search-results {
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 12, 0.0, 0, 8);
+}
+
+.lad-search-results > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected {
+    -fx-background: -fx-selection-bar;
+    -fx-background-color: -fx-selection-bar;
+}
+
+/* a row's text colour, worked out on the row from its own background, so it is light on the highlight on every
+   JavaFX version (a colour looked up from the root is worked out against the root's background on some) */
+.lad-search-results .list-cell {
+    -lad-row-text: ladder(-fx-background, -fx-light-text-color 45%, -fx-dark-text-color 46%, -fx-dark-text-color 59%,
+            -fx-mid-text-color 60%);
+}
+
+.lad-search-results .result-text,
+.lad-search-results .result-match {
+    -fx-fill: -lad-row-text;
+}
+
+.lad-search-results .result-match {
+    -fx-font-weight: bold;
+}
