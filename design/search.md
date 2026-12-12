@@ -119,7 +119,7 @@ a model and a popup, not part of the field, so a field without results pays noth
 
 Each gets its own note; their needs shaped `TextMatch`.
 
-- **`TreeFilter<T>`**, attached to a `TreeView<T>`: shows the items whose words match and the branches that lead to
+- **`TreeFilter<T>`** (built; `design/tree-filter.md`), attached to a `TreeView<T>`: shows the items whose words match and the branches that lead to
   them, opened; the words of an item are a function the app gives (they need not be shown in the tree). Clearing gives
   back the tree as it was: the same items, the same branches open and closed, the same selection. It can also list one
   result per matching word, for a `SearchResults`.
