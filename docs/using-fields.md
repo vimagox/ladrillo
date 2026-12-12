@@ -22,7 +22,7 @@ the value somewhere that answers later (a device, a server), attach a `Submissio
 
 ```java
 LadTextField<Double> weight = LadTextField.forDecimal("0.0##", "kg");  // also forText(), forInteger()
-weight.setValue(2.5);                                                  // shows "2.5 kg"
+weight.setValue(2.5);                                                  // shows 2.5, and kg after it
 weight.valueProperty().addListener((o, was, now) -> apply(now));
 ```
 
@@ -31,7 +31,7 @@ On its own (no commit handler, the default policy) the field acts as a `TextFiel
 - **The value follows the text** as the person types, whenever the text is a value that no check says error about. Typing
   `3`, then `3.5`, sets 3.0, then 3.5. Text that is not a value (`3.5x`) leaves the value as it was, and shows why.
 - **What the person types is never rewritten while they type.** Enter, or leaving the field, writes it the value's way
-  (`3.5 kg`).
+  (`3.50` becomes `3.5`).
 - **Enter goes on** for a value, so `onAction` and a dialog's default button work as usual. It is consumed only when the text
   is not a value, so a default button never acts on it.
 - **Escape** drops text that is not the value and shows the value again. When there is nothing to drop it goes on (it closes
@@ -39,6 +39,26 @@ On its own (no commit handler, the default policy) the field acts as a `TextFiel
 - `textProperty()`, `onAction`, `promptText`, `editable` and the rest are the `TextField`'s, unchanged.
 
 A value set from code shows at once, unless the person is in the middle of an edit, which stays.
+
+## A unit
+
+A field's unit is its own: `forDecimal(pattern, unit)` sets it, or `setUnit("kg")` on any field. The person may type it or
+not (`2.5`, `2.5 kg` and `2.5kg` are all 2.5); another unit (`2.5 g`) is not a value. A screen reader hears it after the
+label ("Weight, kg"). Where it is shown is `unitPlacement`:
+
+| `UnitPlacement` | Shows | The text is |
+|---|---|---|
+| `INSIDE` (the default) | the unit after the number, inside the box, paler; never selected or copied | `2.5` |
+| `IN_TEXT` | the unit written after the number | `2.5 kg` |
+| `OUTSIDE` | nothing: put `unitLabel()` beside the field, so a column of boxes lines up | `2.5` |
+
+```java
+grid.addRow(0, new Label("Weight"), weight, weight.unitLabel());
+weight.setUnitPlacement(UnitPlacement.OUTSIDE);
+```
+
+A spinner has the same two properties; inside, its unit sits between the number and the arrows, and its messages name it
+("From 0 % to 100 %").
 
 ## Checks and messages
 
@@ -73,7 +93,8 @@ The converter says how a value is written and read. The built-in ones read stric
 ```java
 Converters.text()                         // String as it is
 Converters.integer()                      // whole numbers
-Converters.decimal("0.00", "mV")          // "250.00 mV"; typing the unit is optional
+Converters.decimal("0.00", "")            // decimals with a pattern
+Converters.decimal("0.00", "g")           // "250.00 g": the unit in the text, for a list's items; on a field, use setUnit
 ```
 
 Any `StringConverter<T>` will do. To say why text is not a value, `fromString` throws an exception with that message, and
@@ -296,6 +317,9 @@ on its box, a segmented control on its segments):
 | `:pending` | a commit is out, or you set it pending | filled, with the wait cursor |
 | `:read-only` | not `editable` | drawn on the background, not as a box to type in |
 
+The unit drawn inside a field is a `Text` with style class `unit` (`.lad-text-field > .unit { -fx-fill: ...; }`); the
+label `unitLabel()` gives has style class `lad-unit`.
+
 The colours are looked-up colours, which you set with a rule on `.lad-text-field` (or `.lad-check-box`, `.lad-combo-box`,
 `.lad-segmented-control`, `.lad-spinner`) in
 a stylesheet of the scene or of any parent. A value set on a parent alone does not reach the field.
@@ -318,7 +342,8 @@ Plum. Errors and warnings keep their own colours.
 
 ## Accessibility
 
-- `setLabel("Weight")` is the field's accessible text, unless you set your own with `setAccessibleText`. Use it as the
+- `setLabel("Weight")` is the field's accessible text, with the unit after it ("Weight, kg"), unless you set your own with
+  `setAccessibleText`. Use it as the
   `Label` beside it, and give that label `setLabelFor(weight)`.
 - `setHelp("...")` is the accessible help when no message is shown.
 - The messages are read as the accessible help while there are any.

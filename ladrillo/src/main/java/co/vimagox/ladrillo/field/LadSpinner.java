@@ -14,6 +14,7 @@ import javafx.collections.ObservableList;
 import javafx.collections.ObservableMap;
 import javafx.scene.Node;
 import javafx.scene.control.Control;
+import javafx.scene.control.Label;
 import javafx.scene.control.Skin;
 import javafx.scene.control.SkinBase;
 import javafx.scene.control.TextField;
@@ -176,7 +177,9 @@ public class LadSpinner<T> extends Control implements LadField<T> {
      * ({@link Converters#decimal}), starting at {@code min}.
      */
     public static LadSpinner<Double> forDecimal(double min, double max, double step, String pattern, String unit) {
-        return new LadSpinner<>(Steps.decimals(min, max, step), Converters.decimal(pattern, unit), min);
+        LadSpinner<Double> s = new LadSpinner<>(Steps.decimals(min, max, step), Converters.decimal(pattern, ""), min);
+        s.setUnit(unit);
+        return s;
     }
 
     /**
@@ -377,9 +380,47 @@ public class LadSpinner<T> extends Control implements LadField<T> {
         };
     }
 
+    /** {@code v} as the built-in messages write it: with the unit, wherever the unit is shown. */
     private String text(T v) {
         String s = getConverter().toString(v);
-        return s == null ? "" : s;
+        if (s == null) {
+            return "";
+        }
+        String u = getUnit() == null ? "" : getUnit().trim();
+        return u.isEmpty() ? s : s + " " + u;
+    }
+
+    /** The value's unit ("kg", "%"), empty for none: the editor's ({@link LadTextField#unitProperty()}). */
+    public StringProperty unitProperty() {
+        return editor.unitProperty();
+    }
+
+    public String getUnit() {
+        return editor.getUnit();
+    }
+
+    public void setUnit(String value) {
+        editor.setUnit(value);
+    }
+
+    /** Where the unit is shown: inside the box, between the number and the arrows, by default. */
+    public ObjectProperty<UnitPlacement> unitPlacementProperty() {
+        return editor.unitPlacementProperty();
+    }
+
+    public UnitPlacement getUnitPlacement() {
+        return editor.getUnitPlacement();
+    }
+
+    public void setUnitPlacement(UnitPlacement value) {
+        editor.setUnitPlacement(value);
+    }
+
+    /** A label showing the unit, for a layout to place beside the spinner when it is shown {@link UnitPlacement#OUTSIDE}. */
+    public Label unitLabel() {
+        Label l = editor.unitLabel();
+        l.setLabelFor(this);
+        return l;
     }
 
     // ---- the built-in checks

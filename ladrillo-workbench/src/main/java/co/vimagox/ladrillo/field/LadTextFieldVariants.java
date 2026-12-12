@@ -120,12 +120,39 @@ public final class LadTextFieldVariants implements VariantSet {
         }).description("A request that is out and never answered: the field shows the value asked for, waits, and takes no "
                 + "input. (Its timeout is turned off, so it stays this way.)");
 
+        field.variantWith("Unit", ctx -> {
+            ObservableValue<UnitPlacement> where = ctx.choice("Unit placement", UnitPlacement.INSIDE);
+            Object[][] rows = {{"Weight", 2.5, "kg"}, {"Share", 40.0, "%"}, {"Width", 120.0, "px"}, {"Duration", 15.0, "min"}};
+            GridPane g = grid(new Object[0][]);
+            for (int i = 0; i < rows.length; i++) {
+                LadTextField<Double> f = LadTextField.forDecimal("0.0##", (String) rows[i][2]);
+                f.setValue((Double) rows[i][1]);
+                f.setLabel((String) rows[i][0]);
+                f.unitPlacementProperty().bind(where);
+                f.setPrefColumnCount(10);
+                Label name = new Label((String) rows[i][0]);
+                name.setLabelFor(f);
+                Label unit = f.unitLabel();
+                unit.visibleProperty().bind(Bindings.createBooleanBinding(() -> where.getValue() == UnitPlacement.OUTSIDE, where));
+                g.addRow(i, name, f, unit);
+                if (i == 0) {
+                    ctx.watch("weight", f.valueProperty());
+                    ctx.watch("weight's text", f.textProperty());
+                }
+            }
+            return g;
+        }).description("Where the unit is shown. Inside the box (the default): after the number, paler, never selected or "
+                + "copied. In the text: written after the number, as one string. Outside: the field shows the number and the "
+                + "layout puts the unit's label beside it, so the boxes line up. Whatever the placement, 2.5, 2.5 kg and "
+                + "2.5kg are all read as 2.5, and 2.5 g is not a weight.");
+
         field.variant("Converters", () -> {
             LadTextField<String> name = LadTextField.forText();
             name.setValue("Front page");
             LadTextField<Integer> count = LadTextField.forInteger();
             count.setValue(12);
             LadTextField<Double> amount = LadTextField.forDecimal("0.00", "g");
+            amount.setUnitPlacement(UnitPlacement.IN_TEXT);
             amount.setValue(250.0);
             LadTextField<Double> plain = LadTextField.forDecimal("#.###", "");
             plain.setValue(0.125);

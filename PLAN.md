@@ -60,7 +60,8 @@ The needs, by the release they would go into:
 **0.1, fields, feedback and overlays**
 - The fields, each a `LadField` (one contract, the same two hooks for a submission; `design/direction.md`):
   - `LadTextField`: text that stands for a value of any type, through a converter (built; a number with its unit is
-    `LadTextField.forDecimal`, so there is no `NumberField`).
+    `LadTextField.forDecimal`, so there is no `NumberField`; the unit is shown inside the box, in the text or beside
+    it: `design/unit.md`).
   - `LadCheckBox`: one of two values of any type (built; `design/check-box.md`).
   - `LadComboBox`: one of many items (built; `design/combo-box.md`), on `ComboBox` rather than `ChoiceBox`, which has no
     cells, no prompt text and weaker accessibility. A value no longer among the items is invalid, not changed.

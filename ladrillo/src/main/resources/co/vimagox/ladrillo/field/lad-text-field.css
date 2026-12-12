@@ -44,3 +44,8 @@
 .lad-text-field:read-only {
     -fx-control-inner-background: -fx-background;
 }
+
+/* the unit, drawn inside the box after the text: a paler shade of the text's colour */
+.lad-text-field > .unit {
+    -fx-fill: derive(-fx-text-inner-color, 45%);
+}

@@ -59,7 +59,7 @@ public class LadTextFieldTest {
     public void showsItsValueThroughItsConverter() throws Exception {
         fx(() -> {
             LadTextField<Double> f = kilos(2.5);
-            assertEquals("2.5 kg", f.getText());
+            assertEquals("2.5", f.getText());
             assertFalse(f.isEdited());
             assertTrue(f.isValid());
             assertTrue(f.getStyleClass().contains("lad-text-field"));
@@ -79,7 +79,7 @@ public class LadTextFieldTest {
             assertTrue(has(f, "edited"));
             press(f, KeyCode.ENTER);
             assertEquals(Double.valueOf(3.75), f.getValue());
-            assertEquals("3.75 kg", f.getText());
+            assertEquals("3.75", f.getText());
             assertFalse(f.isEdited());
             assertFalse(has(f, "edited"));
             assertEquals(1, seen.size());
@@ -139,7 +139,7 @@ public class LadTextFieldTest {
             assertFalse("nothing to drop: Escape goes on (to close a dialog)", press(f, KeyCode.ESCAPE));
             f.setText("8");
             assertTrue(press(f, KeyCode.ESCAPE));
-            assertEquals("2.5 kg", f.getText());
+            assertEquals("2.5", f.getText());
             assertFalse(f.isEdited());
             return null;
         });
@@ -169,7 +169,7 @@ public class LadTextFieldTest {
             f.valueProperty().addListener((o, was, now) -> seen.add(now));
             f.setText("2.50");
             assertFalse(f.commit());
-            assertEquals("2.5 kg", f.getText());
+            assertEquals("2.5", f.getText());
             assertTrue(seen.isEmpty());
             return null;
         });
@@ -179,7 +179,7 @@ public class LadTextFieldTest {
     public void aValueWithMoreDigitsThanShownIsKeptAsGiven() throws Exception {
         fx(() -> {
             LadTextField<Double> f = kilos(1.23456);
-            assertEquals("1.235 kg", f.getText());
+            assertEquals("1.235", f.getText());
             assertFalse(f.isEdited());
             assertFalse(f.commit());
             assertEquals(Double.valueOf(1.23456), f.getValue());
@@ -192,13 +192,13 @@ public class LadTextFieldTest {
         fx(() -> {
             LadTextField<Double> f = kilos(2.5);
             f.setValue(3.0);
-            assertEquals("3.0 kg", f.getText());
+            assertEquals("3.0", f.getText());
             f.setText("7");
             f.setValue(4.0);
             assertEquals("the typing stays", "7", f.getText());
             assertTrue(f.isEdited());
             press(f, KeyCode.ESCAPE);
-            assertEquals("4.0 kg", f.getText());
+            assertEquals("4.0", f.getText());
             return null;
         });
     }
@@ -241,28 +241,28 @@ public class LadTextFieldTest {
             Submission<Double> s = new Submission<>(2.5, sent::add);
             LadTextField<Double> f = LadTextField.forDecimal("0.0##", "kg");
             s.attach(f);
-            assertEquals("2.5 kg", f.getText());
+            assertEquals("2.5", f.getText());
             f.setText("4");
             assertTrue(f.commit());
             assertEquals(1, sent.size());
             assertTrue(has(f, "pending"));
             f.replaceSelection("9");
             f.deletePreviousChar();
-            assertEquals("no input while it waits", "4.0 kg", f.getText());
+            assertEquals("no input while it waits", "4.0", f.getText());
             assertTrue("editable stays the app's", f.isEditable());
             assertFalse(has(f, "edited"));
             assertFalse(has(f, "read-only"));
-            assertEquals("4.0 kg", f.getText());
+            assertEquals("4.0", f.getText());
             assertEquals("the value is still the answered one", Double.valueOf(2.5), f.getValue());
             assertFalse("no second request", f.commit());
             s.answer(3.9);                                   // corrected
             assertFalse(has(f, "pending"));
             f.positionCaret(f.getText().length());
             f.replaceSelection("!");
-            assertEquals("input again once answered", "3.9 kg!", f.getText());
+            assertEquals("input again once answered", "3.9!", f.getText());
             f.revert();
             assertEquals(Double.valueOf(3.9), f.getValue());
-            assertEquals("3.9 kg", f.getText());
+            assertEquals("3.9", f.getText());
             return null;
         });
     }
@@ -280,7 +280,7 @@ public class LadTextFieldTest {
         });
         Thread.sleep(600);
         fx(() -> {
-            assertEquals("2.5 kg", f.getText());
+            assertEquals("2.5", f.getText());
             assertFalse(has(f, "pending"));
             assertTrue(f.isEditable());
             return null;
@@ -300,7 +300,7 @@ public class LadTextFieldTest {
             assertTrue(f.isEdited());
             s.answer(4.0);
             press(f, KeyCode.ESCAPE);
-            assertEquals("4.0 kg", f.getText());
+            assertEquals("4.0", f.getText());
             return null;
         });
     }
@@ -315,7 +315,7 @@ public class LadTextFieldTest {
             f.setText("9");
             press(f, KeyCode.ENTER);
             assertEquals(Double.valueOf(5.0), f.getValue());
-            assertEquals("5.0 kg", f.getText());
+            assertEquals("5.0", f.getText());
             assertTrue(f.isEditable());
             assertFalse(has(f, "pending"));
             return null;
@@ -335,7 +335,7 @@ public class LadTextFieldTest {
             assertFalse(f.isEditable());
             assertTrue(has(f, "read-only"));
             s.answer(5.0);
-            assertEquals("a read-only field shows every answer", "5.0 kg", f.getText());
+            assertEquals("a read-only field shows every answer", "5.0", f.getText());
             return null;
         });
     }
@@ -370,7 +370,7 @@ public class LadTextFieldTest {
             LadTextField<Double> f = kilos(2.5);
             f.setLabel("Level");
             f.setHelp("The level to hold");
-            assertEquals("Level", f.getAccessibleText());
+            assertEquals("Level, kg", f.getAccessibleText());
             assertEquals("The level to hold", f.getAccessibleHelp());
             f.setText("x");
             assertEquals("Not a number", f.getAccessibleHelp());
@@ -399,7 +399,7 @@ public class LadTextFieldTest {
             assertEquals(Double.valueOf(3.5), f.getValue());
             assertEquals(java.util.Arrays.asList(3.0, 3.5), seen);
             assertFalse("Enter goes on, as on a TextField (onAction, a default button)", press(f, KeyCode.ENTER));
-            assertEquals("Enter writes it the value's way", "3.5 kg", f.getText());
+            assertEquals("Enter writes it the value's way", "3.5", f.getText());
             assertFalse("nothing to drop: Escape goes on", press(f, KeyCode.ESCAPE));
             return null;
         });
@@ -411,7 +411,7 @@ public class LadTextFieldTest {
             LadTextField<Double> f = LadTextField.forDecimal("0.0##", "kg");
             f.setText("3");
             f.setValue(4.0);
-            assertEquals("4.0 kg", f.getText());
+            assertEquals("4.0", f.getText());
             return null;
         });
     }
@@ -440,7 +440,7 @@ public class LadTextFieldTest {
             f.setPending(true);
             assertTrue(has(f, "pending"));
             f.replaceSelection("9");
-            assertEquals("2.5 kg", f.getText());
+            assertEquals("2.5", f.getText());
             assertFalse(f.commit());
             f.setPending(false);
             f.selectAll();
@@ -488,7 +488,7 @@ public class LadTextFieldTest {
             assertEquals("Output level", f.getAccessibleText());
             f.setAccessibleText(null);
             f.setLabel("Level 2");
-            assertEquals("without the app's, the label", "Level 2", f.getAccessibleText());
+            assertEquals("without the app's, the label", "Level 2, kg", f.getAccessibleText());
             return null;
         });
     }
@@ -517,6 +517,109 @@ public class LadTextFieldTest {
             assertEquals("Not a number", f.getAccessibleHelp());
             press(f, KeyCode.ESCAPE);
             assertEquals("the app's own", f.getAccessibleHelp());
+            return null;
+        });
+    }
+
+    private static <F extends javafx.scene.Parent> F laidOut(F node) {
+        VBox root = new VBox(node);
+        new Scene(root, 300, 100);
+        root.applyCss();
+        root.layout();
+        return node;
+    }
+
+    @Test
+    public void theUnitIsDrawnInsideTheBoxByDefault() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = laidOut(LadTextField.forDecimal("0.0##", "kg"));
+            f.setValue(2.5);
+            assertEquals(UnitPlacement.INSIDE, f.getUnitPlacement());
+            assertEquals("the text is the number", "2.5", f.getText());
+            f.getParent().layout();
+            javafx.scene.text.Text unit = f.unitNode();
+            assertTrue(f.getChildrenUnmodifiable().contains(unit));
+            assertTrue(unit.isVisible());
+            assertEquals("kg", unit.getText());
+            javafx.geometry.Bounds b = unit.getBoundsInParent();
+            assertEquals("at the end of the box, before the padding", f.getWidth() - f.snappedRightInset() + f.getBorder().getInsets().getRight(),
+                    b.getMaxX(), 1.5);
+            assertTrue("the text area stops before it", f.snappedRightInset() > unit.getLayoutBounds().getWidth());
+            return null;
+        });
+    }
+
+    @Test
+    public void theUnitIsReadTypedOrNot() throws Exception {
+        fx(() -> {
+            for (UnitPlacement where : UnitPlacement.values()) {
+                LadTextField<Double> f = LadTextField.forDecimal("0.0##", "kg");
+                f.setUnitPlacement(where);
+                for (String typed : new String[]{"2.5", "2.5 kg", "2.5kg", " 2.5  kg "}) {
+                    f.setText(typed);
+                    assertEquals(where + ": " + typed, Double.valueOf(2.5), f.getValue());
+                    f.setValue(1.0);
+                }
+                f.setText("2.5 g");
+                assertFalse(where + ": another unit is not a number", f.isValid());
+                f.setText("2.5 KG");
+                assertFalse(where + ": a unit is written one way", f.isValid());
+            }
+            return null;
+        });
+    }
+
+    @Test
+    public void inTheTextTheUnitIsWrittenAfterTheNumber() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = LadTextField.forDecimal("0.0##", "kg");
+            f.setValue(2.5);
+            f.setUnitPlacement(UnitPlacement.IN_TEXT);
+            assertEquals("2.5 kg", f.getText());
+            assertFalse(f.isEdited());
+            f.setUnitPlacement(UnitPlacement.OUTSIDE);
+            assertEquals("2.5", f.getText());
+            f.setText("3");
+            f.setUnitPlacement(UnitPlacement.IN_TEXT);
+            assertEquals("an edit stays as typed", "3", f.getText());
+            f.setUnit("g");
+            assertEquals("3", f.getText());
+            return null;
+        });
+    }
+
+    @Test
+    public void outsideTheFieldDrawsNoUnitAndGivesALabel() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = laidOut(LadTextField.forDecimal("0.0##", "kg"));
+            double inside = f.prefWidth(-1);
+            f.setUnitPlacement(UnitPlacement.OUTSIDE);
+            f.getParent().layout();
+            assertFalse(f.unitNode().isVisible());
+            assertTrue("the box gives back the unit's room", f.prefWidth(-1) < inside);
+            javafx.scene.control.Label l = f.unitLabel();
+            assertEquals("kg", l.getText());
+            assertSame(f, l.getLabelFor());
+            assertTrue(l.getStyleClass().contains("lad-unit"));
+            f.setUnit("g");
+            assertEquals("it follows the unit", "g", l.getText());
+            return null;
+        });
+    }
+
+    @Test
+    public void noUnitNoRoom() throws Exception {
+        fx(() -> {
+            LadTextField<Double> withUnit = laidOut(LadTextField.forDecimal("0.0##", "kg"));
+            LadTextField<Double> without = laidOut(LadTextField.forDecimal("0.0##", ""));
+            assertFalse(without.unitNode().isVisible());
+            assertNull(without.getBorder());
+            assertTrue(withUnit.prefWidth(-1) > without.prefWidth(-1));
+            withUnit.setUnit("");
+            assertNull("the room goes with the unit", withUnit.getBorder());
+            LadTextField<String> text = LadTextField.forText();
+            text.setText("  as typed ");
+            assertEquals("no unit: the text is the converter's as typed", "  as typed ", text.getValue());
             return null;
         });
     }

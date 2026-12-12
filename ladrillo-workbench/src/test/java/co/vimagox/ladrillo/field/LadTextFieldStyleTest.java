@@ -48,7 +48,7 @@ public class LadTextFieldStyleTest {
 
     /** Every state, and a plain TextField beside them; the styles applied as in a window. */
     private static final class States {
-        final TextField plain = new TextField("2.5 kg");
+        final TextField plain = new TextField("2.5");
         final LadTextField<Double> value = decimal(2.5);
         final LadTextField<Double> edited = decimal(2.5);
         final LadTextField<Double> invalid = decimal(2.5);
@@ -186,6 +186,46 @@ public class LadTextFieldStyleTest {
             States s = new States(css.toURI().toURL().toExternalForm());
             assertEquals("invalid border", "#123456", look(s.invalid).border());
             assertEquals("edited inner", "#FAFAD2", look(s.edited).fill());
+            return null;
+        });
+    }
+
+    /** Where a text's baseline is, in the scene. */
+    private static double baseline(javafx.scene.text.Text t) {
+        return t.localToScene(0, t.getLayoutBounds().getMinY() + t.getBaselineOffset()).getY();
+    }
+
+    @Test
+    public void theUnitIsPalerThanTheTextAndAsTallAsIt() throws Exception {
+        fx(() -> {
+            States s = new States();
+            s.root.resize(300, 400);
+            s.root.layout();
+            javafx.scene.text.Text text = (javafx.scene.text.Text) s.value.lookup(".text");
+            javafx.scene.text.Text unit = s.value.unitNode();
+            javafx.scene.paint.Color ink = (javafx.scene.paint.Color) text.getFill();
+            javafx.scene.paint.Color pale = (javafx.scene.paint.Color) unit.getFill();
+            assertTrue("the unit " + pale + ", the text " + ink, pale.getBrightness() > ink.getBrightness());
+            assertTrue("drawn", pale.getOpacity() > 0);
+            assertEquals("the text's font", text.getFont(), unit.getFont());
+            assertEquals("on the text's baseline", baseline(text), baseline(unit), 1.0);
+            assertTrue("after the text, in the box: text " + text.localToScene(text.getLayoutBounds()) + " unit " + unit.localToScene(unit.getLayoutBounds()) + " field " + s.value.localToScene(s.value.getLayoutBounds()),
+                    unit.localToScene(unit.getLayoutBounds()).getMinX() > text.localToScene(text.getLayoutBounds()).getMaxX()
+                            && unit.localToScene(unit.getLayoutBounds()).getMaxX() < s.value.localToScene(s.value.getLayoutBounds()).getMaxX());
+            assertEquals("the box as a TextField's, for the same text", String.valueOf(look(s.plain).fills()),
+                    String.valueOf(look(s.value).fills()));
+            return null;
+        });
+    }
+
+    @Test
+    public void anAppColoursTheUnit() throws Exception {
+        fx(() -> {
+            File css = File.createTempFile("unit", ".css");
+            css.deleteOnExit();
+            Files.write(css.toPath(), ".lad-text-field > .unit { -fx-fill: #8a3b12; }".getBytes(StandardCharsets.UTF_8));
+            States s = new States(css.toURI().toString());
+            assertEquals(javafx.scene.paint.Color.web("#8a3b12"), s.value.unitNode().getFill());
             return null;
         });
     }

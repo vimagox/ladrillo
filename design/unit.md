@@ -1,6 +1,6 @@
 # A field's unit, and where it is shown
 
-A design note, to be reviewed before it is built.
+Built: `UnitPlacement`, and `unit` and `unitPlacement` on `LadTextField` and `LadSpinner`.
 
 ## The need
 
@@ -49,7 +49,9 @@ weight.setUnitPlacement(UnitPlacement.INSIDE);                             // dr
 ### `INSIDE`
 
 - The unit is a `Text` the field adds beside its skin's children, as the search field adds its glyphs: no JavaFX skin is
-  extended. It sits at the end of the box, after the text area, which is that much narrower. Style class `unit`, drawn
+  extended. It sits at the end of the box, on the text's baseline. The room for it is a transparent right border as wide
+  as the unit and a gap: the text area is that much narrower and the padding stays the stylesheet's. (A stylesheet that
+  sets the field's border takes that room away.) Style class `unit`, drawn
   in a paler shade of the text's colour, so a dark theme takes it.
 - It cannot be selected or typed into. A click on it puts the caret at the end of the number.
 - The field's preferred width grows by the unit's width, so the number keeps its room.
@@ -85,10 +87,13 @@ weight.setUnitPlacement(UnitPlacement.INSIDE);                             // dr
 3. Typing and pasting "2.5", "2.5 kg", "2.5kg" and "2.5 g" into each.
 4. A spinner with its unit inside.
 
+## Decided
+
+- The default placement is `INSIDE`: it keeps the text a number, and makes copying and typing simpler.
+- A change of unit or placement rewrites the text only when it is the field's own; an edit in progress stays as typed.
+- A unit is case-sensitive: "2.5 KG" is not 2.5 kg (m and M differ).
+
 ## Open
 
-- The default placement. `IN_TEXT` is what fields do now; `INSIDE` is what most current interfaces show, keeps the text a
-  number, and makes copying and typing simpler. Proposed: `INSIDE`.
 - Should `Validators` with a bound name the field's unit in their messages ("At most 5 kg")? It would need the field
   to pass its unit to its checks.
-- Should a unit typed in another case ("2.5 KG") be taken? Proposed: no; units are case-sensitive (m and M differ).

@@ -241,4 +241,24 @@ public class LadSpinnerStyleTest {
             return null;
         });
     }
+
+    @Test
+    public void theUnitSitsBetweenTheNumberAndTheArrows() throws Exception {
+        fx(() -> {
+            LadSpinner<Double> s = LadSpinner.forDecimal(0, 100, 5, "0", "%");
+            LadTextField<Double> plain = LadTextField.forDecimal("0", "%");
+            VBox root = new VBox(s, plain);
+            new Scene(root);
+            root.applyCss();
+            root.layout();
+            LadTextField<?> editor = (LadTextField<?>) s.getEditor();
+            javafx.scene.text.Text unit = editor.unitNode();
+            assertTrue(unit.isVisible());
+            assertEquals("the field's grey", plain.unitNode().getFill(), unit.getFill());
+            double unitRight = unit.localToScene(unit.getLayoutBounds()).getMaxX();
+            double arrowsLeft = s.arrows().stream().mapToDouble(a -> a.localToScene(a.getLayoutBounds()).getMinX()).min().getAsDouble();
+            assertTrue("before the arrows: " + unitRight + " < " + arrowsLeft, unitRight < arrowsLeft);
+            return null;
+        });
+    }
 }

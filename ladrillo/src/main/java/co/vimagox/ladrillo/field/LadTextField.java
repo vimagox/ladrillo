@@ -9,6 +9,16 @@ import javafx.beans.property.StringProperty;
 import javafx.collections.ObservableList;
 import javafx.collections.ObservableMap;
 import javafx.scene.control.TextField;
+import javafx.geometry.VPos;
+import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Border;
+import javafx.scene.layout.BorderStroke;
+import javafx.scene.layout.BorderStrokeStyle;
+import javafx.scene.layout.BorderWidths;
+import javafx.scene.layout.CornerRadii;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Text;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.util.StringConverter;
@@ -66,10 +76,14 @@ public class LadTextField<T> extends TextField implements LadField<T> {
     private final BooleanProperty pending = new SimpleBooleanProperty(this, "pending");
     private final ObjectProperty<CommitPolicy> commitPolicy = new SimpleObjectProperty<>(this, "commitPolicy", CommitPolicy.AUTO);
     private final FieldSupport<T> support = new FieldSupport<>(this, this::pseudoClassStateChanged, this::refresh);
+    private final ObjectProperty<UnitPlacement> unitPlacement =
+            new SimpleObjectProperty<>(this, "unitPlacement", UnitPlacement.INSIDE);
+    private final Text unitText = new Text();
 
     private T candidate;              // the text as a value, when it is one
     private T pendingValue;           // what was committed, while pending
     private boolean settingText;
+    private String written;           // the text as the field last wrote it
 
     /** A field whose value goes to and from text through {@code converter}. */
     public LadTextField(StringConverter<T> converter) {
@@ -89,6 +103,18 @@ public class LadTextField<T> extends TextField implements LadField<T> {
             refresh();
         });
         pending.addListener((o, was, now) -> onPending(now));
+        support.unit.addListener((o, was, now) -> onUnit());
+        unitPlacement.addListener((o, was, now) -> onUnit());
+        unitText.getStyleClass().add("unit");
+        unitText.setManaged(false);
+        unitText.setTextOrigin(VPos.BASELINE);
+        unitText.fontProperty().bind(fontProperty());
+        unitText.addEventHandler(MouseEvent.MOUSE_PRESSED, e -> {     // the unit is not text: a press puts the caret at the end
+            e.consume();
+            requestFocus();
+            end();
+        });
+        skinProperty().addListener((o, was, now) -> adoptUnit());
         commitHandler.addListener(support.recheck);
         editableProperty().addListener(support.recheck);
 
@@ -111,9 +137,14 @@ public class LadTextField<T> extends TextField implements LadField<T> {
         return new LadTextField<>(Converters.integer());
     }
 
-    /** A field for a decimal number, shown with {@code pattern} and {@code unit} ({@link Converters#decimal}). */
+    /**
+     * A field for a decimal number, written with {@code pattern} ({@link Converters#decimal}), whose unit is {@code unit}
+     * (none when empty), shown {@linkplain #unitPlacementProperty() inside the box} by default.
+     */
     public static LadTextField<Double> forDecimal(String pattern, String unit) {
-        return new LadTextField<>(Converters.decimal(pattern, unit));
+        LadTextField<Double> f = new LadTextField<>(Converters.decimal(pattern, ""));
+        f.setUnit(unit);
+        return f;
     }
 
     // ---- the edit
@@ -268,12 +299,12 @@ public class LadTextField<T> extends TextField implements LadField<T> {
             isEdited = false;
             candidate = getValue();
             support.check(candidate, found);
-        } else if (text.trim().isEmpty()) {
+        } else if (withoutUnit(text).isEmpty()) {
             isEdited = getValue() != null;
             support.check(null, found);
         } else {
             try {
-                candidate = getConverter().fromString(text);
+                candidate = parse(text);
                 isEdited = !Objects.equals(candidate, getValue());
                 support.check(candidate, found);
             } catch (RuntimeException e) {
@@ -287,9 +318,108 @@ public class LadTextField<T> extends TextField implements LadField<T> {
 
     // ---- helpers
 
+    /** {@code v} as the text shows it: the converter's, and the unit after it when the unit is in the text. */
     private String format(T v) {
         String s = getConverter().toString(v);
-        return s == null ? "" : s;
+        if (s == null || s.isEmpty()) {
+            return "";
+        }
+        return getUnitPlacement() == UnitPlacement.IN_TEXT && !unit().isEmpty() ? s + " " + unit() : s;
+    }
+
+    /** Typed text as a value: the unit, typed or not, is the field's to take off; the rest is the converter's. */
+    private T parse(String text) {
+        return getConverter().fromString(unit().isEmpty() ? text : withoutUnit(text));      // no unit: the text as typed
+    }
+
+    /** {@code text} trimmed, without the field's unit at its end (typed with a space or without, exactly as the unit is). */
+    private String withoutUnit(String text) {
+        String t = text == null ? "" : text.trim();
+        String u = unit();
+        if (!u.isEmpty() && t.endsWith(u)) {
+            t = t.substring(0, t.length() - u.length()).trim();
+        }
+        return t;
+    }
+
+    private String unit() {
+        String u = support.unit.get();
+        return u == null ? "" : u.trim();
+    }
+
+    // ---- the unit, inside the box
+
+    private void onUnit() {
+        unitText.setText(unit());
+        if (Objects.equals(getText(), written) || !isEditable() || isPending()) {     // the field's own text, not the person's
+            setTextQuietly(format(getValue()));
+        }
+        unitRoom();
+        refresh();
+    }
+
+    private boolean unitInside() {
+        return getUnitPlacement() == UnitPlacement.INSIDE && !unit().isEmpty();
+    }
+
+    /**
+     * Makes room for the unit inside the box: a transparent border on the right as wide as the unit and a gap, which
+     * narrows the text area as the field's padding does, and leaves the padding to the stylesheet.
+     */
+    private void unitRoom() {
+        if (unitInside()) {
+            double w = Math.ceil(unitText.getLayoutBounds().getWidth() + unitGap());
+            setBorder(new Border(new BorderStroke(Color.TRANSPARENT, BorderStrokeStyle.SOLID, CornerRadii.EMPTY,
+                    new BorderWidths(0, w, 0, 0))));
+        } else if (getBorder() != null && getBorder().getStrokes().size() == 1
+                && getBorder().getStrokes().get(0).getRightStroke() == Color.TRANSPARENT) {
+            setBorder(null);
+        }
+        requestLayout();
+    }
+
+    private double unitGap() {
+        return Math.round(getFont().getSize() * 0.3);
+    }
+
+    /** Keeps the unit among the field's children, whatever skin it has. */
+    private void adoptUnit() {
+        getChildren().remove(unitText);
+        if (getSkin() != null) {
+            getChildren().add(unitText);
+        }
+    }
+
+    @Override
+    protected void layoutChildren() {
+        super.layoutChildren();
+        if (getSkin() != null && !getChildren().contains(unitText)) {
+            adoptUnit();
+        }
+        boolean inside = unitInside();
+        unitText.setVisible(inside);
+        if (inside) {
+            double room = getBorder() == null ? 0 : getBorder().getInsets().getRight();
+            double needed = Math.ceil(unitText.getLayoutBounds().getWidth() + unitGap());
+            if (Math.abs(room - needed) > 0.5) {         // the font changed: the unit's room with it
+                unitRoom();
+            }
+            double x = getWidth() - getPadding().getRight() - unitText.getLayoutBounds().getWidth();
+            unitText.relocate(Math.round(x), 0);
+            unitText.setLayoutY(Math.round(getBaselineOffset()));
+        }
+    }
+
+    /**
+     * A label showing this field's unit, for a layout to place beside it when the unit is shown {@link UnitPlacement#OUTSIDE}:
+     * style class {@code lad-unit}, {@code labelFor} this field. It follows the unit.
+     */
+    public Label unitLabel() {
+        Label l = new Label();
+        l.textProperty().bind(support.unit);
+        l.getStyleClass().add("lad-unit");
+        l.setLabelFor(this);
+        return l;
     }
 
     private String getTextOrEmpty() {
@@ -308,11 +438,11 @@ public class LadTextField<T> extends TextField implements LadField<T> {
         if (text.equals(format(v))) {
             return true;
         }
-        if (text.trim().isEmpty()) {
+        if (withoutUnit(text).isEmpty()) {
             return v == null;
         }
         try {
-            return Objects.equals(getConverter().fromString(text), v);
+            return Objects.equals(parse(text), v);
         } catch (RuntimeException e) {
             return false;
         }
@@ -321,6 +451,7 @@ public class LadTextField<T> extends TextField implements LadField<T> {
     private void setTextQuietly(String text) {
         settingText = true;
         try {
+            written = text;
             setText(text);
         } finally {
             settingText = false;
@@ -393,6 +524,37 @@ public class LadTextField<T> extends TextField implements LadField<T> {
 
     public void setConverter(StringConverter<T> value) {
         converter.set(Objects.requireNonNull(value));
+    }
+
+    /** The value's unit ("kg", "%"), empty for none: shown as {@link #unitPlacementProperty() placed}, and said to a screen reader. */
+    public StringProperty unitProperty() {
+        return support.unit;
+    }
+
+    public String getUnit() {
+        return support.unit.get();
+    }
+
+    public void setUnit(String value) {
+        support.unit.set(value == null ? "" : value);
+    }
+
+    /** Where the unit is shown: {@link UnitPlacement#INSIDE} the box after the text, by default. */
+    public ObjectProperty<UnitPlacement> unitPlacementProperty() {
+        return unitPlacement;
+    }
+
+    public UnitPlacement getUnitPlacement() {
+        return unitPlacement.get();
+    }
+
+    public void setUnitPlacement(UnitPlacement value) {
+        unitPlacement.set(Objects.requireNonNull(value));
+    }
+
+    /** The unit, drawn inside the box: for tests and an app's look-up. */
+    Text unitNode() {
+        return unitText;
     }
 
     public ObjectProperty<CommitPolicy> commitPolicyProperty() {

@@ -47,6 +47,7 @@ final class FieldSupport<T> {
     final ObjectProperty<MessageDisplay> messageDisplay;
     final StringProperty label;
     final StringProperty help;
+    final StringProperty unit;
 
     // reads what changed, so that it tells again next time (an observable not read since its last change says nothing more)
     final InvalidationListener recheck;
@@ -72,6 +73,7 @@ final class FieldSupport<T> {
         messageDisplay = new SimpleObjectProperty<>(control, "messageDisplay", MessageDisplay.TOOLTIP);
         label = new SimpleStringProperty(control, "label");
         help = new SimpleStringProperty(control, "help");
+        unit = new SimpleStringProperty(control, "unit", "");
         recheck = o -> {
             if (o instanceof ObservableValue) {
                 ((ObservableValue<?>) o).getValue();
@@ -86,6 +88,7 @@ final class FieldSupport<T> {
         messageDisplay.addListener(recheck);
         help.addListener(recheck);
         label.addListener(recheck);
+        unit.addListener(recheck);
         control.tooltipProperty().addListener((o, was, now) -> {
             if (!settingOwn) {
                 appTooltip = now;
@@ -145,13 +148,23 @@ final class FieldSupport<T> {
         showOwn(found);
     }
 
+    /** The label, and the unit after it ("Weight, kg"), so a screen reader says the unit wherever it is shown. */
+    private String accessibleText() {
+        String u = unit.get() == null ? "" : unit.get().trim();
+        if (u.isEmpty()) {
+            return label.get();
+        }
+        return label.get() == null || label.get().isEmpty() ? u : label.get() + ", " + u;
+    }
+
     /** The messages in the tooltip and the accessible help, the label as the accessible text: the app's own wherever it set them. */
     private void showOwn(List<Message> found) {
         String said = found.stream().map(Message::getText).collect(Collectors.joining("\n"));
         settingOwn = true;
         try {
-            if (appAccessibleText == null && !Objects.equals(control.getAccessibleText(), label.get())) {
-                control.setAccessibleText(label.get());
+            String text = accessibleText();
+            if (appAccessibleText == null && !Objects.equals(control.getAccessibleText(), text)) {
+                control.setAccessibleText(text);
             }
             String helpNow = !said.isEmpty() ? said : appAccessibleHelp != null ? appAccessibleHelp : help.get();
             if (!Objects.equals(control.getAccessibleHelp(), helpNow)) {

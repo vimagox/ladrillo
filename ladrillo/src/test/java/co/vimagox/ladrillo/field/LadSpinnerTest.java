@@ -430,4 +430,22 @@ public class LadSpinnerTest {
         return new MouseEvent(MouseEvent.MOUSE_RELEASED, 5, 5, 5, 5, MouseButton.PRIMARY, 1,
                 false, false, false, false, false, false, false, false, false, false, null);
     }
+
+    @Test
+    public void itsUnitIsItsEditorsAndInItsMessages() throws Exception {
+        fx(() -> {
+            LadSpinner<Double> s = LadSpinner.forDecimal(0, 100, 5, "0", "%");
+            assertEquals("%", s.getUnit());
+            assertEquals(UnitPlacement.INSIDE, s.getUnitPlacement());
+            s.setValue(40.0);
+            s.getEditor().setText("120 %");
+            assertEquals("From 0 % to 100 %", s.getMessages().get(0).getText());
+            s.setUnitPlacement(UnitPlacement.IN_TEXT);
+            s.getEditor().setText("45");
+            ((LadTextField<?>) s.getEditor()).commit();
+            assertEquals("45 %", s.getEditor().getText());
+            assertSame(s, s.unitLabel().getLabelFor());
+            return null;
+        });
+    }
 }

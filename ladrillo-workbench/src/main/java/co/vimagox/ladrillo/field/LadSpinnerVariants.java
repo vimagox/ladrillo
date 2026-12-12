@@ -86,6 +86,27 @@ public final class LadSpinnerVariants implements VariantSet {
         }).description("The two ways the arrows sit, each beside Modena's spinner drawn the same way: stacked, each half the "
                 + "field's height (the default), or side by side, each as tall as the field and easier to hit.");
 
+        spinner.variantWith("Unit", ctx -> {
+            LadSpinner<Double> share = LadSpinner.forDecimal(0, 100, 5, "0", "%");
+            share.setValue(40.0);
+            share.setLabel("Share");
+            share.unitPlacementProperty().bind(ctx.choice("Unit placement", UnitPlacement.INSIDE));
+            LadSpinner<Double> weight = LadSpinner.forDecimal(0, 20, 0.5, "0.0", "kg");
+            weight.setValue(2.5);
+            weight.setLabel("Weight");
+            weight.unitPlacementProperty().bind(share.unitPlacementProperty());
+            GridPane g = grid(new Object[][]{{"Share", share}, {"Weight", weight}});
+            Label shareUnit = share.unitLabel();
+            Label weightUnit = weight.unitLabel();
+            shareUnit.visibleProperty().bind(share.unitPlacementProperty().isEqualTo(UnitPlacement.OUTSIDE));
+            weightUnit.visibleProperty().bind(shareUnit.visibleProperty());
+            g.add(shareUnit, 2, 0);
+            g.add(weightUnit, 2, 1);
+            ctx.watch("share", share.valueProperty());
+            return g;
+        }).description("The unit is the spinner's: inside the box, between the number and the arrows (the default), in the "
+                + "text, or outside, in a label the layout places. Its messages name it: type 120 to see \"From 0 % to 100 %\".");
+
         spinner.variantWith("Steps that change", ctx -> {
             LadSegmentedControl<Month> month = LadSegmentedControl.of(Month.JANUARY, Month.JANUARY, Month.FEBRUARY, Month.APRIL);
             LadSpinner<Integer> keeps = days(Month.JANUARY);
@@ -108,7 +129,8 @@ public final class LadSpinnerVariants implements VariantSet {
             time.setWrapAround(true);
             time.setFit(LadSpinner.Fit.NEAREST);
             LadSpinner<Double> zoom = LadSpinner.of(Steps.items(Arrays.asList(25.0, 50.0, 100.0, 200.0, 400.0), z -> z),
-                    Converters.decimal("0", "%"));
+                    Converters.decimal("0", ""));
+            zoom.setUnit("%");
             zoom.setValue(100.0);
             zoom.setFit(LadSpinner.Fit.NEAREST);
             ctx.watch("time (minutes)", time.valueProperty());
