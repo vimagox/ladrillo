@@ -1,0 +1,9 @@
+/* One line of description: the info glyph a paler shade of the text, darker under the pointer. */
+
+.lad-info-label > .info-glyph {
+    -fx-fill: derive(-fx-text-background-color, 55%);
+}
+
+.lad-info-label:hover > .info-glyph {
+    -fx-fill: -fx-text-background-color;
+}

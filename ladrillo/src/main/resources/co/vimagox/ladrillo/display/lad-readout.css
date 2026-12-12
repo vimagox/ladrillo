@@ -1,0 +1,34 @@
+/* A value shown, not typed. It has the style classes text-input and text-field, so Modena draws it exactly as a read-only
+   text field; this sheet gives its parts their colours and each freshness its look, with the fields' colours. */
+
+.lad-readout {
+    -lad-pending: #CDEAF5;
+    -lad-invalid: #C62828;
+    -fx-control-inner-background: -fx-background;   /* as a read-only field: on the background, not a box to type in */
+    -fx-cursor: default;
+}
+
+.lad-readout > .steady-digits {
+    -fx-text-fill: -fx-text-inner-color;
+}
+
+.lad-readout > .unit {
+    -fx-fill: derive(-fx-text-inner-color, 30%);
+}
+
+/* not read yet, or maybe out of date: paler */
+.lad-readout:unknown > .steady-digits,
+.lad-readout:stale > .steady-digits {
+    -fx-text-fill: derive(-fx-text-inner-color, 30%);
+}
+
+/* a read is out: tinted as a field waiting for an answer */
+.lad-readout:reading {
+    -fx-control-inner-background: -lad-pending;
+}
+
+/* the last read failed: the error border, the last good value still shown */
+.lad-readout:failed {
+    -fx-text-box-border: -lad-invalid;
+    -fx-focus-color: -lad-invalid;
+}

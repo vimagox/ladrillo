@@ -57,5 +57,5 @@
 
 /* the unit, drawn inside the editor after the number, before the arrows */
 .lad-spinner > .text-field > .unit {
-    -fx-fill: derive(-fx-text-inner-color, 45%);
+    -fx-fill: derive(-fx-text-inner-color, 30%);
 }
