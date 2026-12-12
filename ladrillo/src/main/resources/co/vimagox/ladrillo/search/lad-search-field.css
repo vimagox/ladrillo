@@ -1,0 +1,31 @@
+/*
+ * LadSearchField: a LadTextField with a magnifier at the start and a clear button at the end. The states and their
+ * looked-up colours are the text field's (imported below); this adds the room for the glyphs and their colours, which
+ * follow the text's.
+ */
+@import "../field/lad-text-field.css";
+
+.lad-search-field {
+    -fx-padding: 0.333333em 2em 0.333333em 2em;
+}
+
+.lad-search-field > .search-glyph {
+    -fx-fill: derive(-fx-text-inner-color, 45%);
+}
+
+.lad-search-field > .clear-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 3;
+}
+
+.lad-search-field > .clear-button > .clear-glyph {
+    -fx-fill: derive(-fx-text-inner-color, 45%);
+}
+
+.lad-search-field > .clear-button:hover > .clear-glyph {
+    -fx-fill: -fx-text-inner-color;
+}
+
+.lad-search-field > .clear-button:pressed {
+    -fx-background-color: derive(-fx-control-inner-background, -10%);
+}

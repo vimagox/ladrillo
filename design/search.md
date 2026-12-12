@@ -1,6 +1,6 @@
 # Search: finding things on a screen
 
-A design note, to be reviewed before the first version is built in the workbench. It opens a second category beside the
+A design note. `TextMatch` and `LadSearchField` are built, to be reviewed in the workbench; `SearchResults` is next. It opens a second category beside the
 fields: **Search**, in the package `co.vimagox.ladrillo.search`. This note designs its first two parts, `TextMatch` and
 `LadSearchField` (with `SearchResults`); the two that follow, a tree filter and a highlight over a page, are sketched at the
 end and get notes of their own.
@@ -83,6 +83,10 @@ state), and its value is the query as typed.
   scope wins, so two parts of a window each have their own. An overload takes a `Runnable` to run first, for a field
   that is not visible yet (in a closed pane). It returns a handle that removes it.
 - No checks by default, and no commit handler: a query is not submitted. Both remain possible, as on every field.
+- **How the glyphs are drawn**: the magnifier and the clear button are children the field adds next to its skin's (they
+  are not managed by it), placed in `layoutChildren` in the room its padding leaves. No JavaFX skin is extended, so the
+  field keeps whatever skin JavaFX gives a `TextField`, on every version. Its stylesheet imports the text field's, so the
+  states and their colours are the same.
 
 ## `SearchResults<R>`: the list under it
 
@@ -139,7 +143,8 @@ Each gets its own note; their needs shaped `TextMatch`.
 
 ## Open
 
-- Should a match also ignore accents ("cafe" finds "café")? Proposed: an option, `ignoringAccents()`, off by default.
-- Should Down past the last row wrap to the first?
-- Is `debounce` worth having in the field, or always the app's?
+- Should Down past the last row wrap to the first? Proposed: no.
 - Enter with no row highlighted: take nothing (proposed) or take the first row?
+
+Decided while building: accents are an option, `ignoringAccents()`, off by default; `debounce` is in the field, none by
+default, and an emptied field empties the query at once.
