@@ -85,8 +85,9 @@ The needs, by the release they would go into:
   line that never wraps, with the whole text in a tooltip when it is cut.
 - `LadLabel` and `LabelColumn`: a field's label with a qualifier, a reference and help, following its field, and labels
   lined up across boxes (built; `design/label.md`).
-- `BusyOverlay`: a veil and a spinner over a node while something runs.
-- `ConfirmOverlay`: a confirmation inside the window (a scrim and a card), not a new window.
+- `LadBusyOverlay`: a veil and a spinner over a node while something runs (built; `design/overlays.md`).
+- `LadConfirmOverlay`: a confirmation inside the window (a scrim and a card), not a new window (built).
+- `Motion`, the one switch for motion, came early with the overlays; its reveal, press and slide wait for 0.2.
 - `NoticeBar`: a slim message at the top of a pane, with actions and a close button.
 - `OperationStatus`: one line: a spinner while working, a check that fades when done, an alert that stays.
 - `KeyFocus`: the `:key-focus` pseudo-class, a focus ring only when the focus came from the keyboard (built;

@@ -1,0 +1,55 @@
+/* A question inside the window: a dim scrim, and a card in Modena's colours. The destructive button and the error line
+   take -lad-danger; the scrim -lad-scrim. */
+
+.lad-confirm-overlay {
+    -lad-scrim: rgba(0, 0, 0, 0.35);
+    -lad-danger: #C62828;
+}
+
+.lad-confirm-overlay > .scrim {
+    -fx-background-color: -lad-scrim;
+}
+
+.lad-confirm-overlay > .card {
+    -fx-background-color: -fx-box-border, -fx-background;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-padding: 1.5em 1.5em 1.25em 1.5em;
+    -fx-spacing: 0.75em;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 24, 0, 0, 6);
+}
+
+.lad-confirm-overlay > .card > .head {
+    -fx-spacing: 0.6em;
+}
+
+.lad-confirm-overlay > .card .title {
+    -fx-font-size: 1.25em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-background-color;
+}
+
+.lad-confirm-overlay > .card > .message {
+    -fx-text-fill: -fx-text-background-color;
+}
+
+.lad-confirm-overlay > .card > .error {
+    -fx-text-fill: -lad-danger;
+}
+
+.lad-confirm-overlay > .card > .buttons {
+    -fx-spacing: 0.6em;
+    -fx-padding: 0.5em 0 0 0;
+}
+
+.lad-confirm-overlay .alert-glyph {
+    -fx-fill: #B26A00;
+}
+
+.lad-confirm-overlay .question-glyph {
+    -fx-fill: -fx-accent;
+}
+
+.lad-confirm-overlay > .card > .buttons > .destructive {
+    -fx-text-fill: -lad-danger;
+}

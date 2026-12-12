@@ -13,6 +13,7 @@ Nothing is released yet. [`docs/using-fields.md`](docs/using-fields.md) shows ho
 [`docs/using-search.md`](docs/using-search.md) shows the search parts: `TextMatch`, `LadSearchField`, `SearchResults`, `TreeFilter` and `SearchHighlight`.
 [`docs/using-display.md`](docs/using-display.md) shows the display components: `LadReadout`, `LadSteadyDigits` and `LadInfoLabel`; `LadLabel` is with the fields.
 [`docs/using-focus-and-tooltips.md`](docs/using-focus-and-tooltips.md) shows `KeyFocus` and `Tooltips`.
+[`docs/using-overlays.md`](docs/using-overlays.md) shows `LadBusyOverlay` and `LadConfirmOverlay`.
 [`docs/languages.md`](docs/languages.md) shows how the components speak another language (English and Spanish are in).
 [`design/direction.md`](design/direction.md) says what Ladrillo is and how its components are layered;
 [`PLAN.md`](PLAN.md) says what comes when.

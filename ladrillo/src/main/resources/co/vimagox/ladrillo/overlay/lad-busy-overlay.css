@@ -1,0 +1,27 @@
+/* A veil over the content while work runs: Modena's background at 70 %, so a dark theme gets a dark veil. */
+
+.lad-busy-overlay > .busy-layer {
+    -fx-cursor: wait;
+}
+
+.lad-busy-overlay > .busy-layer > .veil {
+    -fx-background-color: -fx-background;
+    -fx-opacity: 0.7;
+}
+
+.lad-busy-overlay > .busy-layer > .busy-box {
+    -fx-alignment: center;
+    -fx-spacing: 0.75em;
+}
+
+.lad-busy-overlay > .busy-layer > .busy-box > .progress-indicator {
+    -fx-pref-width: 2.6em;
+    -fx-pref-height: 2.6em;
+}
+
+.lad-busy-overlay > .busy-layer > .busy-box > .message {
+    -fx-text-fill: -fx-text-background-color;
+    -fx-wrap-text: true;
+    -fx-text-alignment: center;
+    -fx-max-width: 26em;
+}
