@@ -1,0 +1,22 @@
+/* Text edited in place. The field's look at rest (no border, no fill) is an inline style the control sets, so it reaches
+   any field; editing, it is the field's own look. The pencil is the text's colour, paler. */
+
+.lad-inline-edit > .inline-edit-pencil {
+    -fx-background-color: transparent;
+    -fx-padding: 0.3em;
+    -fx-cursor: hand;
+}
+
+.lad-inline-edit > .inline-edit-pencil:hover {
+    -fx-background-color: -fx-shadow-highlight-color, -fx-outer-border, -fx-inner-border, -fx-body-color;
+    -fx-background-insets: 0 0 -1 0, 0, 1, 2;
+    -fx-background-radius: 3px, 3px, 2px, 1px;
+}
+
+.lad-inline-edit > .inline-edit-pencil > .pencil-glyph {
+    -fx-fill: derive(-fx-text-background-color, 30%);
+}
+
+.lad-inline-edit > .inline-edit-pencil:hover > .pencil-glyph {
+    -fx-fill: -fx-text-background-color;
+}

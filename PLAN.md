@@ -79,7 +79,8 @@ The needs, by the release they would go into:
   - `TreeFilter`: filters a `TreeView` by text, keeping the ancestors of every match and opening them, and gives the tree
     back as it was.
   - `SearchHighlight`: marks the matches on a page, scrolls to the current one and opens the section around it.
-- `InlineEdit`: text edited in place, with a pencil on hover; Enter keeps the edit, Escape drops it.
+- `LadInlineEdit`: text edited in place, with a pencil on hover; Enter keeps the edit, Escape drops it (built;
+  `design/inline-edit.md`).
 - **Display** (package `.display`; `design/display.md`; built): `LadReadout`, a value shown as a read-only field, with
   its unit and how fresh it is; `LadSteadyDigits`, a number whose digits don't move as it changes; `LadInfoLabel`, one
   line that never wraps, with the whole text in a tooltip when it is cut.

@@ -362,6 +362,18 @@ The label is disabled, hidden and taken out of the layout with its field, marks 
 glyph follows the words and shows it in a tooltip. Style the parts with `.lad-label .qualifier`, `.reference`,
 `.required-marker` and `.help-glyph`. The design is in [`design/label.md`](../design/label.md).
 
+## Text edited in place: `LadInlineEdit`
+
+```java
+TextField name = new TextField("Weekly shopping");
+LadInlineEdit edit = new LadInlineEdit(name);          // plain text, a pencil on hover, a field while editing
+HBox.setHgrow(edit, Priority.ALWAYS);                  // the room it grows into while editing
+name.textProperty().addListener(...);                  // the field is still yours
+```
+
+Enter keeps, Escape puts the old text back. With a `LadTextField`, Enter commits through its checks and submission. The
+design is in [`design/inline-edit.md`](../design/inline-edit.md).
+
 ## Through `LadField`
 
 Every field implements `LadField<T>`: value, edited, valid, messages, checks, `commit()`, `revert()`, the commit handler,
