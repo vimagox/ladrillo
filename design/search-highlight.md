@@ -44,3 +44,8 @@ Marking only the letters that matched (a label draws its text as one piece), and
 
 - No wrapping at the ends, as everywhere in Ladrillo.
 - Labels only by default; fields' text is an option.
+
+## Decided while building
+
+- A page marked before it is shown is scrolled once its window shows and its scene has a size: on newer JavaFX the scene
+  is sized only after the window starts showing, and a viewport of no height scrolls to the wrong place.

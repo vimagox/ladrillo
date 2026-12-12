@@ -76,7 +76,8 @@ public final class SearchHighlight {
     private final Map<Node, List<Object>> around = new IdentityHashMap<>();
     private final Map<Node, Background> backgrounds = new IdentityHashMap<>();
     private String query = "";
-    private ChangeListener<Scene> waitingForScene;
+    /** What a match waits on before it is scrolled to: an observable and its listener, taken off when it fires. */
+    private final List<Object[]> waiting = new ArrayList<>();
     private Node waitingOn;
 
     private SearchHighlight(Node root) {
@@ -344,26 +345,46 @@ public final class SearchHighlight {
             }
         }
         stopWaiting();
-        if (n.getScene() != null) {
+        whenShowing(n);
+    }
+
+    /**
+     * Scrolls to {@code n} once its window is showing and its scene has a size: a page not in a scene yet, or in a scene
+     * not yet in a shown window, has no size to scroll by (on newer JavaFX the scene is sized only after it shows).
+     */
+    private void whenShowing(Node n) {
+        javafx.scene.Scene scene = n.getScene();
+        javafx.stage.Window window = scene == null ? null : scene.getWindow();
+        if (window != null && window.isShowing() && scene.getHeight() > 0) {
             scrollTo(n);
+            return;
+        }
+        waitingOn = n;
+        javafx.beans.InvalidationListener again = o -> {
+            stopWaiting();
+            whenShowing(n);
+        };
+        if (scene == null) {
+            waiting.add(new Object[]{n.sceneProperty(), again});
+            n.sceneProperty().addListener(again);
+        } else if (window == null) {
+            waiting.add(new Object[]{scene.windowProperty(), again});
+            scene.windowProperty().addListener(again);
+        } else if (!window.isShowing()) {
+            waiting.add(new Object[]{window.showingProperty(), again});
+            window.showingProperty().addListener(again);
         } else {
-            waitingOn = n;                      // a page not in a scene yet: scrolled when it is
-            waitingForScene = (o, was, now) -> {
-                if (now != null) {
-                    stopWaiting();
-                    scrollTo(n);
-                }
-            };
-            n.sceneProperty().addListener(waitingForScene);
+            waiting.add(new Object[]{scene.heightProperty(), again});
+            scene.heightProperty().addListener(again);
         }
     }
 
     private void stopWaiting() {
-        if (waitingOn != null) {
-            waitingOn.sceneProperty().removeListener(waitingForScene);
-            waitingOn = null;
-            waitingForScene = null;
+        for (Object[] w : waiting) {
+            ((javafx.beans.Observable) w[0]).removeListener((javafx.beans.InvalidationListener) w[1]);
         }
+        waiting.clear();
+        waitingOn = null;
     }
 
     private static void scrollTo(Node n) {
