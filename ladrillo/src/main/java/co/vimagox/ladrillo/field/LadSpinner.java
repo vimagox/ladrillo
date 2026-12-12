@@ -12,8 +12,6 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.ObservableList;
 import javafx.collections.ObservableMap;
-import javafx.collections.SetChangeListener;
-import javafx.css.PseudoClass;
 import javafx.scene.Node;
 import javafx.scene.control.Control;
 import javafx.scene.control.Skin;
@@ -79,9 +77,6 @@ public class LadSpinner<T> extends Control implements LadField<T> {
         EXACT
     }
 
-    private static final PseudoClass[] MIRRORED = {
-            FieldSupport.EDITED, FieldSupport.INVALID, FieldSupport.WARNING, FieldSupport.PENDING, FieldSupport.READ_ONLY
-    };
     private static final int PAGE = 10;
 
     private final ObjectProperty<Steps<T>> steps;
@@ -134,7 +129,14 @@ public class LadSpinner<T> extends Control implements LadField<T> {
         rewatch();
 
         // the editor's states are the spinner's, and its focus (so Modena draws the spinner focused, as its own)
-        editor.getPseudoClassStates().addListener((SetChangeListener<PseudoClass>) c -> mirror());
+        // from its properties, not its pseudo-class set: on some JavaFX 8 builds that set is a new view at every call,
+        // held weakly, so a listener on it is lost to the garbage collector
+        InvalidationListener mirror = o -> mirror();
+        editor.editedProperty().addListener(mirror);
+        editor.validProperty().addListener(mirror);
+        editor.getMessages().addListener(mirror);
+        editor.pendingProperty().addListener(mirror);
+        editor.editableProperty().addListener(mirror);
         editor.focusedProperty().addListener((o, was, now) -> setFocused(now));
         tooltipProperty().addListener((o, was, now) -> editor.setTooltip(now));
         accessibleTextProperty().addListener((o, was, now) -> editor.setAccessibleText(now));
@@ -301,9 +303,13 @@ public class LadSpinner<T> extends Control implements LadField<T> {
     }
 
     private void mirror() {
-        for (PseudoClass p : MIRRORED) {
-            pseudoClassStateChanged(p, editor.getPseudoClassStates().contains(p));
-        }
+        boolean invalid = !editor.isValid();
+        boolean warning = !invalid && editor.getMessages().stream().anyMatch(m -> m.getSeverity() == Message.Severity.WARNING);
+        pseudoClassStateChanged(FieldSupport.EDITED, editor.isEdited());
+        pseudoClassStateChanged(FieldSupport.INVALID, invalid);
+        pseudoClassStateChanged(FieldSupport.WARNING, warning);
+        pseudoClassStateChanged(FieldSupport.PENDING, editor.isPending());
+        pseudoClassStateChanged(FieldSupport.READ_ONLY, !editor.isEditable());
     }
 
     private void onStepsChanged(Observable o) {
