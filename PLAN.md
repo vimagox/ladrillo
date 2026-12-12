@@ -66,6 +66,8 @@ The needs, by the release they would go into:
     cells, no prompt text and weaker accessibility. A value no longer among the items is invalid, not changed.
   - `LadSegmentedControl`: one of a few words, and one is always chosen (built; `design/segmented-control.md`). A
     row of Modena's toggle buttons, as JavaFX has no segmented control.
+  - `LadSpinner`: a value stepped or typed, with a choice of what happens to a value between steps (designed;
+    `design/spinner.md`).
 - `SearchField`: a `LadTextField` that reads as search, with a clear button, Escape to clear,
   and matching that ignores case, spaces and underscores.
 - `TreeFilter`: filters a `TreeView` by text, keeping the ancestors of every match and opening them.
