@@ -62,8 +62,8 @@ The needs, by the release they would go into:
   - `LadTextField`: text that stands for a value of any type, through a converter (built; a number with its unit is
     `LadTextField.forDecimal`, so there is no `NumberField`).
   - `LadCheckBox`: one of two values of any type (built; `design/check-box.md`).
-  - `LadComboBox`: one of many items, not editable by default; built on `ComboBox` rather than `ChoiceBox`, which has no
-    cells, no prompt text and weaker accessibility. A value no longer among the items is invalid, not cleared.
+  - `LadComboBox`: one of many items (built; `design/combo-box.md`), on `ComboBox` rather than `ChoiceBox`, which has no
+    cells, no prompt text and weaker accessibility. A value no longer among the items is invalid, not changed.
   - `SegmentedControl`, as a field: one of a few words, and one is always chosen.
 - `SearchField`: a `LadTextField` that reads as search, with a clear button, Escape to clear,
   and matching that ignores case, spaces and underscores.
@@ -115,8 +115,8 @@ helpers (Abanico has its own).
    `AGENTS.md`, the workbench module wired to Abanico, and an empty site at vimagox.co/ladrillo (a second deploy key on
    vimagox.co, for this repository's CI).
 2. **0.1**: the first components, each written in `ladrillo` with its variants and checks in the workbench.
-   `LadTextField` (with `Submission`) and `LadCheckBox` are in `ladrillo`, with their style tests; their looks wait for a
-   person.
+   `LadTextField` (with `Submission`), `LadCheckBox` and `LadComboBox` are in `ladrillo`, with their style tests; their
+   looks wait for a person.
 3. **The site**: landing page, a page per component (its variants as pictures, its API, its style classes), and the catalog.
 4. **Maven Central**: needs the `co.vimagox` namespace verified (a DNS TXT record on vimagox.co, which is on Cloudflare),
    a signing key, and Abanico published first or at the same time.

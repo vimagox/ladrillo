@@ -1,0 +1,33 @@
+/*
+ * LadComboBox: Modena's combo box, with the states of a field. Modena draws the combo box from looked-up colours on the
+ * control itself; these rules change them, so the arrow, the list and the focus stay Modena's. Every colour is a looked-up
+ * colour: an app re-themes the combo box with a rule of its own on .lad-combo-box (the Ladrillo palette does).
+ */
+.lad-combo-box {
+    -lad-pending: #CDEAF5;
+    -lad-invalid: #C62828;
+    -lad-invalid-tint: #FCEDED;
+    -lad-warning: #B26A00;
+}
+
+/* a check says error (or the value is not among the items): the border, the fill and the focus ring say so */
+.lad-combo-box:invalid {
+    -fx-outer-border: -lad-invalid;
+    -fx-body-color: -lad-invalid-tint;
+    -fx-focus-color: -lad-invalid;
+    -fx-faint-focus-color: transparent;
+}
+
+/* a check warns: the border and the focus ring */
+.lad-combo-box:warning {
+    -fx-outer-border: -lad-warning;
+    -fx-focus-color: -lad-warning;
+    -fx-faint-focus-color: transparent;
+}
+
+/* a pick is out (a request waits for its answer): filled, the wait cursor, no list */
+.lad-combo-box:pending {
+    -fx-outer-border: derive(-fx-accent, 30%);
+    -fx-body-color: -lad-pending;
+    -fx-cursor: wait;
+}

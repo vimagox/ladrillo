@@ -1,7 +1,7 @@
 # Using the fields
 
 A Ladrillo field is a JavaFX control with a typed value: `LadTextField<T> extends TextField`, `LadCheckBox<T> extends
-CheckBox`. Used on its own it acts as its JavaFX control does; what it adds is the value of your type, checks with their messages, and a look for each state. To send
+CheckBox`, `LadComboBox<T> extends ComboBox<T>`. Used on its own it acts as its JavaFX control does; what it adds is the value of your type, checks with their messages, and a look for each state. To send
 the value somewhere that answers later (a device, a server), attach a `Submission`: the field then waits for the answer.
 
 ## Which one to use
@@ -11,6 +11,7 @@ the value somewhere that answers later (a device, a server), attach a `Submissio
 | Free text, no checks | `TextField` (a `LadTextField` adds nothing there) |
 | Text that stands for a value: a number, a unit, text with rules | `LadTextField` |
 | One of two values: on or off, 1 or 0, `"ON"` or `"OFF"` | `LadCheckBox` (a plain `CheckBox` for a boolean with no checks) |
+| One of a list of items, above all a list that changes | `LadComboBox` |
 | A value that is sent and answered later | either field, with a `Submission` attached |
 | The Ladrillo colours, on any control | `ladrillo.css` on the scene (see [The look](#the-look)) |
 
@@ -162,10 +163,31 @@ output.valueProperty().addListener((o, was, now) -> device.setOutput(now));
 - **Submitted**: `submission.attach(output)`. A click is sent, the box shows it with `:pending` and takes no click and no
   key, then shows the answer. A refusal, a timeout or a failure shows the old value again.
 
+## A choice of one item
+
+`LadComboBox<T>` is a combo box whose value is one of its items:
+
+```java
+LadComboBox<String> speed = LadComboBox.of("Normal", "Slow", "Normal", "Fast");
+LadComboBox<Integer> rate = LadComboBox.of(null, 44100, 48000, 96000);
+rate.setPromptText("Choose a rate");
+rate.validate("required", Validators.required());
+```
+
+- **A pick is a commit**, in the list or with the arrow keys, as in a `ComboBox`. `items`, `converter`, `cellFactory` and
+  `promptText` work as there.
+- **The value stays when the items change.** A plain `ComboBox` picks another item when its value's item is removed, and
+  clears its value when the list is replaced. A `LadComboBox` keeps the value, shows it, and marks it invalid ("Not one of
+  the choices") until it is among the items again. A value set from code that is not among the items is shown the same way.
+- `null` is no value yet: the prompt text shows, and only a required check minds it.
+- **Submitted**: `submission.attach(speed)`. A pick is sent and shown with `:pending`; the list does not open and no key but
+  Tab gets through until the answer, which is then shown.
+- Not editable, and its selection model is its own: do not replace it.
+
 ## The look
 
-At rest, a `LadTextField` looks exactly like Modena's text field, and a `LadCheckBox` like Modena's check box. Each state has
-its own look, through pseudo-classes (a check box has no `:edited` or `:read-only`, and shows its states on the box):
+At rest, each field looks exactly like its Modena control. Each state has its own look, through pseudo-classes (a check box
+and a combo box have no `:edited` or `:read-only`; a check box shows its states on its box):
 
 | Pseudo-class | When | Look |
 |---|---|---|
@@ -175,8 +197,8 @@ its own look, through pseudo-classes (a check box has no `:edited` or `:read-onl
 | `:pending` | a commit is out, or you set it pending | filled, with the wait cursor |
 | `:read-only` | not `editable` | drawn on the background, not as a box to type in |
 
-The colours are looked-up colours, which you set with a rule on `.lad-text-field` (or `.lad-check-box`) in a stylesheet of
-the scene or of any parent. A value set on a parent alone does not reach the field.
+The colours are looked-up colours, which you set with a rule on `.lad-text-field` (or `.lad-check-box`, `.lad-combo-box`) in
+a stylesheet of the scene or of any parent. A value set on a parent alone does not reach the field.
 
 ```css
 .lad-text-field {
