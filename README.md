@@ -3,7 +3,8 @@
   <img src="brand/ladrillo-brick-wordmark-light.svg" alt="Ladrillo" width="280">
 </picture>
 
-**The building blocks for your JavaFX app.**
+**The building blocks for your JavaFX app.**<br>
+**Ready to use, ready to build on.**
 
 Ladrillo is an open-source library of generic JavaFX components, a level above the built-in controls, ready to go straight into
 your app or to compose into your own app-specific components. One artifact for JavaFX 8 to 25, with no dependency but JavaFX.
