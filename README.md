@@ -11,6 +11,7 @@ your app or to compose into your own app-specific components. One artifact for J
 
 Nothing is released yet. [`docs/using-fields.md`](docs/using-fields.md) shows how to use the fields: `LadTextField`, `LadCheckBox`, `LadComboBox`, `LadSegmentedControl` and `LadSpinner`.
 [`docs/using-search.md`](docs/using-search.md) shows the search parts: `TextMatch`, `LadSearchField`, `SearchResults`, `TreeFilter` and `SearchHighlight`.
+[`docs/using-display.md`](docs/using-display.md) shows the display components: `LadReadout`, `LadSteadyDigits` and `LadInfoLabel`; `LadLabel` is with the fields.
 [`docs/languages.md`](docs/languages.md) shows how the components speak another language (English and Spanish are in).
 [`design/direction.md`](design/direction.md) says what Ladrillo is and how its components are layered;
 [`PLAN.md`](PLAN.md) says what comes when.

@@ -7,3 +7,5 @@ co.vimagox.ladrillo.search.LadSearchFieldVariants
 co.vimagox.ladrillo.search.SearchResultsVariants
 co.vimagox.ladrillo.search.TreeFilterVariants
 co.vimagox.ladrillo.search.SearchHighlightVariants
+co.vimagox.ladrillo.field.LadLabelVariants
+co.vimagox.ladrillo.display.DisplayVariants

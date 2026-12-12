@@ -80,8 +80,11 @@ The needs, by the release they would go into:
     back as it was.
   - `SearchHighlight`: marks the matches on a page, scrolls to the current one and opens the section around it.
 - `InlineEdit`: text edited in place, with a pencil on hover; Enter keeps the edit, Escape drops it.
-- `SteadyDigits`: a number whose digits don't move as it changes (a live reading).
-- `InfoLabel`: one line that never wraps, with the whole text in a tooltip when it is cut.
+- **Display** (package `.display`; `design/display.md`; built): `LadReadout`, a value shown as a read-only field, with
+  its unit and how fresh it is; `LadSteadyDigits`, a number whose digits don't move as it changes; `LadInfoLabel`, one
+  line that never wraps, with the whole text in a tooltip when it is cut.
+- `LadLabel` and `LabelColumn`: a field's label with a qualifier, a reference and help, following its field, and labels
+  lined up across boxes (built; `design/label.md`).
 - `BusyOverlay`: a veil and a spinner over a node while something runs.
 - `ConfirmOverlay`: a confirmation inside the window (a scrim and a card), not a new window.
 - `NoticeBar`: a slim message at the top of a pane, with actions and a close button.

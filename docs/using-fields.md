@@ -348,6 +348,20 @@ Plum. Errors and warnings keep their own colours.
 - `setHelp("...")` is the accessible help when no message is shown.
 - The messages are read as the accessible help while there are any.
 
+## A field's label: `LadLabel`
+
+```java
+LadLabel copies = LadLabel.forField(copiesField)     // the field's label and help, its state, its visibility
+        .qualifier("each")                           // drawn lighter: "Copies (each)"
+        .reference("PRINT_COPIES");                  // drawn small and monospaced, last
+LabelColumn.of(copies, size, folder);                // as wide as the widest, across boxes
+```
+
+The label is disabled, hidden and taken out of the layout with its field, marks it required (an asterisk) and mirrors
+`:read-only`, `:invalid` and `:edited`. A click on the words focuses the field, and toggles a check box. With help, an info
+glyph follows the words and shows it in a tooltip. Style the parts with `.lad-label .qualifier`, `.reference`,
+`.required-marker` and `.help-glyph`. The design is in [`design/label.md`](../design/label.md).
+
 ## Through `LadField`
 
 Every field implements `LadField<T>`: value, edited, valid, messages, checks, `commit()`, `revert()`, the commit handler,
