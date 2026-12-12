@@ -1,0 +1,34 @@
+/*
+ * The Ladrillo palette: an optional theme. Ladrillo's components take Modena's colours by default; add this stylesheet to a
+ * scene (or style class "ladrillo" on a parent) to give them the Ladrillo look. The brick colours are separate, solid steps,
+ * and never mean success or error.
+ */
+.root,
+.ladrillo {
+    -ladrillo-sun: #FFC93C;
+    -ladrillo-orange: #FF8A3D;
+    -ladrillo-pink: #F2465B;
+    -ladrillo-plum: #9B2C8F;
+    -ladrillo-ink: #1E1530;
+    -ladrillo-ground: #F8F4F4;
+    -ladrillo-surface: #FFFFFF;
+    -ladrillo-ink-muted: #5A5068;
+    -ladrillo-border: #E6DFE6;
+
+    -fx-base: -ladrillo-ground;
+    -fx-background: -ladrillo-ground;
+    -fx-control-inner-background: -ladrillo-surface;
+    -fx-accent: -ladrillo-plum;
+    -fx-focus-color: -ladrillo-plum;
+    -fx-faint-focus-color: #9B2C8F22;
+}
+
+/* the fields' tints, pale steps of Plum: set on the fields, where their own stylesheet sets the defaults */
+.lad-text-field {
+    -lad-edited: #F8EEF6;
+    -lad-pending: #EBD2E7;
+}
+
+.ladrillo {
+    -fx-background-color: -fx-background;
+}

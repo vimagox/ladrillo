@@ -104,6 +104,7 @@ helpers (Abanico has its own).
    `AGENTS.md`, the workbench module wired to Abanico, and an empty site at vimagox.co/ladrillo (a second deploy key on
    vimagox.co, for this repository's CI).
 2. **0.1**: the first components, each through the workbench: variants, checks, approved pictures, then promoted.
+   `LadTextField` (with `Submission`) is in the workbench, its pictures waiting for approval.
 3. **The site**: landing page, a page per component (its variants as pictures, its API, its style classes), and the catalog.
 4. **Maven Central**: needs the `co.vimagox` namespace verified (a DNS TXT record on vimagox.co, which is on Cloudflare),
    a signing key, and Abanico published first or at the same time.

@@ -97,3 +97,25 @@ Decided in `direction.md`: the `Lad` prefix, the field extends its JavaFX contro
 model is `Submission<T>` in `co.vimagox.ladrillo.submit`. A submitting text field is a `LadTextField` with a submission,
 not a class of its own. Other words considered for the model: *confirm* (reads as a dialog), *sync* (two-way replication),
 *remote* (says where, not what), *ack* (jargon).
+
+## As built (first pass, in the workbench)
+
+`co.vimagox.ladrillo.submit`: `Submission<T>`, `Settlement<T>` (reasons `CONFIRMED`, `CORRECTED`, `UPDATED`, `TIMED_OUT`,
+`FAILED`: the sender threw, `CANCELLED`: `cancel()`). `co.vimagox.ladrillo.field`: `LadField<T>`, `LadTextField<T>`,
+`Validator<T>`, `Validators`, `Message`, `Converters`. Decisions made while building:
+
+- **No input while submitting** is done by ignoring edits (`replaceText`, `replaceSelection`: typing, paste and delete all go
+  through them), not by turning `editable` off: `editable` stays the app's, and an app that makes the field read-only while
+  a request is out is not overruled when the answer comes.
+- **Enter** commits an edit; it is consumed only when the edit is invalid (so a dialog's default button never acts on what is
+  not a value) and goes on otherwise. **Escape** is consumed only when there is an edit to drop. **Leaving the field**
+  commits a valid edit and leaves an invalid one as typed, marked.
+- **Another way to write the same value** ("2.50" for 2.5) changes nothing: no submission, the text is written again.
+- **The tints are fixed colours**, pale steps of Modena's accent (`-lad-edited`, `-lad-pending`, `-lad-invalid-tint`): JavaFX
+  CSS can brighten a colour but not pale it, so they cannot be derived from `-fx-accent`. A theme sets them on
+  `.lad-text-field` (the Ladrillo palette does, in Plum); set on a parent alone they do not reach the field.
+- **Messages** show in the field's tooltip by default (`MessageDisplay.TOOLTIP`), and are its accessible help; `NONE` leaves
+  them to whoever lays the field out. Default message texts are English, and every built-in check takes its own text.
+
+Not yet: a replaceable source for the default texts (translation), hexadecimal, the commit event with its origin (the
+person or code), and checks that need time.

@@ -1,0 +1,46 @@
+/*
+ * LadTextField: Modena's text field, with the states of a typed value. Every colour is a looked-up colour: an app re-themes
+ * the field with a rule of its own on .lad-text-field, in a stylesheet of the scene or of any parent (the Ladrillo palette
+ * does); a value set on a parent alone does not reach it, as the defaults below are set on the field. The tints are fixed colours, pale
+ * steps of Modena's accent: JavaFX CSS can brighten a colour (derive) but not pale it, so they cannot follow -fx-accent.
+ */
+.lad-text-field {
+    -lad-edited: #EEF7FB;
+    -lad-pending: #CDEAF5;
+    -lad-invalid: #C62828;
+    -lad-invalid-tint: #FCEDED;
+    -lad-warning: #B26A00;
+}
+
+/* the person's edit, not yet taken: a faint tint and the accent's border */
+.lad-text-field:edited {
+    -fx-control-inner-background: -lad-edited;
+    -fx-text-box-border: -fx-accent;
+}
+
+/* a check says error: the border, the focus ring and a tint say so */
+.lad-text-field:invalid {
+    -fx-text-box-border: -lad-invalid;
+    -fx-focus-color: -lad-invalid;
+    -fx-faint-focus-color: transparent;
+    -fx-control-inner-background: -lad-invalid-tint;
+}
+
+/* a check warns: the border and the focus ring */
+.lad-text-field:warning {
+    -fx-text-box-border: -lad-warning;
+    -fx-focus-color: -lad-warning;
+    -fx-faint-focus-color: transparent;
+}
+
+/* a request is out: the field waits for the answer and takes no input; filled, so it reads apart from an edit */
+.lad-text-field:submitting {
+    -fx-control-inner-background: -lad-pending;
+    -fx-text-box-border: derive(-fx-accent, 30%);
+    -fx-cursor: wait;
+}
+
+/* the app made it read-only: drawn on the control's background, not as a box to type in */
+.lad-text-field:read-only {
+    -fx-control-inner-background: -fx-background;
+}

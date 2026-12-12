@@ -1,0 +1,369 @@
+package co.vimagox.ladrillo.field;
+
+import co.vimagox.abanico.check.FxStarter;
+import co.vimagox.ladrillo.submit.Submission;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.css.PseudoClass;
+import javafx.scene.Scene;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import javafx.util.Duration;
+import org.junit.Test;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Callable;
+
+import static org.junit.Assert.*;
+
+public class LadTextFieldTest {
+
+    private static <T> T fx(Callable<T> work) throws Exception {
+        return FxStarter.call(work, 30);
+    }
+
+    private static LadTextField<Double> volts(double v) {
+        LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
+        f.setValue(v);
+        return f;
+    }
+
+    /** Presses {@code key} on the field; returns whether the field consumed it. */
+    private static boolean press(LadTextField<?> field, KeyCode key) {
+        boolean[] consumed = {false};
+        javafx.event.EventHandler<KeyEvent> probe = e -> consumed[0] = e.isConsumed();
+        field.addEventFilter(KeyEvent.KEY_PRESSED, probe);
+        field.fireEvent(new KeyEvent(KeyEvent.KEY_PRESSED, "", "", key, false, false, false, false));
+        field.removeEventFilter(KeyEvent.KEY_PRESSED, probe);
+        return consumed[0];
+    }
+
+    private static boolean has(LadTextField<?> f, String pseudoClass) {
+        return f.getPseudoClassStates().contains(PseudoClass.getPseudoClass(pseudoClass));
+    }
+
+    @Test
+    public void showsItsValueThroughItsConverter() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(2.5);
+            assertEquals("2.5 V", f.getText());
+            assertFalse(f.isEdited());
+            assertTrue(f.isValid());
+            assertTrue(f.getStyleClass().contains("lad-text-field"));
+            assertTrue(f.getStyleClass().contains("text-field"));
+            return null;
+        });
+    }
+
+    @Test
+    public void enterTakesTheEdit() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(2.5);
+            List<Double> seen = new ArrayList<>();
+            f.valueProperty().addListener((o, was, now) -> seen.add(now));
+            f.setText("3.75");
+            assertTrue(f.isEdited());
+            assertTrue(has(f, "edited"));
+            press(f, KeyCode.ENTER);
+            assertEquals(Double.valueOf(3.75), f.getValue());
+            assertEquals("3.75 V", f.getText());
+            assertFalse(f.isEdited());
+            assertFalse(has(f, "edited"));
+            assertEquals(1, seen.size());
+            return null;
+        });
+    }
+
+    @Test
+    public void textThatIsNotAValueIsInvalidAndEnterLeavesItAsTyped() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(2.5);
+            f.setText("12a");
+            assertFalse(f.isValid());
+            assertTrue(has(f, "invalid"));
+            assertEquals("Not a number", f.getMessages().get(0).getText());
+            assertEquals("Not a number", f.getTooltip().getText());
+            assertTrue("Enter is consumed, so a default button does not act", press(f, KeyCode.ENTER));
+            assertEquals(Double.valueOf(2.5), f.getValue());
+            assertEquals("12a", f.getText());
+            return null;
+        });
+    }
+
+    @Test
+    public void outOfRangeIsInvalidWithItsMessageAndNeverClamped() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(2.5);
+            f.validate("max", Validators.atMost(5));
+            f.setText("9");
+            assertFalse(f.commit());
+            assertEquals("At most 5", f.getMessages().get(0).getText());
+            assertEquals(Double.valueOf(2.5), f.getValue());
+            assertEquals("9", f.getText());
+            return null;
+        });
+    }
+
+    @Test
+    public void aWarningIsShownButDoesNotStopTheCommit() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(2.5);
+            f.validate("high", Validators.rule(v -> v <= 4, Message.warning("Above 4")));
+            f.setText("4.5");
+            assertTrue(f.isValid());
+            assertTrue(has(f, "warning"));
+            assertTrue(f.commit());
+            assertEquals(Double.valueOf(4.5), f.getValue());
+            assertTrue("the value itself is still flagged", has(f, "warning"));
+            return null;
+        });
+    }
+
+    @Test
+    public void escapeDropsTheEditAndOtherwiseGoesOn() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(2.5);
+            assertFalse("nothing to drop: Escape goes on (to close a dialog)", press(f, KeyCode.ESCAPE));
+            f.setText("8");
+            assertTrue(press(f, KeyCode.ESCAPE));
+            assertEquals("2.5 V", f.getText());
+            assertFalse(f.isEdited());
+            return null;
+        });
+    }
+
+    @Test
+    public void anEmptyFieldIsNullAndOnlyARequiredCheckMindsIt() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(2.5);
+            f.validate("max", Validators.atMost(5));
+            f.setText("");
+            assertTrue(f.isValid());
+            assertTrue(f.commit());
+            assertNull(f.getValue());
+            f.validate("required", Validators.required());
+            assertFalse(f.isValid());
+            assertEquals("Required", f.getMessages().get(0).getText());
+            return null;
+        });
+    }
+
+    @Test
+    public void anotherWayToWriteTheSameValueChangesNothing() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(2.5);
+            List<Double> seen = new ArrayList<>();
+            f.valueProperty().addListener((o, was, now) -> seen.add(now));
+            f.setText("2.50");
+            assertFalse(f.commit());
+            assertEquals("2.5 V", f.getText());
+            assertTrue(seen.isEmpty());
+            return null;
+        });
+    }
+
+    @Test
+    public void aValueWithMoreDigitsThanShownIsKeptAsGiven() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(1.23456);
+            assertEquals("1.235 V", f.getText());
+            assertFalse(f.isEdited());
+            assertFalse(f.commit());
+            assertEquals(Double.valueOf(1.23456), f.getValue());
+            return null;
+        });
+    }
+
+    @Test
+    public void aValueFromCodeShowsUnlessThePersonIsTyping() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(2.5);
+            f.setValue(3.0);
+            assertEquals("3.0 V", f.getText());
+            f.setText("7");
+            f.setValue(4.0);
+            assertEquals("the typing stays", "7", f.getText());
+            assertTrue(f.isEdited());
+            press(f, KeyCode.ESCAPE);
+            assertEquals("4.0 V", f.getText());
+            return null;
+        });
+    }
+
+    @Test
+    public void aCheckWithABoundChecksAgainWhenTheBoundMoves() throws Exception {
+        fx(() -> {
+            SimpleObjectProperty<Number> max = new SimpleObjectProperty<>(5);
+            LadTextField<Double> f = volts(3);
+            f.validate("max", Validators.atMost(max, b -> "At most " + b));
+            assertTrue(f.isValid());
+            max.set(2);
+            assertFalse(f.isValid());
+            assertTrue(has(f, "invalid"));
+            f.getValidators().remove("max");
+            max.set(1);
+            assertTrue(f.isValid());
+            return null;
+        });
+    }
+
+    @Test
+    public void everyChangeCommitsEachValidEdit() throws Exception {
+        fx(() -> {
+            LadTextField<Integer> f = LadTextField.forInteger();
+            f.setCommitPolicy(LadTextField.CommitPolicy.EVERY_CHANGE);
+            f.setText("1");
+            f.setText("12");
+            f.setText("12x");
+            assertEquals(Integer.valueOf(12), f.getValue());
+            assertEquals("12x", f.getText());
+            return null;
+        });
+    }
+
+    @Test
+    public void aSubmittedEditWaitsWithoutInputThenShowsTheAnswer() throws Exception {
+        fx(() -> {
+            List<Double> sent = new ArrayList<>();
+            Submission<Double> s = new Submission<>(2.5, sent::add);
+            LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
+            f.setSubmission(s);
+            assertEquals("2.5 V", f.getText());
+            f.setText("4");
+            assertTrue(f.commit());
+            assertEquals(1, sent.size());
+            assertTrue(has(f, "submitting"));
+            f.replaceSelection("9");
+            f.deletePreviousChar();
+            assertEquals("no input while it waits", "4.0 V", f.getText());
+            assertTrue("editable stays the app's", f.isEditable());
+            assertFalse(has(f, "edited"));
+            assertFalse(has(f, "read-only"));
+            assertEquals("4.0 V", f.getText());
+            assertEquals("the value is still the answered one", Double.valueOf(2.5), f.getValue());
+            assertFalse("no second request", f.commit());
+            s.answer(3.9);                                   // corrected
+            assertFalse(has(f, "submitting"));
+            f.positionCaret(f.getText().length());
+            f.replaceSelection("!");
+            assertEquals("input again once answered", "3.9 V!", f.getText());
+            f.revert();
+            assertEquals(Double.valueOf(3.9), f.getValue());
+            assertEquals("3.9 V", f.getText());
+            return null;
+        });
+    }
+
+    @Test
+    public void noAnswerInTimeShowsTheOldValueAgain() throws Exception {
+        LadTextField<Double> f = fx(() -> {
+            Submission<Double> s = new Submission<>(2.5, v -> { });
+            s.setTimeout(Duration.millis(100));
+            LadTextField<Double> x = LadTextField.forDecimal("0.0##", "V");
+            x.setSubmission(s);
+            x.setText("4");
+            x.commit();
+            return x;
+        });
+        Thread.sleep(600);
+        fx(() -> {
+            assertEquals("2.5 V", f.getText());
+            assertFalse(has(f, "submitting"));
+            assertTrue(f.isEditable());
+            return null;
+        });
+    }
+
+    @Test
+    public void anAnswerWhileThePersonTypesLeavesTheTyping() throws Exception {
+        fx(() -> {
+            Submission<Double> s = new Submission<>(2.5, v -> { });
+            LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
+            f.setSubmission(s);
+            f.setText("6");
+            s.answer(3.0);
+            assertEquals("6", f.getText());
+            assertEquals(Double.valueOf(3.0), f.getValue());
+            assertTrue(f.isEdited());
+            s.answer(4.0);
+            press(f, KeyCode.ESCAPE);
+            assertEquals("4.0 V", f.getText());
+            return null;
+        });
+    }
+
+    @Test
+    public void aSenderThatAnswersAtOnceLeavesTheFieldIdle() throws Exception {
+        fx(() -> {
+            Submission<Double> s = new Submission<>(2.5);
+            s.setSender(v -> s.answer(Math.min(v, 5.0)));
+            LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
+            f.setSubmission(s);
+            f.setText("9");
+            press(f, KeyCode.ENTER);
+            assertEquals(Double.valueOf(5.0), f.getValue());
+            assertEquals("5.0 V", f.getText());
+            assertTrue(f.isEditable());
+            assertFalse(has(f, "submitting"));
+            return null;
+        });
+    }
+
+    @Test
+    public void readOnlyStaysReadOnlyAfterARequest() throws Exception {
+        fx(() -> {
+            Submission<Double> s = new Submission<>(2.5, v -> { });
+            LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
+            f.setSubmission(s);
+            f.setText("4");
+            f.commit();
+            f.setEditable(false);                            // the app makes it read-only while the request is out
+            s.answer(4.0);
+            assertFalse(f.isEditable());
+            assertTrue(has(f, "read-only"));
+            s.answer(5.0);
+            assertEquals("a read-only field shows every answer", "5.0 V", f.getText());
+            return null;
+        });
+    }
+
+    @Test
+    public void leavingTheFieldTakesTheEdit() throws Exception {
+        fx(() -> {
+            LadTextField<Double> a = volts(2.5);
+            LadTextField<Double> b = volts(1.0);
+            Stage stage = new Stage();
+            stage.setScene(new Scene(new VBox(a, b)));
+            stage.show();
+            try {
+                a.requestFocus();
+                a.setText("3");
+                b.requestFocus();
+                assertEquals(Double.valueOf(3.0), a.getValue());
+                b.setText("abc");
+                a.requestFocus();
+                assertEquals("an error is left as typed, not dropped", "abc", b.getText());
+                assertEquals(Double.valueOf(1.0), b.getValue());
+            } finally {
+                stage.hide();
+            }
+            return null;
+        });
+    }
+
+    @Test
+    public void itsLabelIsItsAccessibleTextAndItsMessagesItsHelp() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(2.5);
+            f.setLabel("Level");
+            f.setHelp("The level to hold");
+            assertEquals("Level", f.getAccessibleText());
+            assertEquals("The level to hold", f.getAccessibleHelp());
+            f.setText("x");
+            assertEquals("Not a number", f.getAccessibleHelp());
+            return null;
+        });
+    }
+}
