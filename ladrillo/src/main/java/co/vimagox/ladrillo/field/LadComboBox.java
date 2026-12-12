@@ -64,6 +64,11 @@ public class LadComboBox<T> extends ComboBox<T> implements LadField<T> {
     private boolean syncing;              // the field moves the selection to the value itself
     private int itemsChanging;            // inside a change of the items, or of the list: no call on the selection is a pick
 
+    // The selection model the ComboBox made, which this field's replaces. On some JavaFX versions (OpenJFX 17 and 21) it
+    // still follows the list after it is replaced: it selects the value in each new list, and then, when that item is
+    // removed or replaced, sets the value itself. Kept with nothing selected after each new list, it does nothing.
+    private SingleSelectionModel<T> replaced; // set once, in the constructor
+
     // A change of the items reaches the popup's list, whose selection moves and is passed on to the combo box's: the same way
     // a pick comes. These bracket every such change. JavaFX tells every invalidation listener before any change listener, in
     // the order they were added: the opening ones are invalidation listeners, added before the skin's; the closing ones are
@@ -84,7 +89,10 @@ public class LadComboBox<T> extends ComboBox<T> implements LadField<T> {
             watchedItems.addListener(closeItems);
         }
     };
-    private final ChangeListener<ObservableList<T>> closeList = (o, was, now) -> closeChange();
+    private final ChangeListener<ObservableList<T>> closeList = (o, was, now) -> {
+        replaced.clearSelection();
+        closeChange();
+    };
 
     /** A combo box with no items yet. */
     public LadComboBox() {
@@ -95,7 +103,9 @@ public class LadComboBox<T> extends ComboBox<T> implements LadField<T> {
     public LadComboBox(ObservableList<T> items) {
         super(items);
         getStyleClass().add("lad-combo-box");
+        replaced = getSelectionModel();
         setSelectionModel(selection);
+        replaced.clearSelection();
         setButtonCell(shown);
 
         itemsProperty().addListener(openList);

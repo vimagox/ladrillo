@@ -35,6 +35,11 @@ among its items, and weaker accessibility. One choice field is enough.
   the order they were added), and a closing listener that is a change listener, moved after every other whenever the skin
   or the list changes. Every call between them comes from the change. Found by probing the platform on JavaFX 8 and 25; the
   tests change the items with a skin in place, since the skin is what moves the selection.
+- **The model it replaces.** On OpenJFX 17 and 21 the `ComboBox`'s own selection model goes on following the list after
+  the field's replaces it: it selects the value in each new list, and when that item is then removed or replaced, it sets
+  the value itself (to `null`), past the field's model. Found by CI on those versions, not on 8 or 25. The field keeps that
+  model with nothing selected after each new list, and it then does nothing. A test runs on another OpenJFX than the
+  JDK's with `-Pladrillo.openjfx=21.0.13`.
 - **Pending**: the combo box's own button cell shows the pick (or the prompt text for none) while the handler waits; the
   list closes and does not open, no key but Tab gets through, and no call on the selection picks. When the wait is over it
   shows the value. An app that sets its own `buttonCell` keeps it, and shows the value while pending.

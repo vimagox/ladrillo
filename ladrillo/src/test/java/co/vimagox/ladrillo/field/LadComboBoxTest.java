@@ -192,6 +192,9 @@ public class LadComboBoxTest {
             b.getItems().setAll("High", "Normal");
             assertEquals("Normal", b.getValue());
             assertEquals(1, b.getSelectionModel().getSelectedIndex());
+            b.getItems().remove("Normal");              // the value's item goes from a list given later
+            assertEquals("Normal", b.getValue());
+            assertFalse(b.isValid());
             return null;
         });
     }
