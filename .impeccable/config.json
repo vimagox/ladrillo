@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-11T18:33:19.684Z",
+        "reason": "brand book: Ladrillo's brand book (claude.ai/artifact/2CHaw9751HBiv78NRQDtz9) prescribes Inter 400/500 for body text, beside Sora and JetBrains Mono"
+      }
+    ]
+  }
+}
