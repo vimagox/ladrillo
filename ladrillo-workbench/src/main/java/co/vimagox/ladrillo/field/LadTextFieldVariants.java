@@ -26,12 +26,13 @@ public final class LadTextFieldVariants implements VariantSet {
     @Override
     public void describe(Catalog catalog) {
         ComponentSpec field = catalog.component("Fields", "LadTextField")
-                .description("A text field with a typed value: the person's edit, checked as they type, committed on Enter or "
-                        + "when they leave, dropped on Escape; kept by the field, or submitted to something that answers later.");
+                .description("A text field with a typed value, checked as the person types. On its own it acts as a text "
+                        + "field does: the value follows the text whenever the text is a value. Attached to a submission, an "
+                        + "edit waits for Enter or leaving, then for the other side's answer.");
 
         field.variant("States", LadTextFieldVariants::states)
-                .description("Every look side by side: a value, an edit not yet taken, an error, a warning, a request waiting "
-                        + "for its answer, read-only and disabled.");
+                .description("Every look side by side: a value, an edit not yet taken, an error, a warning, a commit waiting "
+                        + "for its answer (pending), read-only and disabled.");
 
         field.variant("Ladrillo palette", () -> {
             Node grid = states();
@@ -54,8 +55,9 @@ public final class LadTextFieldVariants implements VariantSet {
             ctx.watch("value", level.valueProperty());
             ctx.watch("valid", level.validProperty());
             return row(level, "Level");
-        }).description("A decimal with its unit. Type 12, 4.5, abc or nothing: the message says why; Enter or leaving takes "
-                + "only a value no check says error about. Minimum and Maximum are inputs: the field checks again when they move.");
+        }).description("A decimal with its unit, used as a plain field. Type 12, 4.5, abc or nothing: the message says why, "
+                + "and the value follows only text no check says error about; Enter or leaving writes it with its unit. Minimum "
+                + "and Maximum are inputs: the field checks again when they move.");
 
         field.variant("Bound to another field", () -> {
             LadTextField<Double> limit = LadTextField.forDecimal("0.0##", "A");
@@ -68,7 +70,7 @@ public final class LadTextFieldVariants implements VariantSet {
                     () -> limit.getValue() == null ? null : limit.getValue() / 4, limit.valueProperty());
             share.validate("max", Validators.atMost(quarter, b -> "At most a quarter of the limit (" + Validators.tidy(b) + " A)"));
             return grid(new Object[][]{{"Limit", limit}, {"Share", share}});
-        }).description("One field's bound is another's value, by a binding, not an expression: commit a Limit of 4 and the "
+        }).description("One field's bound is another's value, by a binding, not an expression: type a Limit of 4 and the "
                 + "Share of 1.5 turns invalid.");
 
         field.variantWith("Submitted", ctx -> {
@@ -93,10 +95,10 @@ public final class LadTextFieldVariants implements VariantSet {
                 later.play();
             });
             submission.addSettlementListener(ctx.output("settled")::accept);
-            target.setSubmission(submission);
+            submission.attach(target);
             ctx.watch("value", target.valueProperty());
             return row(target, "Target");
-        }).description("The value is the other side's. Commit a new one: the field waits for the answer (and takes no input), "
+        }).description("The value is the other side's. Type a new one and press Enter: the field waits for the answer (and takes no input), "
                 + "then shows what the other side said: the same value, a corrected one, or the old one when no answer comes "
                 + "in time or the request fails. Every settlement is an output.");
 
@@ -105,7 +107,7 @@ public final class LadTextFieldVariants implements VariantSet {
             target.setLabel("Target");
             Submission<Double> submission = new Submission<>(3.3, v -> { });
             submission.setTimeout(Duration.INDEFINITE);
-            target.setSubmission(submission);
+            submission.attach(target);
             target.setText("5");
             target.commit();
             return row(target, "Target");
@@ -130,6 +132,7 @@ public final class LadTextFieldVariants implements VariantSet {
     private static Node states() {
         LadTextField<Double> value = decimal(2.5);
         LadTextField<Double> edited = decimal(2.5);
+        edited.setCommitPolicy(LadTextField.CommitPolicy.ENTER_OR_FOCUS_LOSS);   // an edit that waits for Enter
         edited.setText("3.75");
         LadTextField<Double> error = decimal(2.5);
         error.validate("max", Validators.atMost(5));
@@ -139,7 +142,7 @@ public final class LadTextFieldVariants implements VariantSet {
         LadTextField<Double> submitting = decimal(2.5);
         Submission<Double> s = new Submission<>(2.5, v -> { });
         s.setTimeout(Duration.INDEFINITE);
-        submitting.setSubmission(s);
+        s.attach(submitting);
         submitting.setText("3");
         submitting.commit();
         LadTextField<Double> readOnly = decimal(2.5);

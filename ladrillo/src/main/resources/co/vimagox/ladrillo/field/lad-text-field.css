@@ -33,8 +33,8 @@
     -fx-faint-focus-color: transparent;
 }
 
-/* a request is out: the field waits for the answer and takes no input; filled, so it reads apart from an edit */
-.lad-text-field:submitting {
+/* a commit is out (a request waits for its answer): the field takes no input; filled, so it reads apart from an edit */
+.lad-text-field:pending {
     -fx-control-inner-background: -lad-pending;
     -fx-text-box-border: derive(-fx-accent, 30%);
     -fx-cursor: wait;

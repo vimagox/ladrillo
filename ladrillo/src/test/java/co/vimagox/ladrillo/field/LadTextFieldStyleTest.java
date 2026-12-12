@@ -100,13 +100,14 @@ public class LadTextFieldStyleTest {
         final VBox root = new VBox(plain, value, edited, invalid, warning, submitting, readOnly, disabled);
 
         States(String... stylesheets) {
+            edited.setCommitPolicy(LadTextField.CommitPolicy.ENTER_OR_FOCUS_LOSS);
             edited.setText("3.75");
             invalid.validate("max", Validators.atMost(5));
             invalid.setText("12");
             warning.validate("high", Validators.rule(v -> v <= 4, Message.warning("Above 4")));
             Submission<Double> s = new Submission<>(2.5, v -> { });
             s.setTimeout(Duration.INDEFINITE);
-            submitting.setSubmission(s);
+            s.attach(submitting);
             submitting.setText("3");
             submitting.commit();
             readOnly.setEditable(false);

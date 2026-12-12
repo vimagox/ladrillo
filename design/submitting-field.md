@@ -53,7 +53,7 @@ update). Ladrillo writes it once, as a model with no UI, and each control only a
   `answer` counts, also the same value twice. The timer stops on every settle, and `cancel()` stops it for good, so a
   forgotten field is not kept alive by its timer.
 - `LadTextField<T>`, the first control: a `TextField` with a `TextFormatter<T>` (a strict `StringConverter<T>`). With no
-  submission it is a plain field; with one attached (`setSubmission(...)`), its committed value goes to the `Submission<T>`.
+  submission it is a plain field; with one attached (`submission.attach(field)`), its committed value goes to the `Submission<T>`.
   Then a check box, a choice and toggle buttons follow, each attaching the same model through the same glue (0.1 or 0.1.x,
   decided after the first one is through the workbench). See `direction.md` for the layers.
 
@@ -71,7 +71,7 @@ update). Ladrillo writes it once, as a model with no UI, and each control only a
    the pattern shows is never re-sent rounded by a stray key press.
 6. **Units and scaling are the converter's**, not the field's: a number field with its unit (`NumberField` of the plan) is
    a converter and a field, and the scaling between what is shown and what is sent is a mapping the app gives.
-7. **Cues are pseudo-classes**, for CSS only: `:submitting`, `:edited`, `:invalid`, `:read-only`, colours from Modena
+7. **Cues are pseudo-classes**, for CSS only: `:pending` (named for the field, which knows nothing of submitting), `:edited`, `:invalid`, `:read-only`, colours from Modena
    (the busy look from `-fx-accent`). A short `:timed-out` cue after a revert is proposed, to try in the variants.
 
 **Left out**, as one app's: the description of a field as data for tooling, a unit catalogue, the record of user actions,
@@ -116,6 +116,24 @@ not a class of its own. Other words considered for the model: *confirm* (reads a
   `.lad-text-field` (the Ladrillo palette does, in Plum); set on a parent alone they do not reach the field.
 - **Messages** show in the field's tooltip by default (`MessageDisplay.TOOLTIP`), and are its accessible help; `NONE` leaves
   them to whoever lays the field out. Default message texts are English, and every built-in check takes its own text.
+
+### Second pass: a plain field by default, and the submission behind `LadField`
+
+- **Two hooks on every field** (`LadField`): a `CommitHandler<T>`, which takes the person's commits in place of the field's
+  value, and `pending`, while the field waits (it shows what was committed, takes no input, shows `:pending`, and shows its
+  value again when the wait is over). `Submission.attach(field)` and `detach(field)` work through them alone, so the field
+  package knows nothing of submissions, every later field gets them for nothing, and an app can use either hook for a wait
+  of its own. One submission may be shown in several fields.
+- **`CommitPolicy.AUTO`, the default**: without a commit handler the field acts as a `TextField` does: the value follows the
+  text whenever it is a value no check says error about, and what the person types is never rewritten while they type
+  (Enter or leaving writes it the value's way). With a handler, an edit waits for Enter or leaving.
+- **An edit is text that is not the value**: "3" when the value is 3.0 is no edit (no tint, Escape goes on), "2.50" for 2.5
+  neither.
+- **What the app set stays the app's**: its tooltip, accessible text and accessible help. The field shows its messages in
+  the tooltip and the accessible help while there are any and the app's again after; the label is the accessible text only
+  when the app set none.
+- The field listens to what its checks depend on, and to its own properties, in a way that keeps hearing every change
+  (a JavaFX observable that is not read after a change says nothing more).
 
 Not yet: a replaceable source for the default texts (translation), hexadecimal, the commit event with its origin (the
 person or code), and checks that need time.

@@ -1,15 +1,20 @@
 package co.vimagox.ladrillo.submit;
 
+import co.vimagox.ladrillo.field.CommitHandler;
+import co.vimagox.ladrillo.field.LadField;
 import javafx.animation.PauseTransition;
 import javafx.application.Platform;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.value.ChangeListener;
 import javafx.util.Duration;
 
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -27,7 +32,8 @@ import java.util.function.Consumer;
  * thread it runs at once, also from inside the sender (a sender that answers before it returns), and from another thread
  * it is run on the JavaFX thread later. Every answer counts, the same value twice too.
  *
- * <p>A submission knows nothing of a UI: a field shows one ({@code LadTextField.setSubmission}), and any control can.
+ * <p>A submission knows nothing of a UI. {@link #attach} shows it in any {@link LadField}: the field's commits are submitted,
+ * the field is pending while a request is out, and its value is the answered one.
  *
  * @param <T> the value's type
  */
@@ -48,6 +54,7 @@ public final class Submission<T> {
     private Consumer<? super T> sender;
     private PauseTransition timer;
     private long round;
+    private final Map<LadField<T>, Runnable> attached = new IdentityHashMap<>();
 
     /** A submission with nothing answered yet ({@code null}). */
     public Submission() {
@@ -154,6 +161,49 @@ public final class Submission<T> {
     private static void checkFxThread(String what) {
         if (!Platform.isFxApplicationThread()) {
             throw new IllegalStateException(what + " must be called on the JavaFX thread");
+        }
+    }
+
+    /**
+     * Shows this submission in {@code field}, through the hooks every field has: the field's commits are {@linkplain #submit
+     * submitted}, the field is {@linkplain LadField#pendingProperty() pending} while a request is out, and its value is the
+     * {@linkplain #answeredProperty() answered} one, from now on. Several fields may show the same submission. Refused for a
+     * field whose commits already go to another handler. Returns this submission.
+     */
+    public Submission<T> attach(LadField<T> field) {
+        checkFxThread("attach");
+        Objects.requireNonNull(field);
+        if (attached.containsKey(field)) {
+            return this;
+        }
+        if (field.getCommitHandler() != null) {
+            throw new IllegalStateException("The field's commits already go to another handler");
+        }
+        CommitHandler<T> handler = this::submit;
+        ChangeListener<T> onAnswered = (o, was, now) -> field.setValue(now);
+        ChangeListener<State> onState = (o, was, now) -> field.setPending(now == State.SUBMITTING);
+        field.setValue(answered.get());
+        field.setCommitHandler(handler);
+        field.setPending(isSubmitting());
+        answered.addListener(onAnswered);
+        state.addListener(onState);
+        attached.put(field, () -> {
+            answered.removeListener(onAnswered);
+            state.removeListener(onState);
+            if (field.getCommitHandler() == handler) {
+                field.setCommitHandler(null);
+            }
+            field.setPending(false);
+        });
+        return this;
+    }
+
+    /** Stops showing this submission in {@code field}: its commits set its own value again; its value stays as it is. */
+    public void detach(LadField<T> field) {
+        checkFxThread("detach");
+        Runnable undo = attached.remove(field);
+        if (undo != null) {
+            undo.run();
         }
     }
 

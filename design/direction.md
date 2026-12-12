@@ -40,8 +40,9 @@ but JavaFX.
    (a form, a binding layer, an agent's code) can drive it.
 2. **Where the value goes**, chosen per field: **plain** (the value is the field's, as in any control), or **submitted**
    (the value is a request; the field waits for the answer; see `submitting-field.md`). The waiting is a model with no UI
-   (`Submission<T>`), attached by one call; one piece of code refuses input and shows the waiting state for every kind of
-   field. A field with nothing attached is a plain field and pays nothing for the other mode.
+   (`Submission<T>`), attached by one call (`submission.attach(field)`) through two hooks every field has (`LadField`: a
+   commit handler, and `pending`), so the submission is written once for every kind of field and a field knows nothing of
+   it. A field with nothing attached is a plain field: it acts as its JavaFX control does, and pays nothing for the other mode.
 3. **The form** (`ladrillo-form`, a module of its own, later). It reads a schema and builds fields, sets their knobs, binds
    the ones that depend on others, lays them out and gathers their state ("all valid", "any edited", "submit all"). It is
    one user of the fields; an app may write its own instead.
@@ -106,7 +107,7 @@ language)
 - Radix: hexadecimal with or without `0x`, padded to a width.
 
 **States and looks** (pseudo-classes only, styled by CSS)
-- `:edited`, `:invalid`, `:warning`, `:submitting`, `:read-only`, `:disabled`, `:key-focus`.
+- `:edited`, `:invalid`, `:warning`, `:pending`, `:read-only`, `:disabled`, `:key-focus`.
 - **Rendering options**, as properties and style classes: alignment, width in characters, density (`compact`, `regular`),
   read-only drawn as plain text (`as-text`), where the message shows (under the field, in a tooltip, or nowhere: the form
   shows it).

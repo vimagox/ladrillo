@@ -6,6 +6,7 @@ import co.vimagox.ladrillo.submit.Submission;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.css.PseudoClass;
 import javafx.scene.Scene;
+import javafx.scene.control.Tooltip;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
@@ -32,8 +33,10 @@ public class LadTextFieldTest {
         }
     }
 
+    /** A field that takes the edit on Enter or leaving, as a submitted one does: most tests are about that edit. */
     private static LadTextField<Double> volts(double v) {
         LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
+        f.setCommitPolicy(LadTextField.CommitPolicy.ENTER_OR_FOCUS_LOSS);
         f.setValue(v);
         return f;
     }
@@ -237,12 +240,12 @@ public class LadTextFieldTest {
             List<Double> sent = new ArrayList<>();
             Submission<Double> s = new Submission<>(2.5, sent::add);
             LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
-            f.setSubmission(s);
+            s.attach(f);
             assertEquals("2.5 V", f.getText());
             f.setText("4");
             assertTrue(f.commit());
             assertEquals(1, sent.size());
-            assertTrue(has(f, "submitting"));
+            assertTrue(has(f, "pending"));
             f.replaceSelection("9");
             f.deletePreviousChar();
             assertEquals("no input while it waits", "4.0 V", f.getText());
@@ -253,7 +256,7 @@ public class LadTextFieldTest {
             assertEquals("the value is still the answered one", Double.valueOf(2.5), f.getValue());
             assertFalse("no second request", f.commit());
             s.answer(3.9);                                   // corrected
-            assertFalse(has(f, "submitting"));
+            assertFalse(has(f, "pending"));
             f.positionCaret(f.getText().length());
             f.replaceSelection("!");
             assertEquals("input again once answered", "3.9 V!", f.getText());
@@ -270,7 +273,7 @@ public class LadTextFieldTest {
             Submission<Double> s = new Submission<>(2.5, v -> { });
             s.setTimeout(Duration.millis(100));
             LadTextField<Double> x = LadTextField.forDecimal("0.0##", "V");
-            x.setSubmission(s);
+            s.attach(x);
             x.setText("4");
             x.commit();
             return x;
@@ -278,7 +281,7 @@ public class LadTextFieldTest {
         Thread.sleep(600);
         fx(() -> {
             assertEquals("2.5 V", f.getText());
-            assertFalse(has(f, "submitting"));
+            assertFalse(has(f, "pending"));
             assertTrue(f.isEditable());
             return null;
         });
@@ -289,7 +292,7 @@ public class LadTextFieldTest {
         fx(() -> {
             Submission<Double> s = new Submission<>(2.5, v -> { });
             LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
-            f.setSubmission(s);
+            s.attach(f);
             f.setText("6");
             s.answer(3.0);
             assertEquals("6", f.getText());
@@ -308,13 +311,13 @@ public class LadTextFieldTest {
             Submission<Double> s = new Submission<>(2.5);
             s.setSender(v -> s.answer(Math.min(v, 5.0)));
             LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
-            f.setSubmission(s);
+            s.attach(f);
             f.setText("9");
             press(f, KeyCode.ENTER);
             assertEquals(Double.valueOf(5.0), f.getValue());
             assertEquals("5.0 V", f.getText());
             assertTrue(f.isEditable());
-            assertFalse(has(f, "submitting"));
+            assertFalse(has(f, "pending"));
             return null;
         });
     }
@@ -324,7 +327,7 @@ public class LadTextFieldTest {
         fx(() -> {
             Submission<Double> s = new Submission<>(2.5, v -> { });
             LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
-            f.setSubmission(s);
+            s.attach(f);
             f.setText("4");
             f.commit();
             f.setEditable(false);                            // the app makes it read-only while the request is out
@@ -371,6 +374,149 @@ public class LadTextFieldTest {
             assertEquals("The level to hold", f.getAccessibleHelp());
             f.setText("x");
             assertEquals("Not a number", f.getAccessibleHelp());
+            return null;
+        });
+    }
+
+    // ---- as a plain field (no commit handler, the default policy)
+
+    @Test
+    public void onItsOwnTheValueFollowsTheTextWithoutRewritingIt() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
+            f.setValue(2.5);
+            List<Double> seen = new ArrayList<>();
+            f.valueProperty().addListener((o, was, now) -> seen.add(now));
+            f.setText("3");
+            assertEquals(Double.valueOf(3.0), f.getValue());
+            assertEquals("what the person typed stays as typed", "3", f.getText());
+            assertFalse("text that is the value is no edit", f.isEdited());
+            assertFalse(has(f, "edited"));
+            f.setText("3.5x");
+            assertTrue(has(f, "invalid"));
+            assertEquals("text that is not a value leaves the value alone", Double.valueOf(3.0), f.getValue());
+            f.setText("3.5");
+            assertEquals(Double.valueOf(3.5), f.getValue());
+            assertEquals(java.util.Arrays.asList(3.0, 3.5), seen);
+            assertFalse("Enter goes on, as on a TextField (onAction, a default button)", press(f, KeyCode.ENTER));
+            assertEquals("Enter writes it the value's way", "3.5 V", f.getText());
+            assertFalse("nothing to drop: Escape goes on", press(f, KeyCode.ESCAPE));
+            return null;
+        });
+    }
+
+    @Test
+    public void onItsOwnAValueFromCodeShowsOverTextThatIsTheValue() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
+            f.setText("3");
+            f.setValue(4.0);
+            assertEquals("4.0 V", f.getText());
+            return null;
+        });
+    }
+
+    @Test
+    public void aCommitHandlerTakesTheCommitsInPlaceOfTheValueAndWaitsForEnter() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
+            f.setValue(2.5);
+            List<Double> taken = new ArrayList<>();
+            f.setCommitHandler(v -> taken.add(v));
+            f.setText("3");
+            assertTrue("with a handler the edit waits", f.isEdited());
+            assertTrue(taken.isEmpty());
+            press(f, KeyCode.ENTER);
+            assertEquals(java.util.Collections.singletonList(3.0), taken);
+            assertEquals("the handler sets the value, not the field", Double.valueOf(2.5), f.getValue());
+            return null;
+        });
+    }
+
+    @Test
+    public void anAppCanHoldAFieldPending() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(2.5);
+            f.setPending(true);
+            assertTrue(has(f, "pending"));
+            f.replaceSelection("9");
+            assertEquals("2.5 V", f.getText());
+            assertFalse(f.commit());
+            f.setPending(false);
+            f.selectAll();
+            f.replaceSelection("7");
+            assertEquals("7", f.getText());
+            return null;
+        });
+    }
+
+    @Test
+    public void aDetachedSubmissionLeavesAPlainField() throws Exception {
+        fx(() -> {
+            Submission<Double> s = new Submission<>(2.5, v -> { });
+            LadTextField<Double> f = LadTextField.forDecimal("0.0##", "V");
+            s.attach(f);
+            assertNotNull(f.getCommitHandler());
+            s.detach(f);
+            assertNull(f.getCommitHandler());
+            f.setText("4");
+            assertEquals(Double.valueOf(4.0), f.getValue());
+            s.answer(1.0);
+            assertEquals("a detached field no longer follows the answers", Double.valueOf(4.0), f.getValue());
+            return null;
+        });
+    }
+
+    @Test(expected = IllegalStateException.class)
+    public void aFieldWhoseCommitsGoElsewhereIsNotAttached() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(2.5);
+            f.setCommitHandler(v -> true);
+            new Submission<>(2.5, v -> { }).attach(f);
+            return null;
+        });
+    }
+
+    // ---- what the app set stays the app's
+
+    @Test
+    public void theAppsAccessibleTextIsKept() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(2.5);
+            f.setAccessibleText("Output level");
+            f.setLabel("Level");
+            assertEquals("Output level", f.getAccessibleText());
+            f.setAccessibleText(null);
+            f.setLabel("Level 2");
+            assertEquals("without the app's, the label", "Level 2", f.getAccessibleText());
+            return null;
+        });
+    }
+
+    @Test
+    public void theAppsTooltipComesBackWhenTheMessagesGo() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(2.5);
+            Tooltip mine = new Tooltip("The level to hold");
+            f.setTooltip(mine);
+            f.setText("x");
+            assertEquals("Not a number", f.getTooltip().getText());
+            press(f, KeyCode.ESCAPE);
+            assertSame(mine, f.getTooltip());
+            return null;
+        });
+    }
+
+    @Test
+    public void theAppsAccessibleHelpComesBackWhenTheMessagesGo() throws Exception {
+        fx(() -> {
+            LadTextField<Double> f = volts(2.5);
+            f.setHelp("from the field's help");
+            f.setAccessibleHelp("the app's own");
+            f.setText("x");
+            assertEquals("Not a number", f.getAccessibleHelp());
+            press(f, KeyCode.ESCAPE);
+            assertEquals("the app's own", f.getAccessibleHelp());
             return null;
         });
     }
