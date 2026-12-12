@@ -172,7 +172,7 @@ public class LadSearchFieldTest {
                 rightSearch.focusOn(find, right);
                 KeyEvent press = new KeyEvent(KeyEvent.KEY_PRESSED, "", "", KeyCode.F, false, false, false, false);
                 KeyEvent shortcut = new KeyEvent(KeyEvent.KEY_PRESSED, "", "", KeyCode.F,
-                        !isMac(), false, false, isMac());
+                        false, !isMac(), false, isMac());   // shift, control, alt, meta: the shortcut is Ctrl, or Cmd on a Mac
 
                 leftOther.requestFocus();
                 leftOther.fireEvent(shortcut.copyFor(leftOther, leftOther));
@@ -214,7 +214,7 @@ public class LadSearchFieldTest {
                 outerSearch.focusOn(find, outer);
                 innerSearch.focusOn(find, inner, () -> innerSearch.setVisible(true));
                 inside.requestFocus();
-                inside.fireEvent(new KeyEvent(KeyEvent.KEY_PRESSED, "", "", KeyCode.F, !isMac(), false, false, isMac())
+                inside.fireEvent(new KeyEvent(KeyEvent.KEY_PRESSED, "", "", KeyCode.F, false, !isMac(), false, isMac())
                         .copyFor(inside, inside));
                 assertTrue("revealed", innerSearch.isVisible());
                 assertTrue("the inner one", innerSearch.isFocused());
