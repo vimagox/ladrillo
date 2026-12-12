@@ -1,7 +1,7 @@
 # Using the fields
 
-A Ladrillo field is a JavaFX control with a typed value: `LadTextField<T> extends TextField`. Used on its own it acts as its
-JavaFX control does; what it adds is the value of your type, checks with their messages, and a look for each state. To send
+A Ladrillo field is a JavaFX control with a typed value: `LadTextField<T> extends TextField`, `LadCheckBox<T> extends
+CheckBox`. Used on its own it acts as its JavaFX control does; what it adds is the value of your type, checks with their messages, and a look for each state. To send
 the value somewhere that answers later (a device, a server), attach a `Submission`: the field then waits for the answer.
 
 ## Which one to use
@@ -10,7 +10,8 @@ the value somewhere that answers later (a device, a server), attach a `Submissio
 |---|---|
 | Free text, no checks | `TextField` (a `LadTextField` adds nothing there) |
 | Text that stands for a value: a number, a unit, text with rules | `LadTextField` |
-| A value that is sent and answered later | `LadTextField` with a `Submission` attached |
+| One of two values: on or off, 1 or 0, `"ON"` or `"OFF"` | `LadCheckBox` (a plain `CheckBox` for a boolean with no checks) |
+| A value that is sent and answered later | either field, with a `Submission` attached |
 | The Ladrillo colours, on any control | `ladrillo.css` on the scene (see [The look](#the-look)) |
 
 ## As a plain field
@@ -140,9 +141,31 @@ A submission attaches through two hooks that every field has, and you can use th
 - **`setPending(true)`** holds the field: it takes no input and shows `:pending` until `setPending(false)`, which shows its
   value again. Use it while loading, for example.
 
+## A check box for two values
+
+`LadCheckBox<T>` holds two values of your type: the on value when it is checked, the off value when it is not.
+
+```java
+LadCheckBox<Boolean> remember = LadCheckBox.forBoolean("Remember me");    // true or false, starts false
+LadCheckBox<Integer> output = new LadCheckBox<>(1, 0);                   // 1 or 0, starts at 0
+output.setText("Output on");
+output.valueProperty().addListener((o, was, now) -> device.setOutput(now));
+```
+
+- **A click is a commit**: the value changes at once, before `onAction` runs. There is no edit to wait for, so `commit()` and
+  `revert()` do nothing.
+- **Set the value, not `selected`.** `setSelected` from code is taken as a click would be, and so reaches a submission.
+- **A value that is neither** shows as indeterminate and is never changed: `null` is no value yet (add
+  `Validators.required()` to make it an error), and any other value (a 2 for a 1/0 flag) is an error with its message.
+  A click from there gives the on value.
+- `setAllowIndeterminate(true)` lets a person pick neither too: on, off, neither (`null`), on again.
+- **Submitted**: `submission.attach(output)`. A click is sent, the box shows it with `:pending` and takes no click and no
+  key, then shows the answer. A refusal, a timeout or a failure shows the old value again.
+
 ## The look
 
-At rest, a `LadTextField` looks exactly like Modena's text field. Each state has its own look, through pseudo-classes:
+At rest, a `LadTextField` looks exactly like Modena's text field, and a `LadCheckBox` like Modena's check box. Each state has
+its own look, through pseudo-classes (a check box has no `:edited` or `:read-only`, and shows its states on the box):
 
 | Pseudo-class | When | Look |
 |---|---|---|
@@ -152,8 +175,8 @@ At rest, a `LadTextField` looks exactly like Modena's text field. Each state has
 | `:pending` | a commit is out, or you set it pending | filled, with the wait cursor |
 | `:read-only` | not `editable` | drawn on the background, not as a box to type in |
 
-The colours are looked-up colours, which you set with a rule on `.lad-text-field` in a stylesheet of the scene or of any
-parent. A value set on a parent alone does not reach the field.
+The colours are looked-up colours, which you set with a rule on `.lad-text-field` (or `.lad-check-box`) in a stylesheet of
+the scene or of any parent. A value set on a parent alone does not reach the field.
 
 ```css
 .lad-text-field {

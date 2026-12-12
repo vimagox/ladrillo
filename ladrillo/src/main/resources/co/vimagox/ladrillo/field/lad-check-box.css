@@ -1,0 +1,42 @@
+/*
+ * LadCheckBox: Modena's check box, with the states of a field. The box is drawn by Modena from looked-up colours; these
+ * rules change them on the box, so the check mark, the hover and the focus stay Modena's. Every colour is a looked-up
+ * colour: an app re-themes the check box with a rule of its own on .lad-check-box (the Ladrillo palette does).
+ */
+.lad-check-box {
+    -lad-pending: #CDEAF5;
+    -lad-invalid: #C62828;
+    -lad-invalid-tint: #FCEDED;
+    -lad-warning: #B26A00;
+}
+
+/* a check says error: the box's border, its fill and the focus ring say so */
+.lad-check-box:invalid {
+    -fx-focus-color: -lad-invalid;
+    -fx-faint-focus-color: transparent;
+}
+
+.lad-check-box:invalid > .box {
+    -fx-outer-border: -lad-invalid;
+    -fx-body-color: -lad-invalid-tint;
+}
+
+/* a check warns: the box's border and the focus ring */
+.lad-check-box:warning {
+    -fx-focus-color: -lad-warning;
+    -fx-faint-focus-color: transparent;
+}
+
+.lad-check-box:warning > .box {
+    -fx-outer-border: -lad-warning;
+}
+
+/* a commit is out (a request waits for its answer): the box is filled and takes no click */
+.lad-check-box:pending {
+    -fx-cursor: wait;
+}
+
+.lad-check-box:pending > .box {
+    -fx-outer-border: derive(-fx-accent, 30%);
+    -fx-body-color: -lad-pending;
+}
