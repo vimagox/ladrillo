@@ -92,7 +92,7 @@ jobs:
       group: publish-site
       cancel-in-progress: false
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: site
           path: site
