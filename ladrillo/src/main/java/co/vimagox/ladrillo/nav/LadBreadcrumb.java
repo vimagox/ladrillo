@@ -352,23 +352,15 @@ public class LadBreadcrumb<T> extends Region {
 
     private void place(Node n, double x, double top, double w, double h) {
         double ph = Math.min(h, n.prefHeight(w));
-        n.resizeRelocate(snapPositionX(x), snapPositionY(top + (h - ph) / 2), snapSizeX(w), snapSizeY(ph));
+        n.resizeRelocate(place(x), place(top + (h - ph) / 2), span(w), span(ph));
     }
 
-    // Region.snapPositionX and friends are on 9+ only
-    private double snapPositionX(double v) {
+    // a place and a size on whole pixels; Region's own snapping is 9+ only
+    private double place(double v) {
         return isSnapToPixel() ? Math.round(v) : v;
     }
 
-    private double snapPositionY(double v) {
-        return isSnapToPixel() ? Math.round(v) : v;
-    }
-
-    private double snapSizeX(double v) {
-        return isSnapToPixel() ? Math.ceil(v) : v;
-    }
-
-    private double snapSizeY(double v) {
+    private double span(double v) {
         return isSnapToPixel() ? Math.ceil(v) : v;
     }
 

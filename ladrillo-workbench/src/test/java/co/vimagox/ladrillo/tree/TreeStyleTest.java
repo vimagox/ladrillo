@@ -82,7 +82,15 @@ public class TreeStyleTest {
             kitchen.setExpanded(false);
             plain.applyCss();
             plain.layout();
-            assertTrue(cell.getFont().getStyle().toLowerCase().contains("bold"));
+            TreeCell<String> holder = null;
+            for (Node n : plain.lookupAll(".tree-cell")) {
+                if (((TreeCell<String>) n).getTreeItem() == kitchen) {
+                    holder = (TreeCell<String>) n;
+                }
+            }
+            assertNotNull(holder);
+            assertTrue(holder.getStyleClass().contains("holds-page"));
+            assertTrue(holder.getFont().getStyle().toLowerCase().contains("bold"));
             stage.hide();
             Motion.setEnabled(true);
             return null;
