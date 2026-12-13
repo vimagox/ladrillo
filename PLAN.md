@@ -90,7 +90,7 @@ The needs, by the release they would go into:
   lined up across boxes (built; `design/label.md`).
 - `LadBusyOverlay`: a veil and a spinner over a node while something runs (built; `design/overlays.md`).
 - `LadConfirmOverlay`: a confirmation inside the window (a scrim and a card), not a new window (built).
-- `Motion`, the one switch for motion, came early with the overlays; its reveal, press and slide wait for 0.2.
+- `Motion`, the one switch for motion, came early with the overlays.
 - `LadNoticeBar`: a slim message at the top of a pane, with actions and a close button (built; `design/feedback.md`).
 - `LadOperationStatus`: one line: a spinner while working, a check that fades when done, an alert that stays (built).
 - `KeyFocus`: the `:key-focus` pseudo-class, a focus ring only when the focus came from the keyboard (built;
@@ -100,18 +100,17 @@ The needs, by the release they would go into:
 **0.2, layout and motion**
 - `CardGrid`: cards in as many columns as the width allows.
 - `CollapsibleSidebar`: a side panel that slides open and shut.
-- `ViewStack`: one view at a time, with a short move-and-fade forward and back.
-- `Takeover`: a view in place of a pane's content (a picker that needs the room), and back.
-- `Breadcrumb`: where am I, with each step clickable.
+- `LadViewStack`, `Takeover`, `LadBreadcrumb` (built; `design/navigation.md`): one view at a time with a short move, a
+  side trip that gives a value back, and where am I, with each step clickable.
 - `ScrollFades`: content fading under a fixed header; scroll bars only when needed.
-- `Motion`: reveal, press and slide, with one place to turn motion off.
+- `Motion`'s shared timing and moves: reveal, hide, turn, size and pulse (built; `design/motion.md`).
 - `CoachMark`: a callout with an arrow pointing at what to do next, and an in-page hint.
 
 **0.3, trees and pickers**
 - `ColumnBrowser`: picks a leaf out of a tree one column at a time (Miller columns).
 - `TreePicker`: a field whose dialog finds a leaf in a deep tree by search, with recent picks.
 - `TreeFeel`: a chevron that turns, children that slide in, expand and collapse all.
-- `NavHistory`: back, forward, recent and pinned places, as a model with no UI.
+- `NavHistory`: back, forward, recent and pinned places, as a model with no UI (built; `design/navigation.md`).
 
 **0.4, windows and diagnostics**
 - `WindowGeometry`: a window opens where it was, on a screen that still exists.

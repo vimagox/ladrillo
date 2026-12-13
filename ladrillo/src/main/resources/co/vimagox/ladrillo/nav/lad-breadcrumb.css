@@ -1,0 +1,28 @@
+/* LadBreadcrumb: faint parents, a bold current step, chevrons between them. */
+.lad-breadcrumb {
+    -lad-breadcrumb-faint: ladder(-fx-background, derive(-fx-text-background-color, -25%) 49%,
+            derive(-fx-text-background-color, 30%) 50%);
+}
+
+.lad-breadcrumb .lad-breadcrumb-step {
+    -fx-text-fill: -lad-breadcrumb-faint;
+    -fx-padding: 0.166667em 0.25em;
+}
+
+.lad-breadcrumb .lad-breadcrumb-step:current {
+    -fx-text-fill: -fx-text-background-color;
+    -fx-font-weight: bold;
+}
+
+.lad-breadcrumb .hyperlink {
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.lad-breadcrumb .hyperlink:hover {
+    -fx-underline: true;
+}
+
+.lad-breadcrumb .lad-breadcrumb-separator {
+    -fx-fill: -lad-breadcrumb-faint;
+}
