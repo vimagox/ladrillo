@@ -22,6 +22,7 @@ component is, the layers, the names) and `PLAN.md` (what comes when) before writ
 
 ## Build
 
+- Gradle runs on Java 17 to 25 (the wrapper is Gradle 9): `JAVA_HOME` must be one of them, whatever `-Pladrillo.java` says.
 - `./gradlew build` builds and tests on Java 8; `-Pladrillo.java=17|21|25` on OpenJFX, with the same
   `-Pabanico.java=...` for the included Abanico build (it defaults to 8). Abanico must be cloned beside this
   repository (`../abanico`): its libraries and Gradle plugin are included builds.

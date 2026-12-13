@@ -29,7 +29,8 @@ Nothing is released yet. [`docs/using-fields.md`](docs/using-fields.md) shows ho
 ## Building
 
 Ladrillo is built beside [Abanico](https://github.com/vimagox/abanico), the workbench where each component is shown in all its
-variants and checked before it comes into the library. Until Abanico is on Maven Central, clone both side by side:
+variants and checked before it comes into the library. Until Abanico is on Maven Central, clone both side by side. Gradle runs on Java 17 to 25
+(the wrapper is Gradle 9; set `JAVA_HOME` to one of them), whatever Java the build compiles and tests with:
 
 ```sh
 git clone https://github.com/vimagox/abanico.git
