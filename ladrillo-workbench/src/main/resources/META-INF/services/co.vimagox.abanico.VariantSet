@@ -21,3 +21,4 @@ co.vimagox.ladrillo.pane.LayoutVariants
 co.vimagox.ladrillo.overlay.GuidanceVariants
 co.vimagox.ladrillo.tree.TreeVariants
 co.vimagox.ladrillo.window.WindowVariants
+co.vimagox.ladrillo.field.LadPasswordFieldVariants

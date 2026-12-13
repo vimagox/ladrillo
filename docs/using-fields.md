@@ -11,6 +11,7 @@ the value somewhere that answers later (a device, a server), attach a `Submissio
 |---|---|
 | Free text, no checks | `TextField` (a `LadTextField` adds nothing there) |
 | Text that stands for a value: a number, a unit, text with rules | `LadTextField` |
+| A password | `LadPasswordField` |
 | One of two values: on or off, 1 or 0, `"ON"` or `"OFF"` | `LadCheckBox` (a plain `CheckBox` for a boolean with no checks) |
 | One of a list of items, above all a list that changes | `LadComboBox` |
 | One of a few words, all in sight: a mode, a unit, a range | `LadSegmentedControl` |
@@ -364,6 +365,24 @@ Plum. Errors and warnings keep their own colours.
   `Label` beside it, and give that label `setLabelFor(weight)`.
 - `setHelp("...")` is the accessible help when no message is shown.
 - The messages are read as the accessible help while there are any.
+
+## A password: `LadPasswordField`
+
+```java
+LadPasswordField password = new LadPasswordField();
+password.setLabel("Password");
+password.validate("long", Validators.rule(s -> s.length() >= 8, Message.error("At least 8 characters")));
+signIn.setOnAction(e -> {
+    account.signIn(name.getValue(), password.getValue());
+    password.forget();                         // clears the text and the value
+});
+```
+
+- **The eye** shows the text until the focus leaves the field and its button; `setRevealable(false)` takes it away.
+- **Caps Lock** on while typing gives a warning message, as any check's.
+- **A submission** sends it on Enter, never when the person tabs away.
+- Copy and cut never work. The field carries the node property `LadPasswordField.SENSITIVE`, for tools that record what
+  a person does.
 
 ## A field's label: `LadLabel`
 
