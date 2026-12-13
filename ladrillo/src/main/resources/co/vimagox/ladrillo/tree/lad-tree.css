@@ -1,0 +1,34 @@
+/* TreeFeel: a chevron in place of the triangle, a hand on rows that open, a soft hover, a denser form. */
+.lad-tree .tree-cell > .tree-disclosure-node > .arrow {
+    -fx-shape: "M5.6 3.4 7 2l6 6-6 6-1.4-1.4L10.2 8z";
+    -fx-scale-shape: true;
+    -fx-padding: 0.3em 0.2em;
+}
+
+.lad-tree .tree-cell.section-row {
+    -fx-cursor: hand;
+}
+
+.lad-tree .tree-cell:hover:filled {
+    -fx-background-color: -fx-control-inner-background-alt;
+}
+
+.lad-tree .tree-cell:filled:selected,
+.lad-tree .tree-cell:filled:focused:selected {
+    -fx-background: -fx-selection-bar-non-focused;
+    -fx-background-color: -fx-selection-bar-non-focused;
+}
+
+.lad-tree:focused .tree-cell:filled:focused:selected {
+    -fx-background: -fx-selection-bar;
+    -fx-background-color: -fx-focus-color, -fx-selection-bar;
+    -fx-background-insets: 0, 1;
+}
+
+.lad-tree .tree-cell.holds-page {
+    -fx-font-weight: bold;
+}
+
+.lad-tree.dense .tree-cell {
+    -fx-padding: 0.1em 0.25em;
+}

@@ -108,9 +108,8 @@ The needs, by the release they would go into:
   `design/guidance.md`).
 
 **0.3, trees and pickers**
-- `ColumnBrowser`: picks a leaf out of a tree one column at a time (Miller columns).
-- `TreePicker`: a field whose dialog finds a leaf in a deep tree by search, with recent picks.
-- `TreeFeel`: a chevron that turns, children that slide in, expand and collapse all.
+- `LadColumnBrowser`, `LadTreePicker` and `TreeFeel` (built; `design/trees.md`): a leaf picked one column at a time, a
+  field that finds a leaf by search with recent picks, and how a tree is clicked and walked.
 - `NavHistory`: back, forward, recent and pinned places, as a model with no UI (built; `design/navigation.md`).
 
 **0.4, windows and diagnostics**

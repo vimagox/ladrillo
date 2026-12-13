@@ -1,0 +1,30 @@
+/* LadColumnBrowser: columns side by side, the way taken marked in each, a chevron on branches. */
+.lad-column-browser > .scroll-pane {
+    -fx-background-color: -fx-box-border, -fx-control-inner-background;
+    -fx-background-insets: 0, 1;
+    -fx-padding: 1;
+}
+
+.lad-column-browser .lad-column {
+    -fx-background-insets: 0;
+    -fx-border-color: transparent -fx-box-border transparent transparent;
+    -fx-padding: 0;
+}
+
+.lad-column-browser .lad-column .list-cell:on-path {
+    -fx-background: -fx-selection-bar-non-focused;
+    -fx-background-color: -fx-selection-bar-non-focused;
+}
+
+.lad-column-browser .lad-column .list-cell .chevron {
+    -fx-fill: derive(-fx-text-inner-color, 30%);
+}
+
+.lad-column-browser .lad-column .list-cell:selected .chevron {
+    -fx-fill: -fx-selection-bar-text;
+}
+
+.lad-column-browser .lad-column-preview {
+    -fx-padding: 0.75em;
+    -fx-background-color: -fx-control-inner-background;
+}
