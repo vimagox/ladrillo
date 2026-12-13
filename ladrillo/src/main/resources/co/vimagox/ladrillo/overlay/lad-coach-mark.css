@@ -1,0 +1,37 @@
+/* LadCoachMark: a small card with an accent edge and an arrow toward its control. */
+.lad-coach-mark {
+    -lad-coach-mark-edge: -fx-accent;
+}
+
+.lad-coach-mark .card {
+    -fx-background-color: -lad-coach-mark-edge, -fx-control-inner-background;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 6, 4.5;
+    -fx-padding: 0.5em 0.4em 0.5em 0.75em;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 8, 0, 0, 2);
+}
+
+.lad-coach-mark .text {
+    -fx-text-fill: -fx-text-inner-color;
+}
+
+.lad-coach-mark .arrow {
+    -fx-fill: -lad-coach-mark-edge;
+}
+
+.lad-coach-mark .close {
+    -fx-background-color: transparent;
+    -fx-padding: 0.25em;
+    -fx-min-width: 2em;
+    -fx-min-height: 2em;
+    -fx-cursor: hand;
+}
+
+.lad-coach-mark .close:hover {
+    -fx-background-color: -fx-hover-base;
+    -fx-background-radius: 3;
+}
+
+.lad-coach-mark .close-glyph {
+    -fx-fill: -fx-text-inner-color;
+}

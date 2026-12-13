@@ -1,0 +1,12 @@
+/* ScrollFades: an edge that fades where there is more. */
+.lad-scroll-fades {
+    -lad-fade-color: -fx-background;
+}
+
+.lad-scroll-fade.top {
+    -fx-background-color: linear-gradient(to bottom, -lad-fade-color, transparent);
+}
+
+.lad-scroll-fade.bottom {
+    -fx-background-color: linear-gradient(to top, -lad-fade-color, transparent);
+}

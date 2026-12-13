@@ -17,3 +17,5 @@ co.vimagox.ladrillo.button.ButtonVariants
 co.vimagox.ladrillo.field.FitVariants
 co.vimagox.ladrillo.nav.NavVariants
 co.vimagox.ladrillo.MotionVariants
+co.vimagox.ladrillo.pane.LayoutVariants
+co.vimagox.ladrillo.overlay.GuidanceVariants

@@ -1,0 +1,52 @@
+/* Quiet scroll bars: a transparent track, no arrows, a thin rounded thumb. On a control with lad-quiet-scroll. */
+.lad-quiet-scroll {
+    -lad-quiet-thumb: ladder(-fx-background, #FFFFFF59 49%, #00000047 50%);
+    -lad-quiet-thumb-hover: ladder(-fx-background, #FFFFFF8C 49%, #00000073 50%);
+    -lad-quiet-thumb-pressed: ladder(-fx-background, #FFFFFFB3 49%, #00000099 50%);
+}
+
+.lad-quiet-scroll .scroll-bar,
+.lad-quiet-scroll .scroll-bar .track,
+.lad-quiet-scroll .scroll-bar .track-background,
+.lad-quiet-scroll .corner {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+}
+
+.lad-quiet-scroll .scroll-bar .increment-button,
+.lad-quiet-scroll .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.lad-quiet-scroll .scroll-bar:vertical .increment-button,
+.lad-quiet-scroll .scroll-bar:vertical .decrement-button {
+    -fx-padding: 0 0.25em 0 0.25em;
+}
+
+.lad-quiet-scroll .scroll-bar:horizontal .increment-button,
+.lad-quiet-scroll .scroll-bar:horizontal .decrement-button {
+    -fx-padding: 0.25em 0 0.25em 0;
+}
+
+.lad-quiet-scroll .scroll-bar .increment-arrow,
+.lad-quiet-scroll .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.lad-quiet-scroll .scroll-bar .thumb {
+    -fx-background-color: -lad-quiet-thumb;
+    -fx-background-insets: 1;
+    -fx-background-radius: 0.25em;
+}
+
+.lad-quiet-scroll .scroll-bar .thumb:hover {
+    -fx-background-color: -lad-quiet-thumb-hover;
+}
+
+.lad-quiet-scroll .scroll-bar .thumb:pressed {
+    -fx-background-color: -lad-quiet-thumb-pressed;
+}

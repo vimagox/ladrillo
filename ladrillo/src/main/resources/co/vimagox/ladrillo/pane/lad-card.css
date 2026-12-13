@@ -1,0 +1,51 @@
+/* LadCard: a surface with an edge; a chosen card's edge is the accent. */
+.lad-card {
+    -lad-card-background: -fx-control-inner-background;
+    -lad-card-edge: -fx-box-border;
+    -fx-background-color: -lad-card-edge, -lad-card-background;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 6, 5;
+    -fx-padding: 0.75em 0.9em;
+    -fx-spacing: 0.25em;
+}
+
+.lad-card:selectable {
+    -fx-cursor: hand;
+}
+
+.lad-card:selectable:hover {
+    -lad-card-edge: derive(-fx-box-border, -20%);
+}
+
+.lad-card:selected {
+    -fx-background-color: -fx-accent, -lad-card-background;
+    -fx-background-insets: 0, 2;
+}
+
+.lad-card:key-focus {
+    -fx-background-color: -fx-focus-color, -lad-card-edge, -lad-card-background;
+    -fx-background-insets: -2, 0, 1;
+    -fx-background-radius: 8, 6, 5;
+}
+
+.lad-card:selected:key-focus {
+    -fx-background-color: -fx-focus-color, -fx-accent, -lad-card-background;
+    -fx-background-insets: -2, 0, 2;
+}
+
+.lad-card .label {
+    -fx-text-fill: -fx-text-inner-color;
+}
+
+.lad-card .lad-card-title {
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-inner-color;
+}
+
+.lad-card .lad-card-subtitle {
+    -fx-text-fill: derive(-fx-text-inner-color, 30%);
+}
+
+.lad-card .lad-card-footer {
+    -fx-padding: 0.4em 0 0 0;
+}

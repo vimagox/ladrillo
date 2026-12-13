@@ -98,13 +98,14 @@ The needs, by the release they would go into:
 - `Tooltips`: tooltips that show in time and stay long enough to read, on Java 8 too (built; `design/tooltips.md`).
 
 **0.2, layout and motion**
-- `CardGrid`: cards in as many columns as the width allows.
-- `CollapsibleSidebar`: a side panel that slides open and shut.
+- `LadCardGrid` and `LadCard`: cards in as many columns as the width allows (built; `design/layout.md`).
+- `LadSidebar`: a side panel that slides open and shut (built; `design/layout.md`).
 - `LadViewStack`, `Takeover`, `LadBreadcrumb` (built; `design/navigation.md`): one view at a time with a short move, a
   side trip that gives a value back, and where am I, with each step clickable.
-- `ScrollFades`: content fading under a fixed header; scroll bars only when needed.
+- `ScrollFades`: content fading under a fixed header; quiet scroll bars (built; `design/layout.md`).
 - `Motion`'s shared timing and moves: reveal, hide, turn, size and pulse (built; `design/motion.md`).
-- `CoachMark`: a callout with an arrow pointing at what to do next, and an in-page hint.
+- `LadCoachMark` and `LadHint`: a callout with an arrow pointing at what to do next, and an in-page hint (built;
+  `design/guidance.md`).
 
 **0.3, trees and pickers**
 - `ColumnBrowser`: picks a leaf out of a tree one column at a time (Miller columns).

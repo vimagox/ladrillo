@@ -1,0 +1,18 @@
+/* LadSidebar: an edge on its inner side; a handle that shows on hover when it can be dragged. */
+.lad-sidebar {
+    -fx-background-color: -fx-background;
+}
+
+.lad-sidebar:left {
+    -fx-border-color: transparent -fx-box-border transparent transparent;
+}
+
+.lad-sidebar:right {
+    -fx-border-color: transparent transparent transparent -fx-box-border;
+}
+
+.lad-sidebar .lad-sidebar-handle:hover,
+.lad-sidebar .lad-sidebar-handle:pressed {
+    -fx-background-color: -fx-accent;
+    -fx-opacity: 0.5;
+}
