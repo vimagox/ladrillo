@@ -229,7 +229,7 @@ public final class WindowVariants implements VariantSet {
 
     private static Node logo() {
         ImageView v = new ImageView(new Image(WindowVariants.class.getResourceAsStream(
-                "/co/vimagox/ladrillo/workbench/ladrillo-logo.png")));
+                "/co/vimagox/ladrillo/workbench/ladrillo-brick-wordmark-light.png")));
         v.setFitHeight(36);
         v.setPreserveRatio(true);
         v.setSmooth(true);

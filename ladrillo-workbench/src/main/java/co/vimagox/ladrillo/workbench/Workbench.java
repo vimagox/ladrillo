@@ -11,9 +11,9 @@ public final class Workbench {
     public static void main(String[] args) {
         Abanico.create()
                 .title("Ladrillo workbench")
-                // the brand book's logos, copied from brand/: the second for the dark app
-                .brand("Ladrillo", "/co/vimagox/ladrillo/workbench/ladrillo-logo.png",
-                        "/co/vimagox/ladrillo/workbench/ladrillo-logo-reversed.png")
+                // the brand book's brick wordmark, copied from brand/: the second for the dark app
+                .brand("Ladrillo", "/co/vimagox/ladrillo/workbench/ladrillo-brick-wordmark-light.png",
+                        "/co/vimagox/ladrillo/workbench/ladrillo-brick-wordmark-dark.png")
                 .sourceRoot("src/main/java")
                 .launch(args);
     }

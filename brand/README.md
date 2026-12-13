@@ -19,9 +19,10 @@ parts and Abanico is where they are built and checked.
 |---|---|
 | `ladrillo-logo.svg` | The logo on light backgrounds |
 | `ladrillo-logo-reversed.svg` | The logo on Ink or dark backgrounds |
-| `ladrillo-logo.png`, `ladrillo-logo-reversed.png` | The same, 1200 px wide, for JavaFX (the workbench's brand), which reads no SVG |
+| `ladrillo-logo.png`, `ladrillo-logo-reversed.png` | The same, 1200 px wide, for JavaFX, which reads no SVG |
 | `ladrillo-brick-wordmark-light.svg` | The name with the brick L as its first letter, on light backgrounds: the site's title |
 | `ladrillo-brick-wordmark-dark.svg` | The same, on Ink or dark backgrounds |
+| `ladrillo-brick-wordmark-light.png`, `ladrillo-brick-wordmark-dark.png` | The same, 1200 px wide, for JavaFX: the workbench's brand |
 | `ladrillo-mark.svg` | The L of bricks alone (below 120 px, use this or the icon) |
 | `ladrillo-icon-dark.svg` | The app icon (default) |
 | `ladrillo-icon-light.svg` | The app icon on light contexts |
