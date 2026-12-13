@@ -86,7 +86,7 @@ public final class TreeVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec feel = catalog.component("Trees", "TreeFeel")
+        ComponentSpec feel = catalog.component("Navigation", "Trees", "TreeFeel")
                 .description("How a tree is clicked, walked and opened: a click on a section's row opens it, a chevron "
                         + "that turns, and a navigation mode where the arrows move only the focus.");
         feel.variantWith("A pantry", ctx -> {
@@ -139,7 +139,7 @@ public final class TreeVariants implements VariantSet {
                 + "Enter or a click. Shut the shelf holding the page: it stays the page, the shelf shows it in bold, and "
                 + "Show the page opens the way back.");
 
-        ComponentSpec browser = catalog.component("Trees", "LadColumnBrowser")
+        ComponentSpec browser = catalog.component("Navigation", "Trees", "LadColumnBrowser")
                 .description("Picks an item one column at a time: a branch opens its column to the right, a leaf can be "
                         + "previewed; Enter or a double click chooses, Escape cancels.");
         browser.variantWith("A pantry, then a deep tree", ctx -> {
@@ -171,7 +171,7 @@ public final class TreeVariants implements VariantSet {
         }).description("Choose a shelf: its items open to the right, with a count beside each shelf. Choose an item: a "
                 + "preview follows. Keys only: Up and Down, Right into the next column, Left back, Enter to choose.");
 
-        ComponentSpec picker = catalog.component("Trees", "LadTreePicker")
+        ComponentSpec picker = catalog.component("Navigation", "Trees", "LadTreePicker")
                 .description("A field whose value is one leaf of a tree: a pop-up with a search, the recent picks and "
                         + "the tree; a cascading menu for a small tree. As wide as its widest choice.");
         picker.variantWith("Small and large trees", ctx -> {

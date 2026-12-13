@@ -38,7 +38,7 @@ public final class SearchHighlightVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec highlight = catalog.component("Search", "SearchHighlight")
+        ComponentSpec highlight = catalog.component("Navigation", "Search", "SearchHighlight")
                 .description("Marks where a query is on a part of a screen: every matching text with a pale warm tint, the "
                         + "current one stronger, its section opened and scrolled into view. The focus stays where it is, so "
                         + "typing goes on. Next and previous move the current one.");

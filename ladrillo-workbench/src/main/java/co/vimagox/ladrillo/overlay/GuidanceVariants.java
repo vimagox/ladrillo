@@ -24,7 +24,7 @@ public final class GuidanceVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec hint = catalog.component("Guidance", "LadHint")
+        ComponentSpec hint = catalog.component("Feedback", "Guidance", "LadHint")
                 .description("A smaller, fainter line that says what an action will do; no text, no room.");
         hint.variantWith("Under a button", ctx -> {
             ObservableValue<String> text = ctx.text("Hint", "Sends a copy to everyone on the list.");
@@ -38,7 +38,7 @@ public final class GuidanceVariants implements VariantSet {
             return box;
         }).description("Clear the hint: the line under it moves up, as an empty hint takes no room.");
 
-        ComponentSpec coach = catalog.component("Guidance", "LadCoachMark")
+        ComponentSpec coach = catalog.component("Feedback", "Guidance", "LadCoachMark")
                 .description("A small card that points at one control to say where to start, drawn in the window, "
                         + "following its control; dismissed by its close button, Escape, or using the control.");
         coach.variantWith("Pointing at a button", ctx -> {

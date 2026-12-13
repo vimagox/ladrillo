@@ -27,7 +27,7 @@ public final class PaneVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec notice = catalog.component("Feedback", "LadNoticeBar")
+        ComponentSpec notice = catalog.component("Feedback", "Notices", "LadNoticeBar")
                 .description("A slim message at the top of a pane: a kind, a line, actions, a close button, and an "
                         + "optional time after which it goes. Hidden, it takes no room.");
 
@@ -74,7 +74,7 @@ public final class PaneVariants implements VariantSet {
         }).description("Clear the list: the bar opens above it with Undo, and goes after the time set; the time stops "
                 + "while the pointer is over the bar or the focus is in it. Undo brings the list back and closes the bar.");
 
-        ComponentSpec status = catalog.component("Feedback", "LadOperationStatus")
+        ComponentSpec status = catalog.component("Feedback", "Notices", "LadOperationStatus")
                 .description("One line beside a button: a spinner while the job runs (not for a fast one), a check that "
                         + "goes, an alert that stays with its details.");
 

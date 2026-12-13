@@ -23,7 +23,7 @@ public final class ButtonVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec button = catalog.component("Buttons", "LadButton")
+        ComponentSpec button = catalog.component("Controls", "Buttons", "LadButton")
                 .description("A button tied to the work it starts: busy without fading, never twice, always back; done "
                         + "for a moment, failed until the next press; kinds, attention, icon-only with a name, widths that "
                         + "hold still.");
@@ -82,7 +82,7 @@ public final class ButtonVariants implements VariantSet {
         }).description("A dot while there are changes to apply. An icon-only button named by its tooltip. A destructive "
                 + "button that asks first, inside the window.");
 
-        ComponentSpec toggle = catalog.component("Buttons", "LadToggleButton")
+        ComponentSpec toggle = catalog.component("Controls", "Buttons", "LadToggleButton")
                 .description("A toggle with a text, a graphic and a name for each state, as wide as its wider state.");
         toggle.variant("Two texts, two names", () -> {
             LadToggleButton lock = new LadToggleButton("Lock", "Unlock");

@@ -22,7 +22,7 @@ public final class FitVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec fit = catalog.component("Fields", "Fit")
+        ComponentSpec fit = catalog.component("Controls", "Labels", "Fit")
                 .description("Widths from texts, measured in the control's font after its stylesheet: as wide as the "
                         + "text, or as the widest text it could hold.");
         fit.variant("Text, samples and items", () -> {

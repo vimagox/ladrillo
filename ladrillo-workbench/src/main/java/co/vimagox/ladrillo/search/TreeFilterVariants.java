@@ -48,7 +48,7 @@ public final class TreeFilterVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec filter = catalog.component("Search", "TreeFilter")
+        ComponentSpec filter = catalog.component("Navigation", "Trees", "TreeFilter")
                 .description("Filters a TreeView by text: the items that match and the branches that lead to them, opened. "
                         + "An item is found by words the app gives, which need not be shown in the tree. Clearing gives "
                         + "the tree back as it was: the same items, the same branches open and closed, the selection.");

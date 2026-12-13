@@ -20,7 +20,7 @@ public final class LadPasswordFieldVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec field = catalog.component("Fields", "LadPasswordField")
+        ComponentSpec field = catalog.component("Controls", "Fields", "LadPasswordField")
                 .description("A password: hidden, with a button that shows it until the focus leaves, a warning while "
                         + "Caps Lock is on, and the checks, messages and commits of every Ladrillo field. Never copied, and "
                         + "marked so a recorder leaves it out.");

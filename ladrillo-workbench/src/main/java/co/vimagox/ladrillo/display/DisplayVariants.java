@@ -28,7 +28,7 @@ public final class DisplayVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec sparkline = catalog.component("Display", "LadSparkline")
+        ComponentSpec sparkline = catalog.component("Display", "Values", "LadSparkline")
                 .description("A small line of recent values beside a number: whether it climbs, falls or holds. No axes; "
                         + "the last value is a dot; a screen reader hears the last, lowest and highest.");
         sparkline.variant("Shapes", () -> {
@@ -79,7 +79,7 @@ public final class DisplayVariants implements VariantSet {
             return row;
         }).description("A reading five times a second, the oldest dropped past the number kept.");
 
-        ComponentSpec readout = catalog.component("Display", "LadReadout")
+        ComponentSpec readout = catalog.component("Display", "Values", "LadReadout")
                 .description("A value shown, not typed: drawn as a read-only field, so it lines up with the fields beside it; "
                         + "its digits hold still as it changes; it says whether the value is known. It can be copied, and a "
                         + "screen reader reads it.");
@@ -131,7 +131,7 @@ public final class DisplayVariants implements VariantSet {
         }).description("A value read ten times a second, crossing zero: the read-out's digits and point hold still, the "
                 + "plain label's jump. Pause the readings: after the time set, the read-out says it may be out of date.");
 
-        ComponentSpec digits = catalog.component("Display", "LadSteadyDigits")
+        ComponentSpec digits = catalog.component("Display", "Values", "LadSteadyDigits")
                 .description("One line whose digits take the same width, and whose sign keeps its room, so a changing number "
                         + "does not move. Its width is set by a sample of the widest text.");
         digits.variant("Beside a label", () -> {
@@ -156,7 +156,7 @@ public final class DisplayVariants implements VariantSet {
             return grid(new Object[][]{{"Steady", d}, {"Label", plain}});
         }).description("The same numbers four times a second: the steady digits stay in place, the label's move.");
 
-        ComponentSpec info = catalog.component("Display", "LadInfoLabel")
+        ComponentSpec info = catalog.component("Controls", "Labels", "LadInfoLabel")
                 .description("One line of description that never wraps: cut with an ellipsis, the whole text in a tooltip, an "
                         + "info glyph at the right edge when there is more. One line tall even when empty.");
         info.variantWith("A column that narrows", ctx -> {

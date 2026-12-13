@@ -43,8 +43,9 @@ the logo is the L of bricks).
    and they differ from one machine to the next. Instead, a style test per component, in the workbench with Abanico's `ResolvedLook`,
    reads back what JavaFX resolved for each state (border, fill, cursor; the palette; an app's override) and runs on every JavaFX version in CI. A person looks
    at the real thing: in the workbench while building, and before each release on each JavaFX version
-   (`./gradlew :ladrillo-workbench:run -Pladrillo.java=8|17|21|25`). Pictures may come back for components that are drawn
-   rather than styled (`ladrillo-plot`).
+   (`./gradlew :ladrillo-workbench:run -Pladrillo.java=8|17|21|25`). A component that is drawn rather than styled
+   (`ladrillo-plot`) reads its colours from styled parts, and its tests check the drawing by its pixels (a series in its
+   colour, a peak kept), not against approved pictures.
 6. **Fresh implementations.** Ladrillo starts from the needs below, not from existing code: each component is designed and
    written new, with a small public API, no application words, no singletons, and tests.
 
@@ -127,8 +128,10 @@ The needs, by the release they would go into:
 - `Fonts`, `TextZoom` and `LadFontPicker`: an app's own fonts loaded and checked, larger text for a whole window, and a
   font family picked by its look (built; `design/text.md`).
 
-**A module of its own, later: `ladrillo-plot`**: a canvas plot with traces, axes, zoom and pan, much faster than
-the built-in charts for many points. Worth it, but it is a library in itself.
+**A module of its own: `ladrillo-plot`**: a canvas plot with series, axes, zoom and pan, much faster than the
+built-in charts for many samples; samples fixed or appended from any thread, a logarithmic axis and one at the right,
+engineering prefixes, ranges shared by plots, hover, measurement lines and markers (first version built;
+`design/plot.md`, which lists what comes later).
 
 **Built early**: `Fit` (widths from texts; `design/fit.md`).
 
@@ -155,7 +158,7 @@ Control and VisualVM.
    a signing key, and Abanico published first or at the same time. With it, the jars carry their sources (`withSourcesJar()`,
    for Abanico's Source tab), and the variants are published as `ladrillo-variants`, from a module of their own, so another
    app's workbench shows Ladrillo's components in a group of their own (each variant set already names its `library()`).
-5. **0.2 to 0.4**, then `ladrillo-plot`.
+5. **0.2 to 0.4**, and the first `ladrillo-plot`.
 
 ## Questions
 

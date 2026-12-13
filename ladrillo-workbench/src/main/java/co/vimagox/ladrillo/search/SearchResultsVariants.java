@@ -70,7 +70,7 @@ public final class SearchResultsVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec results = catalog.component("Search", "SearchResults")
+        ComponentSpec results = catalog.component("Navigation", "Search", "SearchResults")
                 .description("The matches of a search field's query, in a list under it. The keys move through the rows while "
                         + "the focus stays in the text, so typing goes on: Down and Up preview a row, Enter or a click takes "
                         + "it, Escape closes the list and keeps the text. A preview and a take are two events.");

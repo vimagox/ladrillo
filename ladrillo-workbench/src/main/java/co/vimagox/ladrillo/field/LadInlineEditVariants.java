@@ -22,7 +22,7 @@ public final class LadInlineEditVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec edit = catalog.component("Fields", "LadInlineEdit")
+        ComponentSpec edit = catalog.component("Controls", "Fields", "LadInlineEdit")
                 .description("Text edited where it is shown: plain at rest, a pencil on hover, a field while editing. Enter "
                         + "keeps, Escape puts the old text back.");
 

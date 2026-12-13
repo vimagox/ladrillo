@@ -29,4 +29,8 @@ component is, the layers, the names) and `PLAN.md` (what comes when) before writ
 - `ladrillo` is the library and its behaviour tests (no dependency on Abanico, even in tests); `ladrillo-workbench` holds
   only the variants, the Abanico checks and the style tests (`./gradlew :ladrillo-workbench:run` opens it). No promote
   step: the code is already home.
+- `ladrillo-plot` is the plot, a module of its own on top of `ladrillo` (most apps never need it), with its own tests.
+- In the workbench a component's path has two levels above its name: a group (App-wide, Controls, Display, Feedback,
+  Layout, Navigation) and a part of it (`catalog.component("Controls", "Fields", "LadTextField")`). Put a new component
+  in the part it belongs to; add a part before a group grows past a screen.
 - `brand/` holds copies of the brand book's files; `site/` is vimagox.co/ladrillo, published by CI from `main`.

@@ -51,7 +51,7 @@ public final class WindowVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec pill = catalog.component("Status", "LadStatusPill")
+        ComponentSpec pill = catalog.component("Display", "Values", "LadStatusPill")
                 .description("One entry of a status bar: a dot for a state, a word or two, a count, and a click for "
                         + "more when there is more. The dot pulses while busy.");
         pill.variantWith("A status bar", ctx -> {
@@ -84,7 +84,7 @@ public final class WindowVariants implements VariantSet {
         }).description("Each status with its dot. Messages and Printer can be clicked (Tab reaches them; Enter or Space "
                 + "presses); the rest read as text. Busy pulses; with motion off it is still.");
 
-        ComponentSpec pulse = catalog.component("Diagnostics", "LadPulseMonitor")
+        ComponentSpec pulse = catalog.component("App-wide", "Diagnostics", "LadPulseMonitor")
                 .description("Whether the UI thread keeps up: the gap between frames, the largest gap and the stalls, "
                         + "and a watchdog that reports a stall with where the UI thread was.");
         pulse.variantWith("Blocking the UI thread", ctx -> {
@@ -133,7 +133,7 @@ public final class WindowVariants implements VariantSet {
         report(catalog);
         splashes(catalog);
 
-        ComponentSpec frame = catalog.component("Windows", "LadWindowFrame")
+        ComponentSpec frame = catalog.component("Layout", "Windows", "LadWindowFrame")
                 .description("A frameless window that looks like a card: rounded corners, a border above the content, a "
                         + "soft shadow; moved by its header, resized by its edges, square where transparency is missing.");
         frame.variantWith("Open a frameless window", ctx -> {
@@ -168,7 +168,7 @@ public final class WindowVariants implements VariantSet {
             return box;
         }).description("Open it over a light and a dark desktop: the border and the shadow read on both.");
 
-        ComponentSpec geometry = catalog.component("Windows", "WindowGeometry")
+        ComponentSpec geometry = catalog.component("Layout", "Windows", "WindowGeometry")
                 .description("A window opens where it was, on a screen that still exists: kept, moved in or made to "
                         + "fit, or left at its default when its title bar would be out of reach.");
         geometry.variantWith("Saved places against made-up screens", ctx -> {
@@ -258,7 +258,7 @@ public final class WindowVariants implements VariantSet {
     }
 
     private static void splashes(Catalog catalog) {
-        ComponentSpec splash = catalog.component("Windows", "LadSplash")
+        ComponentSpec splash = catalog.component("Layout", "Windows", "LadSplash")
                 .description("The window an app shows while it starts: its logo, name and version, the step it is on "
                         + "and how far it has got. The steps run off the UI thread; a failed one says why and offers "
                         + "its details.");
@@ -333,7 +333,7 @@ public final class WindowVariants implements VariantSet {
     }
 
     private static void report(Catalog catalog) {
-        ComponentSpec report = catalog.component("Diagnostics", "DiagnosticReport")
+        ComponentSpec report = catalog.component("App-wide", "Diagnostics", "DiagnosticReport")
                 .description("What a bug report needs about where the app ran, as text: Java and JavaFX, the system, "
                         + "the screens and their scale, memory and the collectors, the windows and their nodes. Nothing "
                         + "about the person.");

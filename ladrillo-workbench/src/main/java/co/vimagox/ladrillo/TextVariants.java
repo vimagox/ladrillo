@@ -35,7 +35,7 @@ public final class TextVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec picker = catalog.component("Text", "LadFontPicker")
+        ComponentSpec picker = catalog.component("Controls", "Fields", "LadFontPicker")
                 .description("A choice of a font family, each with a sample in its own face, found by typing its first "
                         + "letters. A combo box field: checks, messages and a submission come with it.");
 
@@ -95,7 +95,7 @@ public final class TextVariants implements VariantSet {
             return row;
         }).description("The app's own few families. Empty, it is invalid, as any required field.");
 
-        ComponentSpec zoom = catalog.component("Text", "TextZoom")
+        ComponentSpec zoom = catalog.component("App-wide", "Text", "TextZoom")
                 .description("Larger or smaller text for a whole window, as a browser has: Ctrl or Cmd with plus, minus "
                         + "and zero. Everything sized in em grows with it, and the size is remembered.");
         zoom.variantWith("A window with text zoom", ctx -> {

@@ -38,7 +38,7 @@ public final class LayoutVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec fades = catalog.component("Layout", "ScrollFades")
+        ComponentSpec fades = catalog.component("Layout", "Panes", "ScrollFades")
                 .description("Content that fades out at an edge where there is more, under a fixed header, and slim "
                         + "quiet scroll bars for any scroll pane, list, tree or table.");
         fades.variantWith("A page under a fixed header", ctx -> {
@@ -112,7 +112,7 @@ public final class LayoutVariants implements VariantSet {
         }).description("The same list, tree and table with Modena's bars and with quiet ones: a transparent track, no "
                 + "arrows, a thin thumb that darkens on hover and while dragged.");
 
-        ComponentSpec grid = catalog.component("Layout", "LadCardGrid")
+        ComponentSpec grid = catalog.component("Layout", "Panes", "LadCardGrid")
                 .description("Cards in as many equal columns as the width allows, stretched to the row; each row as tall "
                         + "as its tallest card, so footers line up. Cards can be chosen by mouse and keys.");
         grid.variantWith("Twelve recipes", ctx -> {
@@ -155,7 +155,7 @@ public final class LayoutVariants implements VariantSet {
         }).description("Narrow and widen it: one to five columns, no ragged gap. Cards without a subtitle keep its room, "
                 + "so bodies and footers line up. Choose with a click, or Tab in and use the arrows, Space and Home/End.");
 
-        ComponentSpec side = catalog.component("Layout", "LadSidebar")
+        ComponentSpec side = catalog.component("Layout", "Panes", "LadSidebar")
                 .description("A side panel that slides open and shut, pushing the content beside it; its content keeps "
                         + "its width while it moves. A toggle outside it, a drag handle, Escape, and memory between runs.");
         side.variantWith("A list beside a page", ctx -> {

@@ -35,7 +35,7 @@ public final class LadCheckBoxVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec box = catalog.component("Fields", "LadCheckBox")
+        ComponentSpec box = catalog.component("Controls", "Fields", "LadCheckBox")
                 .description("A check box for any two values of the app's type: on when checked, off when not. A click is a "
                         + "commit. A value that is neither shows as indeterminate and is never changed silently. Attached to "
                         + "a submission, a click waits for the other side's answer.");

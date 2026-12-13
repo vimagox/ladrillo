@@ -1,0 +1,103 @@
+/*
+ * LadPlot: the plot area is a region, the numbers and titles are text, and the canvas draws in the background colours of
+ * the hidden regions below. By default they come from Modena and its chart palette, so a plot matches a chart beside it.
+ */
+.lad-plot {
+    -fx-padding: 4;
+}
+
+.lad-plot > .plot-area {
+    -fx-background-color: -fx-control-inner-background;
+    -fx-border-color: -fx-box-border;
+    -fx-border-width: 1;
+}
+
+.lad-plot:focused > .plot-area {
+    -fx-border-color: -fx-focus-color;
+}
+
+.lad-plot > .tick-label {
+    -fx-fill: -fx-text-background-color;
+    -fx-font-size: 0.917em;
+}
+
+.lad-plot > .axis-title {
+    -fx-fill: -fx-text-background-color;
+}
+
+/* the grid: a little darker than a light area, a little lighter than a dark one */
+.lad-plot > .grid {
+    -fx-background-color: ladder(-fx-control-inner-background, derive(-fx-control-inner-background, 30%) 49%,
+            derive(-fx-control-inner-background, -12%) 50%);
+}
+
+.lad-plot > .minor-grid {
+    -fx-background-color: ladder(-fx-control-inner-background, derive(-fx-control-inner-background, 12%) 49%,
+            derive(-fx-control-inner-background, -5%) 50%);
+}
+
+.lad-plot > .series-1 { -fx-background-color: CHART_COLOR_1; }
+.lad-plot > .series-2 { -fx-background-color: CHART_COLOR_2; }
+.lad-plot > .series-3 { -fx-background-color: CHART_COLOR_3; }
+.lad-plot > .series-4 { -fx-background-color: CHART_COLOR_4; }
+.lad-plot > .series-5 { -fx-background-color: CHART_COLOR_5; }
+.lad-plot > .series-6 { -fx-background-color: CHART_COLOR_6; }
+.lad-plot > .series-7 { -fx-background-color: CHART_COLOR_7; }
+.lad-plot > .series-8 { -fx-background-color: CHART_COLOR_8; }
+
+/* the measurement lines and the hover guide */
+.lad-plot > .cursor {
+    -fx-background-color: -fx-accent;
+}
+
+/* reference lines, points and their names */
+.lad-plot > .marker {
+    -fx-background-color: derive(-fx-text-background-color, 25%);
+}
+
+.lad-plot > .marker-label {
+    -fx-text-fill: derive(-fx-text-background-color, 25%);
+    -fx-font-size: 0.917em;
+}
+
+.lad-plot > .note {
+    -fx-text-fill: -fx-text-background-color;
+    -fx-background-color: derive(-fx-control-inner-background, -3%);
+    -fx-background-radius: 3;
+    -fx-padding: 2 6;
+}
+
+.lad-plot > .cursor-summary {
+    -fx-text-fill: -fx-text-background-color;
+    -fx-background-color: -fx-control-inner-background;
+    -fx-border-color: -fx-accent;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 3 6;
+}
+
+.lad-plot > .zoom-box {
+    -fx-background-color: -fx-faint-focus-color;
+    -fx-border-color: -fx-accent;
+}
+
+.lad-plot > .hover {
+    -fx-background-color: -fx-control-inner-background;
+    -fx-border-color: -fx-box-border;
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+    -fx-padding: 4 8;
+    -fx-spacing: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 6, 0, 0, 2);
+}
+
+.lad-plot > .hover > .hover-x {
+    -fx-text-fill: derive(-fx-text-background-color, 25%);
+}
+
+.lad-plot > .hover .swatch {
+    -fx-min-width: 10;
+    -fx-min-height: 3;
+    -fx-max-height: 3;
+    -fx-pref-width: 10;
+}

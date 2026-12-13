@@ -23,6 +23,7 @@ Nothing is released yet. [`docs/using-fields.md`](docs/using-fields.md) shows ho
 [`docs/using-layout.md`](docs/using-layout.md) shows `ScrollFades`, `LadCardGrid`, `LadSidebar`, `LadHint` and `LadCoachMark`.
 [`docs/using-windows.md`](docs/using-windows.md) shows `WindowGeometry`, `LadWindowFrame`, `LadSplash`, `LadStatusPill`, the monitors and `DiagnosticReport`.
 [`docs/using-text.md`](docs/using-text.md) shows `Fonts`, `TextZoom` and `LadFontPicker`.
+[`docs/using-plot.md`](docs/using-plot.md) shows `LadPlot`, in its own module: many samples on a canvas, with zoom, pan and measurement lines.
 [`docs/languages.md`](docs/languages.md) shows how the components speak another language (English and Spanish are in).
 [`design/direction.md`](design/direction.md) says what Ladrillo is and how its components are layered;
 [`PLAN.md`](PLAN.md) says what comes when.
@@ -45,6 +46,7 @@ cd ladrillo
 | Module | What it is |
 |---|---|
 | `ladrillo` | The library: what apps depend on (`co.vimagox:ladrillo`). Java 8 bytecode, no dependency but JavaFX. |
+| `ladrillo-plot` | The plot (`co.vimagox:ladrillo-plot`): many samples drawn on a canvas. A module of its own, as most apps never need it. |
 | `ladrillo-workbench` | Every component in all its variants, to try them, with Abanico's checks (each variant builds and is accessible). |
 
 ## License

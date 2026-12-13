@@ -39,7 +39,7 @@ public final class LadSegmentedControlVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec row = catalog.component("Fields", "LadSegmentedControl")
+        ComponentSpec row = catalog.component("Controls", "Fields", "LadSegmentedControl")
                 .description("One of a few words, side by side, of the app's type: a click on a segment is the value, and one "
                         + "segment is always chosen. The arrow keys move between the segments; Tab stops once, on the chosen one. "
                         + "When the items change, the value stays, marked invalid until it is among them again. Attached to a "

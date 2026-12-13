@@ -26,7 +26,7 @@ public final class MotionVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec motion = catalog.component("Focus and motion", "Motion")
+        ComponentSpec motion = catalog.component("App-wide", "Motion", "Motion")
                 .description("One switch for motion and the few moves the components share: reveal, hide, turn, size "
                         + "and pulse. A move asked twice starts from where the first stood; with motion off, each ends "
                         + "at once in its end state.");

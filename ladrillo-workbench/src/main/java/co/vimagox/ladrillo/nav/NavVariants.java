@@ -66,7 +66,7 @@ public final class NavVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec stack = catalog.component("Navigation", "LadViewStack")
+        ComponentSpec stack = catalog.component("Navigation", "Pages", "LadViewStack")
                 .description("One view at a time, with a short move that says where you went: forward rises, back "
                         + "falls a little quicker, a slide is a side trip. Shared chrome stays still; no input during a "
                         + "move.");
@@ -115,7 +115,7 @@ public final class NavVariants implements VariantSet {
         }).description("Next and Back: with only the body moving, the header stays still. Click Next many times "
                 + "quickly: one move at a time, nothing left half drawn. Motion off: the view is replaced at once.");
 
-        ComponentSpec takeover = catalog.component("Navigation", "Takeover")
+        ComponentSpec takeover = catalog.component("Navigation", "Pages", "Takeover")
                 .description("A side trip: a picker takes the place of the form's body for a moment, slides in from "
                         + "the side, and gives it back with a value, or with nothing on Back or Escape.");
         takeover.variantWith("Choosing a folder from a form", ctx -> {
@@ -156,7 +156,7 @@ public final class NavVariants implements VariantSet {
         }).description("Type a name, then Choose: the picker slides in; Use puts the folder in the field, Back or "
                 + "Escape change nothing. The name typed before is still there, and the focus returns to Choose.");
 
-        ComponentSpec crumb = catalog.component("Navigation", "LadBreadcrumb")
+        ComponentSpec crumb = catalog.component("Navigation", "Pages", "LadBreadcrumb")
                 .description("Where a page is: faint parents to go back up, a bold current step, a whole-path tooltip; "
                         + "a long path loses its start to an ellipsis menu, never its end.");
         crumb.variantWith("A path in a box you can narrow", ctx -> {
@@ -183,7 +183,7 @@ public final class NavVariants implements VariantSet {
         }).description("Click a parent, or Tab to it and press Enter; Left and Right move between steps. Narrow the "
                 + "box: the first steps go behind an ellipsis that lists them. Ctrl/Cmd+C copies the whole path.");
 
-        ComponentSpec history = catalog.component("Navigation", "NavHistory")
+        ComponentSpec history = catalog.component("Navigation", "Pages", "NavHistory")
                 .description("Back and forward as a browser has, the places seen lately, and the places kept at hand. "
                         + "No UI: the buttons and lists here are bound to it.");
         history.variantWith("Pages, back and forward, recent and pinned", ctx -> {

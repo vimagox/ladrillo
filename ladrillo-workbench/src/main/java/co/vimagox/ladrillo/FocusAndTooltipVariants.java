@@ -28,7 +28,7 @@ public final class FocusAndTooltipVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec keyFocus = catalog.component("Focus and hints", "KeyFocus")
+        ComponentSpec keyFocus = catalog.component("App-wide", "Keys and focus", "KeyFocus")
                 .description("The :key-focus pseudo-class: the focus ring after Tab, not after a click. With its optional "
                         + "stylesheet, Modena's ring on plain controls follows it.");
         keyFocus.variantWith("A row of controls", ctx -> {
@@ -52,7 +52,7 @@ public final class FocusAndTooltipVariants implements VariantSet {
         }).description("Click a button: no ring. Press an arrow key or Tab: the ring shows. Click the text field: it has "
                 + "the ring, as it is typed in. Turn the switch off for Modena's ring on every focus.");
 
-        ComponentSpec tips = catalog.component("Focus and hints", "Tooltips")
+        ComponentSpec tips = catalog.component("Feedback", "Guidance", "Tooltips")
                 .description("Tooltips that show in a tenth of a second, stay thirty seconds, wrap long text, and name an "
                         + "icon-only button: the same on every JavaFX version.");
         tips.variant("Icon buttons", () -> {

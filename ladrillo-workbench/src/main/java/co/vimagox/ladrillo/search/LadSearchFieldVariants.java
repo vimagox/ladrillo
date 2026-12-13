@@ -50,7 +50,7 @@ public final class LadSearchFieldVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec field = catalog.component("Search", "LadSearchField")
+        ComponentSpec field = catalog.component("Navigation", "Search", "LadSearchField")
                 .description("A text field that reads as search: a magnifier, the prompt \"Search\", and a clear button when "
                         + "there is text. Escape empties it, and with no text goes on. Its query is the text trimmed, at once "
                         + "or after a pause. A key can put the focus in it, for its part of the window. The app searches; "
@@ -93,7 +93,7 @@ public final class LadSearchFieldVariants implements VariantSet {
         }).description("Two parts of one window, each with its own field and list. Click in a list and press Ctrl+F (Cmd+F): "
                 + "the focus goes to the field of the part you are in.");
 
-        ComponentSpec match = catalog.component("Search", "TextMatch")
+        ComponentSpec match = catalog.component("Navigation", "Search", "TextMatch")
                 .description("What a match is, for every search on a screen: every word of the query, in any order, case "
                         + "aside; optionally spaces, underscores and hyphens aside, and accents aside. It also says where the "
                         + "words are, for marking.");

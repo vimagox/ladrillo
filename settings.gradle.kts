@@ -13,4 +13,4 @@ rootProject.name = "ladrillo"
 // Abanico's libraries (abanico-app, abanico-test), for the workbench only: the library never depends on them.
 includeBuild("../abanico")
 
-include("ladrillo", "ladrillo-workbench")
+include("ladrillo", "ladrillo-plot", "ladrillo-workbench")

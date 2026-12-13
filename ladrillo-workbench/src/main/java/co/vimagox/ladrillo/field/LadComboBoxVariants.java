@@ -39,7 +39,7 @@ public final class LadComboBoxVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec box = catalog.component("Fields", "LadComboBox")
+        ComponentSpec box = catalog.component("Controls", "Fields", "LadComboBox")
                 .description("A choice of one item, of the app's type. On its own it acts as a combo box does: a pick is the "
                         + "value. Its value never changes behind the app's back: when the items change, it stays, marked "
                         + "invalid until it is among them again. Attached to a submission, a pick waits for the answer.");

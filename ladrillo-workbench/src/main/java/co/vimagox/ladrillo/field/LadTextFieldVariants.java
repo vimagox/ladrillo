@@ -31,7 +31,7 @@ public final class LadTextFieldVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec field = catalog.component("Fields", "LadTextField")
+        ComponentSpec field = catalog.component("Controls", "Fields", "LadTextField")
                 .description("A text field with a typed value, checked as the person types. On its own it acts as a text "
                         + "field does: the value follows the text whenever the text is a value. Attached to a submission, an "
                         + "edit waits for Enter or leaving, then for the other side's answer.");

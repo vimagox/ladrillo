@@ -21,7 +21,7 @@ public final class LadLabelVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec label = catalog.component("Fields", "LadLabel")
+        ComponentSpec label = catalog.component("Controls", "Labels", "LadLabel")
                 .description("The words that name a field: a name, a qualifier drawn lighter, a reference drawn small and "
                         + "monospaced, and help in a tooltip. It follows its field (disabled, hidden, read-only, invalid, "
                         + "required), a click on it reaches the field, and a LabelColumn lines labels up across boxes.");

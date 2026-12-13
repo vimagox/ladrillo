@@ -16,6 +16,7 @@ abanico {
 
 dependencies {
     implementation(project(":ladrillo"))
+    implementation(project(":ladrillo-plot"))
     implementation(libs.abanico.app)
     testImplementation(libs.abanico.test)
     testImplementation(libs.testfx.junit)

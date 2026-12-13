@@ -29,7 +29,7 @@ public final class OverlayVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec busy = catalog.component("Overlays", "LadBusyOverlay")
+        ComponentSpec busy = catalog.component("Feedback", "Overlays", "LadBusyOverlay")
                 .description("A veil and a spinner over a node while something runs: not for fast work, not flashing, "
                         + "taking the clicks and the focus, and letting go after a timeout.");
 
@@ -83,7 +83,7 @@ public final class OverlayVariants implements VariantSet {
         }).description("The overlay goes around the scroll pane, so the spinner stays in the middle of what is seen. Turn "
                 + "on the work: after three seconds the veil goes, and the app is told.");
 
-        ComponentSpec confirm = catalog.component("Overlays", "LadConfirmOverlay")
+        ComponentSpec confirm = catalog.component("Feedback", "Overlays", "LadConfirmOverlay")
                 .description("A question inside the window: a scrim and a card, the handler deciding when it closes, the "
                         + "keys kept in the card, the focus given back.");
 

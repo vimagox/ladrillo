@@ -36,7 +36,7 @@ public final class LadSpinnerVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
-        ComponentSpec spinner = catalog.component("Fields", "LadSpinner")
+        ComponentSpec spinner = catalog.component("Controls", "Fields", "LadSpinner")
                 .description("A value stepped or typed: a text field with arrows. Up and Down (and the arrows) take a step, Page "
                         + "Up and Page Down ten; typed text is taken on Enter or when the focus leaves, on every JavaFX version. A "
                         + "value outside the range is invalid, never pulled in; a value between steps is kept, rounded or refused, "
