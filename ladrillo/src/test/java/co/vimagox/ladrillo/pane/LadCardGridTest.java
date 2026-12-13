@@ -140,11 +140,32 @@ public class LadCardGridTest {
             row.layout();
             Node a = with.getContent().getParent();
             Node b = without.getContent().getParent();
-            assertEquals("the bodies start at the same height", a.getLayoutY(), b.getLayoutY(), 0.5);
+            assertEquals("the bodies start at the same height; subtitles " + with.subtitleLabel().getHeight() + " and "
+                    + without.subtitleLabel().getHeight(), a.getLayoutY(), b.getLayoutY(), 0.5);
             without.setKeepSlots(false);
             row.layout();
             assertTrue(b.getLayoutY() < a.getLayoutY());
             assertEquals("Bread", with.getAccessibleText());
+            return null;
+        });
+    }
+
+    @Test
+    public void anEmptySubtitleKeepsALineOfItsOwnSize() throws Exception {
+        fx(() -> {
+            LadCard with = new LadCard("Bread", "Fresh", new Label("A country loaf."));
+            LadCard without = new LadCard("Soup", "", new Label("Tomato and basil."));
+            for (LadCard card : new LadCard[] {with, without}) {
+                card.subtitleLabel().setStyle("-fx-font-size: 23; -fx-padding: 3 0 5 0;");
+            }
+            LadCardGrid row = new LadCardGrid(with, without);
+            row.setMinColumnWidth(120);
+            stage.getScene().setRoot(new StackPane(row));
+            row.applyCss();
+            row.resize(300, row.prefHeight(300));
+            row.layout();
+            assertEquals("a subtitle bigger than its title", with.getContent().getParent().getLayoutY(),
+                    without.getContent().getParent().getLayoutY(), 0.5);
             return null;
         });
     }

@@ -10,6 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 
 /**
  * A card: a title, a line under it, a body, and a footer. With {@link #keepSlotsProperty() keepSlots} (on by default), a
@@ -29,6 +30,8 @@ public class LadCard extends VBox {
     private final ObjectProperty<Node> content = new SimpleObjectProperty<>(this, "content");
     private final ObjectProperty<Node> footer = new SimpleObjectProperty<>(this, "footer");
     private final BooleanProperty keepSlots = new SimpleBooleanProperty(this, "keepSlots", true);
+    // measures one line in the subtitle's font, for the room an empty subtitle keeps
+    private final Text line = new Text("Hg");
 
     public LadCard() {
         getStyleClass().add("lad-card");
@@ -77,22 +80,26 @@ public class LadCard extends VBox {
 
     @Override
     protected double computePrefHeight(double width) {
-        double h = super.computePrefHeight(width);
-        if (getKeepSlots() && subtitle.getText().isEmpty()) {
-            // an empty label has no line height: give it one, so the rows line up
-            h += Math.max(0, title.prefHeight(-1) - subtitle.prefHeight(-1));
-        }
-        return h;
+        keepSubtitleRoom();
+        return super.computePrefHeight(width);
     }
 
     @Override
     protected void layoutChildren() {
+        keepSubtitleRoom();
+        super.layoutChildren();
+    }
+
+    // an empty label's height differs by platform: an empty subtitle that keeps its slot gets one line of its own font
+    private void keepSubtitleRoom() {
         if (getKeepSlots() && subtitle.getText().isEmpty()) {
-            subtitle.setMinHeight(title.getFont().getSize() * 1.3);
+            line.setFont(subtitle.getFont());
+            line.setLineSpacing(subtitle.getLineSpacing());
+            double h = line.getLayoutBounds().getHeight() + subtitle.snappedTopInset() + subtitle.snappedBottomInset();
+            subtitle.setMinHeight(h);
         } else {
             subtitle.setMinHeight(USE_COMPUTED_SIZE);
         }
-        super.layoutChildren();
     }
 
     @Override
