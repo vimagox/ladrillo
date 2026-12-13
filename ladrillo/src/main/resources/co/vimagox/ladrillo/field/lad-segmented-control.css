@@ -39,3 +39,53 @@
 .lad-segmented-control:pending > .segments > .segment:selected {
     -fx-background-color: -fx-shadow-highlight-color, -fx-outer-border, -lad-pending;
 }
+
+/* a menu segment: a small arrow after its word */
+.lad-segmented-control > .segments > .menu-segment > .menu-arrow {
+    -fx-shape: "M 0 0 h 7 l -3.5 4 z";
+    -fx-background-color: -fx-mark-color;
+    -fx-min-width: 7;
+    -fx-min-height: 4;
+    -fx-max-width: 7;
+    -fx-max-height: 4;
+}
+
+/* tiles: apart, the picture above the word, the chosen one with an accent edge and a pale fill */
+.lad-segmented-control:tiles > .segments {
+    -fx-hgap: 8;
+    -fx-vgap: 8;
+}
+
+.lad-segmented-control:tiles > .segments > .segment {
+    -fx-content-display: top;
+    -fx-graphic-text-gap: 6;
+    -fx-padding: 0.6em 0.8em;
+}
+
+.lad-segmented-control:tiles > .segments > .segment:selected {
+    -fx-background-color: -fx-accent, derive(-fx-accent, 96%);
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 4, 2;
+    -fx-text-fill: -fx-text-background-color;
+}
+
+.lad-segmented-control:tiles > .segments > .segment:selected:focused {
+    -fx-background-color: -fx-faint-focus-color, -fx-accent, derive(-fx-accent, 96%);
+    -fx-background-insets: -2, 0, 2;
+    -fx-background-radius: 6, 4, 2;
+}
+
+/* a region marked tile-mark in a segment's picture: grey, in the accent when the segment is chosen */
+.lad-segmented-control > .segments > .segment .tile-mark {
+    -fx-background-color: derive(-fx-text-background-color, 60%);
+    -fx-background-radius: 2;
+}
+
+.lad-segmented-control > .segments > .segment:selected .tile-mark {
+    -fx-background-color: -fx-accent;
+}
+
+/* a menu segment's menu: its own colours, never the chosen segment's */
+.lad-segment-menu {
+    -fx-color: -fx-base;
+}

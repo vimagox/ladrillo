@@ -194,4 +194,62 @@ public class LadSegmentedControlStyleTest {
             return null;
         });
     }
+
+    @Test
+    public void aChosenTileHasAnAccentEdgeAPaleFillAndAnAccentMark() throws Exception {
+        fx(() -> {
+            LadSegmentedControl<String> c = LadSegmentedControl.of("Two", "One", "Two");
+            c.setSegmentGraphic(s -> {
+                javafx.scene.layout.Region mark = new javafx.scene.layout.Region();
+                mark.getStyleClass().add("tile-mark");
+                mark.setPrefSize(20, 12);
+                return mark;
+            });
+            c.setColumns(2);
+            VBox root = new VBox(c);
+            new Scene(root);
+            root.applyCss();
+            ToggleButton two = c.segments().get(1);
+            javafx.scene.paint.Color accent = javafx.scene.paint.Color.web("#0096C9");
+            assertEquals(accent, javafx.scene.paint.Color.web(look(two).fills().get(0).colour()));
+            javafx.scene.paint.Color pale = javafx.scene.paint.Color.web(look(two).fills().get(1).colour());
+            assertTrue("pale: " + pale, pale.getBrightness() > 0.9 && pale.getSaturation() < 0.5 * accent.getSaturation());
+            assertEquals(javafx.scene.control.ContentDisplay.TOP, two.getContentDisplay());
+            javafx.scene.paint.Color mark = javafx.scene.paint.Color.web(look(two.getGraphic()).fills().get(0).colour());
+            assertEquals(accent, mark);
+            javafx.scene.paint.Color other = javafx.scene.paint.Color.web(look(c.segments().get(0).getGraphic()).fills()
+                    .get(0).colour());
+            assertNotEquals(accent, other);
+            return null;
+        });
+    }
+
+    @Test
+    public void theChosenMenuSegmentsMenuIsReadable() throws Exception {
+        fx(() -> {
+            LadSegmentedControl<String> c = LadSegmentedControl.of("Twice", "Once");
+            c.addMenu("Repeat", Arrays.asList("Twice", "Three times"));
+            javafx.stage.Stage stage = new javafx.stage.Stage();
+            stage.setScene(new Scene(new VBox(c), 300, 200));
+            stage.show();
+            ToggleButton menu = c.segments().get(1);
+            assertTrue(menu.isSelected());
+            menu.fire();
+            javafx.scene.control.ContextMenu open = c.shownMenu();
+            assertNotNull(open);
+            open.getSkin().getNode().applyCss();
+            javafx.scene.control.Label row = null;
+            for (Node n : open.getSkin().getNode().lookupAll(".label")) {
+                if ("Three times".equals(((javafx.scene.control.Label) n).getText())) {
+                    row = (javafx.scene.control.Label) n;
+                }
+            }
+            assertNotNull(row);
+            javafx.scene.paint.Color text = (javafx.scene.paint.Color) row.getTextFill();
+            assertTrue("dark rows on a light menu: " + text, text.getBrightness() < 0.4);
+            open.hide();
+            stage.hide();
+            return null;
+        });
+    }
 }

@@ -1,7 +1,10 @@
 package co.vimagox.ladrillo.field;
 
 import co.vimagox.ladrillo.Words;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ReadOnlyBooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -14,7 +17,14 @@ import javafx.collections.ObservableMap;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.event.EventHandler;
+import javafx.css.PseudoClass;
 import javafx.geometry.NodeOrientation;
+import javafx.geometry.Side;
+import javafx.scene.Node;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.ContentDisplay;
+import javafx.scene.control.RadioMenuItem;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.Control;
 import javafx.scene.control.Skin;
 import javafx.scene.control.SkinBase;
@@ -22,13 +32,19 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.Region;
+import javafx.scene.text.Text;
 import javafx.util.StringConverter;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Function;
 
 /**
  * One of a few words, side by side: a row of segments, one per item, of which the value's is chosen. For a choice short
@@ -51,7 +67,16 @@ import java.util.Objects;
  * with Modena's {@code left-pill}, {@code center-pill} and {@code right-pill}), so a screen reader reads its text and whether it
  * is chosen.
  *
- * <p>Style class {@code lad-segmented-control}; pseudo-classes {@code :invalid}, {@code :warning}, {@code :pending}; looked-up
+ * <p>A {@linkplain #addMenu(String, List) menu segment} stands for several items behind a menu, after the plain segments:
+ * it is chosen when the value is one of its items, and then shows that item's word, otherwise its own word; a click, the
+ * space bar or Down opens its menu, whose rows are at least as wide as it. It is as wide as its widest word, so a choice
+ * never resizes it. A {@linkplain #segmentGraphicProperty() segment graphic} puts a picture on each plain segment; with
+ * {@linkplain #columnsProperty() columns} above zero the segments are tiles, the picture above the word, in that many
+ * columns that share the width (the arrow keys follow the grid). A region with style class {@code tile-mark} in a graphic
+ * is drawn in the accent when its segment is chosen.
+ *
+ * <p>Style class {@code lad-segmented-control}; menu segments {@code menu-segment}, their menu {@code lad-segment-menu};
+ * pseudo-classes {@code :invalid}, {@code :warning}, {@code :pending}, {@code :tiles}; looked-up
  * colours {@code -lad-invalid}, {@code -lad-invalid-tint}, {@code -lad-warning}, {@code -lad-pending}.
  *
  * @param <T> the items' type, the app's
@@ -71,7 +96,14 @@ public class LadSegmentedControl<T> extends Control implements LadField<T> {
     private final BooleanProperty pending = new SimpleBooleanProperty(this, "pending");
     private final FieldSupport<T> support = new FieldSupport<>(this, this::pseudoClassStateChanged, this::refresh);
 
+    private final ObservableList<SegmentMenu<T>> menus = FXCollections.observableArrayList();
+    private final ObjectProperty<Function<T, Node>> segmentGraphic = new SimpleObjectProperty<>(this, "segmentGraphic");
+    private final IntegerProperty columns = new SimpleIntegerProperty(this, "columns");
+
+    private static final PseudoClass TILES = PseudoClass.getPseudoClass("tiles");
     private final HBox row = new HBox();
+    private final GridPane grid = new GridPane();
+    private final ObjectProperty<Pane> container = new SimpleObjectProperty<>(row);
     private final List<Segment> segments = new ArrayList<>();
     private final ListChangeListener<T> itemsChanged = c -> rebuild();
     private ObservableList<T> watchedItems;
@@ -90,6 +122,20 @@ public class LadSegmentedControl<T> extends Control implements LadField<T> {
         setFocusTraversable(false);       // its segments are: the chosen one is the row's stop for Tab
         row.getStyleClass().add("segments");
         row.setFillHeight(true);
+        grid.getStyleClass().add("segments");
+        menus.addListener((ListChangeListener<SegmentMenu<T>>) c -> {
+            while (c.next()) {
+                c.getRemoved().forEach(m -> m.getItems().removeListener(itemsChanged));
+                c.getAddedSubList().forEach(m -> m.getItems().addListener(itemsChanged));
+            }
+            rebuild();
+        });
+        segmentGraphic.addListener(o -> rebuild());
+        columns.addListener((o, was, now) -> {
+            pseudoClassStateChanged(TILES, now.intValue() > 0);
+            container.set(now.intValue() > 0 ? grid : row);
+            rebuild();
+        });
 
         this.items.addListener((o, was, now) -> {
             if (watchedItems != null) {
@@ -103,9 +149,7 @@ public class LadSegmentedControl<T> extends Control implements LadField<T> {
         });
         this.items.set(items);
         converter.addListener(o -> {
-            for (Segment s : segments) {
-                s.setText(text(s.item));
-            }
+            showChosen();
             refresh();
         });
         value.addListener((o, was, now) -> {
@@ -220,6 +264,12 @@ public class LadSegmentedControl<T> extends Control implements LadField<T> {
             return;
         }
         boolean rtl = getEffectiveNodeOrientation() == NodeOrientation.RIGHT_TO_LEFT;
+        int across = Math.max(1, getColumns());
+        if (e.getCode() == KeyCode.DOWN && segments.get(at).menu != null && getColumns() <= 0) {
+            e.consume();
+            segments.get(at).openMenu();
+            return;
+        }
         int to;
         switch (e.getCode()) {
             case LEFT:
@@ -229,10 +279,10 @@ public class LadSegmentedControl<T> extends Control implements LadField<T> {
                 to = rtl ? at - 1 : at + 1;
                 break;
             case UP:
-                to = at - 1;
+                to = at - across;
                 break;
             case DOWN:
-                to = at + 1;
+                to = at + across;
                 break;
             case HOME:
                 to = 0;
@@ -275,14 +325,35 @@ public class LadSegmentedControl<T> extends Control implements LadField<T> {
         boolean hadFocus = focusedSegment() >= 0;
         segments.clear();
         List<T> list = getItems() == null ? Collections.<T>emptyList() : getItems();
-        for (int i = 0; i < list.size(); i++) {
-            Segment s = new Segment(list.get(i));
-            if (list.size() > 1) {
-                s.getStyleClass().add(i == 0 ? "left-pill" : i == list.size() - 1 ? "right-pill" : "center-pill");
-            }
-            segments.add(s);
+        for (T item : list) {
+            segments.add(new Segment(item, null));
         }
-        row.getChildren().setAll(segments);
+        for (SegmentMenu<T> m : menus) {
+            segments.add(new Segment(null, m));
+        }
+        int n = segments.size();
+        int across = getColumns();
+        for (int i = 0; i < n; i++) {
+            if (n > 1 && across <= 0) {
+                segments.get(i).getStyleClass().add(i == 0 ? "left-pill" : i == n - 1 ? "right-pill" : "center-pill");
+            }
+        }
+        row.getChildren().clear();
+        grid.getChildren().clear();
+        grid.getColumnConstraints().clear();
+        if (across > 0) {
+            for (int c = 0; c < across; c++) {
+                ColumnConstraints cc = new ColumnConstraints();
+                cc.setPercentWidth(100.0 / across);
+                cc.setFillWidth(true);
+                grid.getColumnConstraints().add(cc);
+            }
+            for (int i = 0; i < n; i++) {
+                grid.add(segments.get(i), i % across, i / across);
+            }
+        } else {
+            row.getChildren().setAll(segments);
+        }
         showChosen();
         if (hadFocus) {
             requestFocus();
@@ -295,9 +366,10 @@ public class LadSegmentedControl<T> extends Control implements LadField<T> {
         T shown = hasPendingValue ? pendingValue : getValue();
         boolean found = false;
         for (Segment s : segments) {
-            boolean chosen = !found && shown != null && Objects.equals(s.item, shown);
+            boolean chosen = !found && s.shows(shown);
             found |= chosen;
             s.setSelected(chosen);
+            s.label(shown);
         }
         Segment stop = stop();
         for (Segment s : segments) {
@@ -324,35 +396,142 @@ public class LadSegmentedControl<T> extends Control implements LadField<T> {
         boolean isPending = isPending();
         T v = isPending && hasPendingValue ? pendingValue : getValue();
         List<Message> found = new ArrayList<>();
-        if (v != null && (getItems() == null || !getItems().contains(v))) {
+        if (v != null && !isChoice(v)) {
             found.add(Message.error(Words.get("field.notAChoice", text(v))));
         }
         support.check(v, found);
         support.show(found, false, isPending, false);
     }
 
-    /** The segments, in the order of the items: for tests and for an app's look-up, not to change. */
+    /** Whether [v] is one of the items, of the row or of a menu. */
+    private boolean isChoice(T v) {
+        if (getItems() != null && getItems().contains(v)) {
+            return true;
+        }
+        for (SegmentMenu<T> m : menus) {
+            if (m.getItems().contains(v)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The menu of a menu segment showing now, or null: for tests. */
+    ContextMenu shownMenu() {
+        for (Segment seg : segments) {
+            if (seg.openMenuNow() != null) {
+                return seg.openMenuNow();
+            }
+        }
+        return null;
+    }
+
+    /** The segments, in the order of the items, then the menus: for tests and for an app's look-up, not to change. */
     List<ToggleButton> segments() {
         return Collections.<ToggleButton>unmodifiableList(segments);
     }
 
-    /** One item's segment: a toggle button whose click is the row's to take. */
+    /** One item's segment, or a menu's: a toggle button whose click is the row's to take. */
     private final class Segment extends ToggleButton {
         final T item;
+        final SegmentMenu<T> menu;
+        private ContextMenu open;
 
-        Segment(T item) {
-            super(text(item));
+        Segment(T item, SegmentMenu<T> menu) {
             this.item = item;
+            this.menu = menu;
             getStyleClass().add("segment");
             setMnemonicParsing(false);
             setMaxHeight(Double.MAX_VALUE);
+            setMaxWidth(Double.MAX_VALUE);
+            if (menu != null) {
+                getStyleClass().add("menu-segment");
+                Region arrow = new Region();
+                arrow.getStyleClass().add("menu-arrow");
+                setGraphic(arrow);
+                setContentDisplay(ContentDisplay.RIGHT);
+                accessibleTextProperty().bind(Bindings.createStringBinding(
+                        () -> Words.get("segmented.menu", getText()), textProperty()));
+            } else if (getSegmentGraphic() != null) {
+                setGraphic(getSegmentGraphic().apply(item));
+            }
         }
 
-        /** A click, or the space bar: the row decides, and shows what it decided. */
+        boolean shows(T v) {
+            if (v == null) {
+                return false;
+            }
+            return menu == null ? Objects.equals(item, v) : menu.getItems().contains(v);
+        }
+
+        void label(T shown) {
+            setText(menu == null ? text(item) : shows(shown) ? text(shown) : menu.getWord());
+        }
+
+        /** A click, or the space bar: the row decides, and shows what it decided; a menu segment opens its menu. */
         @Override
         public void fire() {
-            choose(item);
+            if (menu == null) {
+                choose(item);
+            } else {
+                openMenu();
+            }
             showChosen();
+        }
+
+        void openMenu() {
+            if (isPending() || isDisabled() || open != null && open.isShowing()) {
+                return;
+            }
+            T shown = hasPendingValue ? pendingValue : getValue();
+            ContextMenu popup = new ContextMenu();
+            popup.getStyleClass().add("lad-segment-menu");
+            ToggleGroup group = new ToggleGroup();
+            for (T it : menu.getItems()) {
+                RadioMenuItem row = new RadioMenuItem(text(it));
+                row.setMnemonicParsing(false);
+                row.setToggleGroup(group);
+                row.setSelected(Objects.equals(it, shown));
+                row.setOnAction(e -> {
+                    choose(it);
+                    showChosen();
+                });
+                popup.getItems().add(row);
+            }
+            popup.setMinWidth(getWidth());
+            popup.setOnShown(e -> {
+                if (popup.getSkin() != null && popup.getSkin().getNode() instanceof Region) {
+                    ((Region) popup.getSkin().getNode()).setMinWidth(getWidth());
+                }
+            });
+            open = popup;
+            popup.show(this, Side.BOTTOM, 0, 0);
+        }
+
+        /** The menu showing now, or null: for tests. */
+        ContextMenu openMenuNow() {
+            return open != null && open.isShowing() ? open : null;
+        }
+
+        /** A menu segment is as wide as its widest word, so a choice does not resize it. */
+        @Override
+        protected double computePrefWidth(double height) {
+            double pref = super.computePrefWidth(height);
+            if (menu == null) {
+                return pref;
+            }
+            double now = measure(getText());
+            double widest = measure(menu.getWord());
+            for (T it : menu.getItems()) {
+                widest = Math.max(widest, measure(text(it)));
+            }
+            return Math.ceil(pref - now + widest);
+        }
+
+        private double measure(String s) {
+            Text t = new Text(s == null ? "" : s);
+            t.setFont(getFont());
+            return t.getLayoutBounds().getWidth();
         }
     }
 
@@ -363,12 +542,16 @@ public class LadSegmentedControl<T> extends Control implements LadField<T> {
 
     /** The row of segments, as wide as they are. */
     private static final class RowSkin extends SkinBase<LadSegmentedControl<?>> {
-        private final HBox row;
+        private Pane row;
 
         RowSkin(LadSegmentedControl<?> control) {
             super(control);
-            this.row = control.row;
+            this.row = control.container.get();
             getChildren().add(row);
+            control.container.addListener((o, was, now) -> {
+                row = now;
+                getChildren().setAll(now);
+            });
         }
 
         @Override
@@ -383,7 +566,7 @@ public class LadSegmentedControl<T> extends Control implements LadField<T> {
 
         @Override
         protected double computeMaxWidth(double height, double top, double right, double bottom, double left) {
-            return getSkinnable().prefWidth(height);
+            return getSkinnable().getColumns() > 0 ? Double.MAX_VALUE : getSkinnable().prefWidth(height);
         }
 
         @Override
@@ -548,5 +731,63 @@ public class LadSegmentedControl<T> extends Control implements LadField<T> {
 
     public void setHelp(String value) {
         support.help.set(value);
+    }
+
+    /** The menu segments, after the plain ones: each stands for several items behind a menu. */
+    public ObservableList<SegmentMenu<T>> getMenus() {
+        return menus;
+    }
+
+    /** Adds a menu segment showing [word] until one of [items] is chosen; returns it. */
+    public SegmentMenu<T> addMenu(String word, List<T> items) {
+        SegmentMenu<T> m = new SegmentMenu<>(word, items);
+        menus.add(m);
+        return m;
+    }
+
+    /** A picture for each plain segment, from its item; none by default. */
+    public ObjectProperty<Function<T, Node>> segmentGraphicProperty() {
+        return segmentGraphic;
+    }
+
+    public Function<T, Node> getSegmentGraphic() {
+        return segmentGraphic.get();
+    }
+
+    public void setSegmentGraphic(Function<T, Node> value) {
+        segmentGraphic.set(value);
+    }
+
+    /** Zero for a row (the default); above zero, tiles in that many columns that share the width. */
+    public IntegerProperty columnsProperty() {
+        return columns;
+    }
+
+    public int getColumns() {
+        return columns.get();
+    }
+
+    public void setColumns(int value) {
+        columns.set(value);
+    }
+
+    /** A segment that stands for several items: its word, shown until one of them is chosen, and the items. */
+    public static final class SegmentMenu<T> {
+        private final String word;
+        private final ObservableList<T> items;
+
+        public SegmentMenu(String word, List<T> items) {
+            this.word = word;
+            this.items = FXCollections.observableArrayList(items);
+        }
+
+        public String getWord() {
+            return word;
+        }
+
+        /** The items behind the menu; a change shows at once. */
+        public ObservableList<T> getItems() {
+            return items;
+        }
     }
 }

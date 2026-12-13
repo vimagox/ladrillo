@@ -228,6 +228,23 @@ zoom.validate("required", Validators.required());
   through until the answer, which is then shown.
 - For a few short words that fit in a row; for more, or longer ones, use a `LadComboBox`.
 
+One common choice and a family of others behind a menu:
+
+```java
+LadSegmentedControl<String> repeat = LadSegmentedControl.of("Once", "Once");
+repeat.addMenu("Repeat", Arrays.asList("Twice", "Three times", "Five times"));
+```
+
+The menu segment shows "Repeat" until one of its items is the value, then that item; a click, Space or Down opens its
+menu. It is as wide as its widest word.
+
+Choices easier seen than named, as tiles with a picture over the word:
+
+```java
+layout.setSegmentGraphic(arrangement -> preview(arrangement));   // a node; regions marked tile-mark take the accent
+layout.setColumns(2);                                            // 0, the default, is a row
+```
+
 ## A value stepped or typed
 
 `LadSpinner<T>` is a `LadTextField` with arrows: small moves are steps, a value far away is typed.

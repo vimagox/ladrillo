@@ -124,8 +124,8 @@ the built-in charts for many points. Worth it, but it is a library in itself.
 
 **Built early**: `Fit` (widths from texts; `design/fit.md`).
 
-**Maybe**: `ActionCard` (an in-page decision),
-`ChoiceTile` (a choice shown as a preview), `SplitToggleButton`.
+**Maybe**: `ActionCard` (an in-page decision). A choice shown as a picture and a split toggle button are
+`LadSegmentedControl`'s tiles and menu segment (built; `design/segmented-control.md`).
 
 **Not for Ladrillo**: anything about one application, wrappers that only set defaults, non-UI utilities, and test
 helpers (Abanico has its own).

@@ -58,6 +58,49 @@ public final class LadSegmentedControlVariants implements VariantSet {
         }).description("The same states with the optional Ladrillo palette: the accent and the pending fill are Plum; errors "
                 + "and warnings keep their own colours.");
 
+        row.variantWith("A menu segment", ctx -> {
+            LadSegmentedControl<String> repeat = LadSegmentedControl.of("Once", "Once");
+            repeat.addMenu("Repeat", java.util.Arrays.asList("Twice", "Three times", "Five times", "Every day"));
+            LadSegmentedControl<String> start = LadSegmentedControl.of("Now", "Now");
+            start.addMenu("Later", java.util.Arrays.asList("In 5 min", "In 15 min", "In an hour"));
+            LadSegmentedControl<String> cramped = LadSegmentedControl.of("Once", "Once");
+            cramped.addMenu("Repeat", java.util.Arrays.asList("Twice", "Three times", "Five times", "Every day"));
+            cramped.setMaxWidth(130);
+            cramped.setMinWidth(0);
+            ctx.watch("repeat", repeat.valueProperty());
+            ctx.watch("start", start.valueProperty());
+            return grid(new Object[][]{{"Repeat", repeat}, {"Start", start}, {"Cramped", cramped}});
+        }).description("The common choice on the left, the rest behind a menu: once a menu item is chosen the segment shows "
+                + "it, and choosing the left brings its word back. Down or Space opens the menu; it marks the chosen item. "
+                + "The menu side is as wide as its widest word, so a choice never resizes it.");
+
+        row.variantWith("Tiles", ctx -> {
+            ObservableValue<Number> columns = ctx.integer("Columns", 2, 0, 4);
+            LadSegmentedControl<int[]> layout = LadSegmentedControl.of(null, new StringConverter<int[]>() {
+                @Override
+                public String toString(int[] g) {
+                    return g == null ? "" : g[0] == 1 && g[1] == 1 ? "One" : g[0] + " by " + g[1];
+                }
+
+                @Override
+                public int[] fromString(String s) {
+                    return null;
+                }
+            }, java.util.Arrays.asList(new int[]{1, 1}, new int[]{1, 2}, new int[]{2, 2}, new int[]{2, 3}));
+            layout.setValue(layout.getItems().get(2));
+            layout.setSegmentGraphic(LadSegmentedControlVariants::cells);
+            layout.columnsProperty().bind(columns);
+            layout.setPrefWidth(260);
+            Button reset = new Button("Reset from code");
+            reset.setOnAction(e -> layout.setValue(layout.getItems().get(0)));
+            layout.setOnAction(ctx.handler("clicked"));
+            VBox box = new VBox(12, layout, reset);
+            box.setPadding(new Insets(16));
+            return box;
+        }).description("Each choice shown as a small picture over its word, in two columns that share the width; the "
+                + "chosen tile has an accent edge and its picture in the accent. Reset from code moves the choice without a "
+                + "click being reported. Up and Down move between rows. Columns 0 makes it a row again.");
+
         row.variantWith("Items that change", ctx -> {
             ObservableList<String> items = FXCollections.observableArrayList("Low", "Mid", "High");
             LadSegmentedControl<String> range = new LadSegmentedControl<>(items);
@@ -179,5 +222,22 @@ public final class LadSegmentedControlVariants implements VariantSet {
             grid.addRow(row++, label, node);
         }
         return grid;
+    }
+
+    /** A rows-by-columns grid of small rounded cells, marked so the chosen tile draws them in the accent. */
+    private static Node cells(int[] g) {
+        GridPane cells = new GridPane();
+        cells.setHgap(3);
+        cells.setVgap(3);
+        for (int r = 0; r < g[0]; r++) {
+            for (int c = 0; c < g[1]; c++) {
+                javafx.scene.layout.Region cell = new javafx.scene.layout.Region();
+                cell.getStyleClass().add("tile-mark");
+                cell.setPrefSize(36.0 / g[1], 22.0 / g[0]);
+                cells.add(cell, c, r);
+            }
+        }
+        cells.setMouseTransparent(true);
+        return cells;
     }
 }

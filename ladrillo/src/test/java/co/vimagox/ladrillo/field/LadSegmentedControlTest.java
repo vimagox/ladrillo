@@ -426,4 +426,109 @@ public class LadSegmentedControlTest {
             return null;
         });
     }
+
+    /** Once, or one of several repeats behind a menu, in a shown window. */
+    private static LadSegmentedControl<String> repeats(Stage[] stage) {
+        LadSegmentedControl<String> c = LadSegmentedControl.of("Once", "Once");
+        c.addMenu("Repeat", Arrays.asList("Twice", "Three times", "Five times"));
+        stage[0] = new Stage();
+        stage[0].setScene(new Scene(new VBox(c), 400, 200));
+        stage[0].show();
+        c.applyCss();
+        c.layout();
+        return c;
+    }
+
+    @Test
+    public void aMenuSegmentShowsItsWordUntilOneOfItsItemsIsChosen() throws Exception {
+        fx(() -> {
+            Stage[] stage = new Stage[1];
+            LadSegmentedControl<String> c = repeats(stage);
+            ToggleButton menu = c.segments().get(1);
+            assertTrue(menu.getStyleClass().contains("menu-segment"));
+            assertEquals("Repeat", menu.getText());
+            assertEquals("Repeat, more choices", menu.getAccessibleText());
+            double width = menu.prefWidth(-1);
+            menu.fire();
+            javafx.scene.control.ContextMenu open = c.shownMenu();
+            assertNotNull("a click opens the menu", open);
+            assertEquals(3, open.getItems().size());
+            open.getItems().get(1).fire();
+            open.hide();
+            assertEquals("Three times", c.getValue());
+            assertEquals(Collections.singletonList("Three times"), chosen(c));
+            assertTrue(c.isValid());
+            assertEquals("a choice does not resize it", width, menu.prefWidth(-1), 0.5);
+            c.segments().get(0).fire();
+            assertEquals("Once", c.getValue());
+            assertEquals("the family word comes back", "Repeat", menu.getText());
+            c.setValue("Twice");
+            assertEquals("Twice", menu.getText());
+            assertTrue(menu.isSelected());
+            stage[0].hide();
+            return null;
+        });
+    }
+
+    @Test
+    public void downOpensTheMenuAndItsRowsAreAsWideAsTheSegment() throws Exception {
+        fx(() -> {
+            Stage[] stage = new Stage[1];
+            LadSegmentedControl<String> c = repeats(stage);
+            ToggleButton menu = c.segments().get(1);
+            menu.requestFocus();
+            Event.fireEvent(menu, key(KeyCode.DOWN));
+            javafx.scene.control.ContextMenu open = c.shownMenu();
+            assertNotNull(open);
+            assertTrue(((javafx.scene.control.RadioMenuItem) open.getItems().get(0)).isSelected() == false);
+            javafx.scene.Node content = open.getSkin().getNode();
+            assertTrue("rows as wide as the segment", content.getLayoutBounds().getWidth() >= menu.getWidth() - 0.5);
+            open.hide();
+            c.setValue("Seven times");
+            assertFalse("not one of the choices", c.isValid());
+            c.getMenus().get(0).getItems().add("Seven times");
+            assertTrue(c.isValid());
+            assertEquals("Seven times", c.segments().get(1).getText());
+            stage[0].hide();
+            return null;
+        });
+    }
+
+    @Test
+    public void tilesWithPicturesInColumnsAndArrowsThatFollowTheGrid() throws Exception {
+        fx(() -> {
+            LadSegmentedControl<String> c = LadSegmentedControl.of("One", "One", "Two", "Three", "Four");
+            c.setSegmentGraphic(s -> new javafx.scene.layout.Region());
+            c.setColumns(2);
+            VBox root = new VBox(c);
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root, 400, 300));
+            stage.show();
+            root.applyCss();
+            root.layout();
+            assertTrue(has(c, "tiles"));
+            for (ToggleButton s : c.segments()) {
+                assertNotNull(s.getGraphic());
+                assertFalse("tiles are apart", s.getStyleClass().contains("left-pill")
+                        || s.getStyleClass().contains("right-pill") || s.getStyleClass().contains("center-pill"));
+            }
+            assertEquals("the width is shared", c.segments().get(0).getWidth(), c.segments().get(1).getWidth(), 0.5);
+            assertEquals(c.segments().get(0).getLayoutX(), c.segments().get(2).getLayoutX(), 0.5);
+            assertTrue(c.segments().get(2).getLayoutY() > c.segments().get(0).getLayoutY());
+            c.segments().get(0).requestFocus();
+            Event.fireEvent(c.segments().get(0), key(KeyCode.DOWN));
+            assertTrue("down goes a row down", c.segments().get(2).isFocused());
+            c.segments().get(2).fire();
+            assertEquals("Three", c.getValue());
+            c.segments().get(2).fire();
+            assertEquals("one is always chosen", "Three", c.getValue());
+            c.setColumns(0);
+            root.applyCss();
+            root.layout();
+            assertTrue(c.segments().get(0).getStyleClass().contains("left-pill"));
+            assertEquals("a row again", c.segments().get(0).getLayoutY(), c.segments().get(3).getLayoutY(), 0.5);
+            stage.hide();
+            return null;
+        });
+    }
 }

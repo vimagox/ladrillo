@@ -36,8 +36,21 @@ so none is chosen; it has no value of the app's type, no checks and no pending s
   the highlight, the border and the pending fill. The wait cursor is the row's. `LadSegmentedControlStyleTest` reads them
   back, from a chosen segment and from one that is not.
 
+- **A menu segment** (`addMenu(word, items)`, `getMenus()`): one common choice beside a family of others, as a split toggle
+  button is drawn by hand. It comes after the plain segments and is chosen when the value is one of its items, showing
+  that item's word, else its own. A click, Space or Down opens a menu of radio items, the chosen one checked, at least as
+  wide as the segment. Its preferred width is that of its widest word, so a choice never resizes it; cramped, it cuts
+  with an ellipsis. All segments share one height. The menu has its own style class, `lad-segment-menu`, and its own
+  `-fx-color`, so the chosen segment's colours never reach its rows. A screen reader hears its word and "more choices".
+- **Tiles** (`segmentGraphic`, `columns`): a choice shown as a picture. A graphic per plain segment, from its item; with
+  `columns` above zero the segments are apart, the picture above the word, in a grid whose columns share the width, and
+  Up and Down move by a row. The chosen tile has an accent edge and a pale accent fill; a region with style class
+  `tile-mark` in a picture is drawn in the accent when its tile is chosen. Ladrillo ships no pictures: a grid of cells is a
+  few lines of the app's.
+
 ## Open
 
 - Segments are as wide as their words; equal widths may read better for a few short words. To decide in the workbench.
-- The segments are the row's: an app cannot give one a graphic or a tooltip of its own yet. A segment factory waits for a
-  need.
+- A tooltip of a segment's own.
+- A row lined up with another row's segment widths: a menu segment already keeps its own width still.
+- A tree behind a menu segment: the tree picker's job.
