@@ -5,9 +5,12 @@ import co.vimagox.abanico.ComponentSpec;
 import co.vimagox.abanico.VariantSet;
 import co.vimagox.ladrillo.Motion;
 import co.vimagox.ladrillo.StateStore;
+import co.vimagox.ladrillo.diagnostics.DiagnosticReport;
 import co.vimagox.ladrillo.diagnostics.LadHeapMonitor;
 import co.vimagox.ladrillo.diagnostics.LadPulseMonitor;
 import co.vimagox.ladrillo.diagnostics.PulseWatch;
+import co.vimagox.ladrillo.diagnostics.SceneCensus;
+import co.vimagox.ladrillo.display.LadSparkline;
 import co.vimagox.ladrillo.pane.LadStatusPill;
 import javafx.application.Platform;
 import javafx.beans.value.ObservableValue;
@@ -15,9 +18,12 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Group;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -25,12 +31,16 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/** Status, diagnostics and windows: the status pill, the two monitors, the window frame and its remembered place. */
+/**
+ * Status, diagnostics and windows: the status pill, the two monitors and their history, the diagnostic report, the
+ * splash, the window frame and its remembered place.
+ */
 public final class WindowVariants implements VariantSet {
 
     /** Ladrillo's, so another workbench that has these variants from a jar shows them in a group of that name. */
@@ -120,6 +130,9 @@ public final class WindowVariants implements VariantSet {
                 + "its tooltip; the watchdog's report shows where the thread was. Click the monitor to reset it. The "
                 + "memory pill reads the heap; click it to collect.");
 
+        report(catalog);
+        splashes(catalog);
+
         ComponentSpec frame = catalog.component("Windows", "LadWindowFrame")
                 .description("A frameless window that looks like a card: rounded corners, a border above the content, a "
                         + "soft shadow; moved by its header, resized by its edges, square where transparency is missing.");
@@ -207,6 +220,175 @@ public final class WindowVariants implements VariantSet {
             return box;
         }).description("Red is the saved place, green where it goes now, grey the screens. Move it off the screen, above "
                 + "its top, or onto a screen that is not there.");
+    }
+
+    /** How a start ends, in the splash's variants. */
+    enum Ending {
+        FINISHES, FAILS_AT_THE_SECOND_STEP
+    }
+
+    private static Node logo() {
+        ImageView v = new ImageView(new Image(WindowVariants.class.getResourceAsStream(
+                "/co/vimagox/ladrillo/workbench/ladrillo-logo.png")));
+        v.setFitHeight(36);
+        v.setPreserveRatio(true);
+        v.setSmooth(true);
+        return v;
+    }
+
+    /** A splash with three steps of a second each, which report how far they have got; the second fails if asked. */
+    private static LadSplash kitchen(boolean steps, boolean fail) {
+        LadSplash s = new LadSplash("Kitchen", logo());
+        s.setVersion("2.1");
+        s.setShowSteps(steps);
+        String[] names = {"Reading recipes", "Weighing flour", "Warming the oven"};
+        for (int i = 0; i < names.length; i++) {
+            boolean failing = fail && i == 1;
+            s.addStep(names[i], p -> {
+                for (int k = 1; k <= 10; k++) {
+                    Thread.sleep(90);
+                    if (failing && k == 6) {
+                        throw new java.io.IOException("The scales did not answer");
+                    }
+                    p.accept(k / 10.0);
+                }
+            });
+        }
+        return s;
+    }
+
+    private static void splashes(Catalog catalog) {
+        ComponentSpec splash = catalog.component("Windows", "LadSplash")
+                .description("The window an app shows while it starts: its logo, name and version, the step it is on "
+                        + "and how far it has got. The steps run off the UI thread; a failed one says why and offers "
+                        + "its details.");
+        splash.variantWith("In the page", ctx -> {
+            ObservableValue<Boolean> steps = ctx.bool("List the steps", true);
+            ObservableValue<Ending> ending = ctx.choice("The start", Ending.FINISHES);
+            VBox holder = new VBox();
+            holder.setStyle("-fx-border-color: -fx-box-border;");
+            holder.setMaxWidth(Region.USE_PREF_SIZE);
+            Label after = new Label();
+            Button again = new Button("Start again");
+            Runnable run = () -> {
+                LadSplash s = kitchen(steps.getValue(), ending.getValue() != Ending.FINISHES);
+                s.setOnDone(() -> after.setText("Done: the app would show its main window now."));
+                s.setOnFailed(e -> after.setText("Closed after: " + e.getMessage()));
+                after.setText("");
+                holder.getChildren().setAll(s);
+                s.start();
+            };
+            again.setOnAction(e -> run.run());
+            steps.addListener(o -> run.run());
+            ending.addListener(o -> run.run());
+            run.run();
+            VBox box = new VBox(10, holder, new HBox(10, again, after));
+            box.setPadding(new Insets(16));
+            return box;
+        }).description("The steps take a second each and report how far they have got. With the steps listed, each has a "
+                + "mark: a ring before it runs, the accent while it runs, a check when done, a cross when it failed. "
+                + "Make it fail: the status says which step and why, in red, with Copy details and Close.");
+
+        splash.variant("One step that does not say how far", () -> {
+            LadSplash s = new LadSplash("Kitchen", logo());
+            s.setVersion("2.1");
+            s.setMinimumTime(Duration.seconds(3));
+            s.addStep("Opening the pantry", p -> Thread.sleep(2500));
+            VBox holder = new VBox(s);
+            holder.setStyle("-fx-border-color: -fx-box-border;");
+            holder.setMaxWidth(Region.USE_PREF_SIZE);
+            s.start();
+            VBox box = new VBox(holder);
+            box.setPadding(new Insets(16));
+            return box;
+        }).description("A single step that never reports: the bar moves back and forth until it ends, and the splash "
+                + "stays its three seconds.");
+
+        splash.variantWith("As the app's first window", ctx -> {
+            ObservableValue<Ending> ending = ctx.choice("The start", Ending.FINISHES);
+            ObservableValue<Boolean> motion = ctx.bool("Motion", true);
+            motion.addListener((o, was, now) -> Motion.setEnabled(now));
+            Button open = new Button("Start the app");
+            open.setOnAction(e -> {
+                LadSplash s = kitchen(false, ending.getValue() != Ending.FINISHES);
+                s.setOnDone(() -> {
+                    Stage main = new Stage();
+                    main.setTitle("Kitchen");
+                    Button close = new Button("Close");
+                    close.setOnAction(a -> main.close());
+                    VBox page = new VBox(12, new Label("The app's main window."), close);
+                    page.setPadding(new Insets(24));
+                    main.setScene(new javafx.scene.Scene(page, 360, 160));
+                    main.show();
+                });
+                s.show();
+            });
+            Label note = new Label("A frameless card in the middle of the screen, which fades into the main window.");
+            note.setWrapText(true);
+            note.setMaxWidth(320);
+            VBox box = new VBox(10, open, note);
+            box.setPadding(new Insets(16));
+            return box;
+        }).description("Open it over a light and a dark desktop. With motion off it closes without fading.");
+    }
+
+    private static void report(Catalog catalog) {
+        ComponentSpec report = catalog.component("Diagnostics", "DiagnosticReport")
+                .description("What a bug report needs about where the app ran, as text: Java and JavaFX, the system, "
+                        + "the screens and their scale, memory and the collectors, the windows and their nodes. Nothing "
+                        + "about the person.");
+        report.variant("History, nodes and the report", () -> {
+            PulseWatch watch = new PulseWatch();
+            LadPulseMonitor pulse = new LadPulseMonitor(watch);
+            LadSparkline gaps = new LadSparkline(watch.getHistory());
+            gaps.setMin(0);
+            gaps.setAccessibleText("Largest gap of each second");
+            LadHeapMonitor heap = new LadHeapMonitor();
+            heap.setInterval(Duration.seconds(1));
+            LadSparkline memory = new LadSparkline(heap.getHistory());
+            memory.setMin(0);
+            pulse.sceneProperty().addListener((o, was, now) -> {
+                if (now == null) {
+                    watch.stop();
+                } else {
+                    watch.start();
+                }
+            });
+            VBox pile = new VBox();
+            Label census = new Label();
+            Runnable count = () -> census.setText(SceneCensus.take().isComplete()
+                    ? SceneCensus.take().getNodeCount() + " nodes in all the windows"
+                    : SceneCensus.countNodes(pile) + " nodes in the pile (this JavaFX cannot list windows)");
+            Button add = new Button("Add 2,000 nodes");
+            add.setOnAction(e -> {
+                for (int i = 0; i < 200; i++) {
+                    pile.getChildren().add(new HBox(new Region(), new Region(), new Region(), new Region(),
+                            new Region(), new Region(), new Region(), new Region(), new Region()));
+                }
+                count.run();
+            });
+            Button drop = new Button("Let them go");
+            drop.setOnAction(e -> {
+                pile.getChildren().clear();
+                count.run();
+            });
+            TextArea text = new TextArea();
+            text.setEditable(false);
+            text.setPrefRowCount(12);
+            text.setAccessibleText("The diagnostic report");
+            Button collect = new Button("Read the report");
+            collect.setOnAction(e -> text.setText(DiagnosticReport.collect().add(watch).toString()));
+            Button copy = new Button("Copy it");
+            copy.setOnAction(e -> DiagnosticReport.collect().add(watch).copyToClipboard());
+            count.run();
+            HBox monitors = new HBox(8, pulse, gaps, heap, memory);
+            monitors.setAlignment(Pos.CENTER_LEFT);
+            VBox box = new VBox(10, monitors, new HBox(8, add, drop, census), new HBox(8, collect, copy), text);
+            box.setPadding(new Insets(16));
+            return box;
+        }).description("Each monitor with its history beside it: the largest gap of each second, and the memory read "
+                + "each second. Add nodes and let them go: the count follows; a count that only grows is a leak. The "
+                + "report shows what a bug report would carry.");
     }
 
     private static Rectangle box(Rectangle2D r, double scale, Color fill, Color stroke) {

@@ -1,0 +1,15 @@
+/* LadSparkline: a thin line in the accent, the last value a dot. */
+.lad-sparkline {
+    -fx-padding: 2;
+}
+
+.lad-sparkline > .line {
+    -fx-stroke: -fx-accent;
+    -fx-stroke-width: 1.25;
+    -fx-stroke-line-join: round;
+    -fx-fill: null;
+}
+
+.lad-sparkline > .end {
+    -fx-fill: -fx-accent;
+}

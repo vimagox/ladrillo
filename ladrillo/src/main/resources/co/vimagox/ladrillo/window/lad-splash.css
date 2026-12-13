@@ -1,0 +1,94 @@
+/* LadSplash: a picture, the name and version, the step and a bar; each step listed with a mark when asked. */
+.lad-splash {
+    -lad-success: #2E7D32;
+    -lad-error: #C62828;
+    -fx-padding: 2em 2.4em 1.6em 2.4em;
+    -fx-min-width: 26em;
+    -fx-pref-width: 26em;
+}
+
+.lad-splash > .content {
+    -fx-spacing: 0.6em;
+    -fx-alignment: top-left;
+}
+
+.lad-splash .picture {
+    -fx-alignment: center-left;
+    -fx-padding: 0 0 0.6em 0;
+}
+
+.lad-splash .title {
+    -fx-font-size: 1.6em;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-background-color;
+}
+
+.lad-splash .version {
+    -fx-text-fill: derive(-fx-text-background-color, 45%);
+}
+
+.lad-splash .status {
+    -fx-padding: 0.8em 0 0 0;
+    -fx-text-fill: -fx-text-background-color;
+}
+
+.lad-splash:failed .status {
+    -fx-text-fill: -lad-error;
+}
+
+.lad-splash .steps {
+    -fx-spacing: 0.3em;
+    -fx-padding: 0.4em 0 0 0;
+}
+
+.lad-splash .step {
+    -fx-spacing: 0.5em;
+}
+
+.lad-splash .step > .label {
+    -fx-text-fill: derive(-fx-text-background-color, 45%);
+}
+
+.lad-splash .step:running > .label,
+.lad-splash .step:done > .label {
+    -fx-text-fill: -fx-text-background-color;
+}
+
+.lad-splash .step:failed > .label {
+    -fx-text-fill: -lad-error;
+}
+
+/* pending: a ring; running: the accent; done: a check; failed: a cross */
+.lad-splash .step > .mark {
+    -fx-min-width: 0.8em;
+    -fx-min-height: 0.8em;
+    -fx-max-width: 0.8em;
+    -fx-max-height: 0.8em;
+    -fx-background-color: derive(-fx-text-background-color, 60%), -fx-background;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 1em;
+}
+
+.lad-splash .step:running > .mark {
+    -fx-background-color: -fx-accent;
+    -fx-background-insets: 0;
+}
+
+.lad-splash .step:done > .mark {
+    -fx-shape: "M1,5 L4,8 L9,2 L10,3 L4,10 L0,6 Z";
+    -fx-background-color: -lad-success;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+}
+
+.lad-splash .step:failed > .mark {
+    -fx-shape: "M1,0 L5,4 L9,0 L10,1 L6,5 L10,9 L9,10 L5,6 L1,10 L0,9 L4,5 L0,1 Z";
+    -fx-background-color: -lad-error;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+}
+
+.lad-splash .failure {
+    -fx-spacing: 0.5em;
+    -fx-padding: 0.6em 0 0 0;
+}

@@ -14,6 +14,8 @@ import javafx.beans.property.ReadOnlyLongWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.css.PseudoClass;
 import javafx.util.Duration;
 
@@ -21,7 +23,8 @@ import javafx.util.Duration;
  * How much memory is in use, as a status pill: "320 of 2048 MB", refreshed every few seconds while it is in a scene. A
  * warning above {@link #highAtProperty() highAt} of the most (and the pseudo-class {@code :high}). With
  * {@link #collectOnClickProperty() collectOnClick}, a click asks the runtime to collect, on a thread of its own so the UI
- * never waits, then refreshes, to see how much is really in use.
+ * never waits, then refreshes, to see how much is really in use. Its tooltip counts the collections and the time they
+ * took; {@link #getHistory()} keeps the last readings, for a {@code LadSparkline} beside it.
  *
  * <p>Style class {@code lad-heap-monitor} (and {@code lad-status-pill}).
  */
@@ -30,11 +33,18 @@ public class LadHeapMonitor extends LadStatusPill {
     private static final PseudoClass HIGH = PseudoClass.getPseudoClass("high");
     private static final long MB = 1024 * 1024;
 
+    /** How many readings {@link #getHistory()} keeps. */
+    public static final int HISTORY = 60;
+
     private final ReadOnlyLongWrapper used = new ReadOnlyLongWrapper(this, "used");
     private final ReadOnlyLongWrapper max = new ReadOnlyLongWrapper(this, "max");
     private final ObjectProperty<Duration> interval = new SimpleObjectProperty<>(this, "interval", Duration.seconds(5));
     private final DoubleProperty highAt = new SimpleDoubleProperty(this, "highAt", 0.85);
     private final BooleanProperty collectOnClick = new SimpleBooleanProperty(this, "collectOnClick");
+    private final ReadOnlyLongWrapper collections = new ReadOnlyLongWrapper(this, "collections");
+    private final ReadOnlyLongWrapper collectingMillis = new ReadOnlyLongWrapper(this, "collectingMillis");
+    private final ObservableList<Number> history = FXCollections.observableArrayList();
+    private final ObservableList<Number> historyView = FXCollections.unmodifiableObservableList(history);
     private final Timeline timer = new Timeline();
 
     public LadHeapMonitor() {
@@ -46,7 +56,6 @@ public class LadHeapMonitor extends LadStatusPill {
         sceneProperty().addListener((o, was, now) -> restart());
         highAt.addListener(o -> show());
         collectOnClick.addListener((o, was, now) -> setOnAction(now ? e -> collect() : null));
-        setDetails(Words.get("monitor.heapDetails"));
         refresh();
     }
 
@@ -64,6 +73,18 @@ public class LadHeapMonitor extends LadStatusPill {
         Runtime r = Runtime.getRuntime();
         max.set(r.maxMemory());
         used.set(r.totalMemory() - r.freeMemory());
+        long n = 0;
+        long ms = 0;
+        for (Jvm.Collector c : Jvm.collectors()) {
+            n += c.count;
+            ms += c.millis;
+        }
+        collections.set(n);
+        collectingMillis.set(ms);
+        history.add(used.get() / (double) MB);
+        if (history.size() > HISTORY) {
+            history.remove(0, history.size() - HISTORY);
+        }
         show();
     }
 
@@ -73,6 +94,8 @@ public class LadHeapMonitor extends LadStatusPill {
         setLabel(Words.get("monitor.heap", used.get() / MB, m / MB));
         setStatus(high ? Status.WARNING : Status.NEUTRAL);
         pseudoClassStateChanged(HIGH, high);
+        setDetails(Words.get("monitor.heapDetails") + "\n" + Words.get("monitor.collections", collections.get(),
+                collectingMillis.get()));
     }
 
     /** Asks the runtime to collect, off the UI thread, then refreshes. */
@@ -89,6 +112,24 @@ public class LadHeapMonitor extends LadStatusPill {
     /** The memory in use at the last refresh, in bytes. */
     public ReadOnlyLongProperty usedProperty() {
         return used.getReadOnlyProperty();
+    }
+
+    /**
+     * How many collections the runtime has made since it started, of every collector, at the last refresh; 0 where the
+     * runtime does not say.
+     */
+    public ReadOnlyLongProperty collectionsProperty() {
+        return collections.getReadOnlyProperty();
+    }
+
+    /** How long the collections took in all, in milliseconds, at the last refresh. */
+    public ReadOnlyLongProperty collectingMillisProperty() {
+        return collectingMillis.getReadOnlyProperty();
+    }
+
+    /** The memory in use at each refresh, in MB, the oldest first: the last {@link #HISTORY}, for a {@code LadSparkline}. */
+    public ObservableList<Number> getHistory() {
+        return historyView;
     }
 
     /** The most memory the runtime will use, in bytes. */

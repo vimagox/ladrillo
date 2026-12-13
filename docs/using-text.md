@@ -1,0 +1,50 @@
+# Fonts, text zoom and the font picker
+
+The design is in [`design/text.md`](../design/text.md).
+
+## An app's own font
+
+Load it before the stylesheets that use it are applied, in `init()` or at the start of `start()`:
+
+```java
+String inter = Fonts.load(MyApp.class, "fonts/Inter-Regular.ttf", "fonts/Inter-Bold.ttf");
+scene.getRoot().setStyle("-fx-font-family: \"" + inter + "\";");
+```
+
+A missing face, or one that is not a font, throws with its name. Whether a family really has a bold or an italic face:
+
+```java
+if (!Fonts.hasBold(inter)) { ... }      // bold would be drawn regular
+```
+
+The first of several families the system has (a stylesheet cannot list fallbacks):
+
+```java
+String mono = Fonts.firstAvailable("JetBrains Mono", "Menlo", "Consolas", "Monospaced");
+```
+
+## Larger text for the whole window
+
+```java
+TextZoom zoom = new TextZoom(StateStore.preferences(MyApp.class), "textZoom");
+zoom.attach(mainScene);
+zoom.attach(settingsDialog.getScene());   // the app's windows share one zoom
+```
+
+Ctrl (Cmd on a Mac) with plus, minus and zero. `zoomIn()`, `zoomOut()` and `reset()` are for a menu; `scaleProperty()`
+for a setting. Size things in `em` and they grow with the text.
+
+## Picking a font
+
+```java
+LadFontPicker family = new LadFontPicker();            // every family, the app's loaded ones included
+LadSpinner<Integer> size = LadSpinner.forInteger(6, 72);
+size.setUnit("px");
+LadSegmentedControl<String> weight = LadSegmentedControl.of("Regular", "Regular", "Bold");
+preview.fontProperty().bind(Bindings.createObjectBinding(() -> Font.font(family.getValue(),
+        "Bold".equals(weight.getValue()) ? FontWeight.BOLD : FontWeight.NORMAL, size.getValue()),
+        family.valueProperty(), size.valueProperty(), weight.valueProperty()));
+```
+
+`new LadFontPicker(families)` offers the app's own few. It is a `LadComboBox`: `validate`, `Submission.attach` and the
+rest work as they do there. Type a family's first letters to jump to it.

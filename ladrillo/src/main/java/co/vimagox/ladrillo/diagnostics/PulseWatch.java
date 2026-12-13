@@ -12,6 +12,8 @@ import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.SimpleDoubleProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 import java.util.function.Consumer;
 
@@ -29,6 +31,9 @@ import java.util.function.Consumer;
  * called on the watchdog's.
  */
 public final class PulseWatch {
+
+    /** How many seconds {@link #getHistory()} keeps. */
+    public static final int HISTORY = 60;
 
     /** How the UI thread is doing. */
     public enum Level {
@@ -79,6 +84,10 @@ public final class PulseWatch {
             frame(now);
         }
     };
+    private final ObservableList<Number> history = FXCollections.observableArrayList();
+    private final ObservableList<Number> historyView = FXCollections.unmodifiableObservableList(history);
+    private long secondStart = -1;
+    private double secondMax;
     private volatile long lastFrame = -1;
     private volatile boolean reported;
     private volatile Thread uiThread;
@@ -92,6 +101,8 @@ public final class PulseWatch {
         }
         uiThread = Thread.currentThread();
         lastFrame = -1;
+        secondStart = -1;
+        secondMax = 0;
         timer.start();
         running.set(true);
         startWatchdog();
@@ -110,6 +121,7 @@ public final class PulseWatch {
 
     /** Clears the largest gap and the count, without stopping. */
     public void reset() {
+        history.clear();
         maxGap.set(0);
         stallCount.set(0);
         level.set(Level.OK);
@@ -123,6 +135,15 @@ public final class PulseWatch {
             if (ms > maxGap.get()) {
                 maxGap.set(ms);
             }
+            secondMax = Math.max(secondMax, ms);
+            if (now - secondStart >= 1_000_000_000L) {
+                history.add(secondMax);
+                if (history.size() > HISTORY) {
+                    history.remove(0, history.size() - HISTORY);
+                }
+                secondStart = now;
+                secondMax = 0;
+            }
             if (ms > stallAfter.get()) {
                 stallCount.set(stallCount.get() + 1);
                 level.set(Level.STALLED);
@@ -131,6 +152,9 @@ public final class PulseWatch {
             } else {
                 level.set(Level.OK);
             }
+        }
+        if (secondStart < 0) {
+            secondStart = now;
         }
         lastFrame = now;
         reported = false;
@@ -192,6 +216,14 @@ public final class PulseWatch {
 
     public double getGap() {
         return gap.get();
+    }
+
+    /**
+     * The largest gap of each second while running, in milliseconds, the oldest first: the last {@link #HISTORY}
+     * seconds, for a {@code LadSparkline}. A stall is the second it ended in.
+     */
+    public ObservableList<Number> getHistory() {
+        return historyView;
     }
 
     /** The largest gap since the start or the last {@link #reset()}, in milliseconds. */

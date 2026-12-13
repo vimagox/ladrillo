@@ -28,6 +28,57 @@ public final class DisplayVariants implements VariantSet {
 
     @Override
     public void describe(Catalog catalog) {
+        ComponentSpec sparkline = catalog.component("Display", "LadSparkline")
+                .description("A small line of recent values beside a number: whether it climbs, falls or holds. No axes; "
+                        + "the last value is a dot; a screen reader hears the last, lowest and highest.");
+        sparkline.variant("Shapes", () -> {
+            javafx.collections.ObservableList<Number> rising = javafx.collections.FXCollections.observableArrayList(
+                    12, 14, 13, 17, 19, 18, 23, 26);
+            javafx.collections.ObservableList<Number> falling = javafx.collections.FXCollections.observableArrayList(
+                    80, 76, 77, 70, 64, 66, 58, 51);
+            javafx.collections.ObservableList<Number> flat = javafx.collections.FXCollections.observableArrayList(
+                    40, 40, 40, 40);
+            javafx.collections.ObservableList<Number> fixed = javafx.collections.FXCollections.observableArrayList(
+                    52, 55, 51, 54, 53);
+            LadSparkline pinned = new LadSparkline(fixed);
+            pinned.setMin(0);
+            pinned.setMax(100);
+            return grid(new Object[][]{{"Dough rising (%)", new LadSparkline(rising)},
+                    {"Flour left (kg)", new LadSparkline(falling)}, {"Oven, steady (min)", new LadSparkline(flat)},
+                    {"Humidity, 0 to 100 %", pinned}});
+        }).description("Each scaled to its own values, but the last, whose range is fixed at 0 to 100 so a small "
+                + "change reads as small. A steady value is a line through the middle.");
+
+        sparkline.variantWith("Live", ctx -> {
+            ObservableValue<Number> keep = ctx.integer("Values kept", 40, 5, 120);
+            javafx.collections.ObservableList<Number> values = javafx.collections.FXCollections.observableArrayList();
+            LadSparkline line = new LadSparkline(values);
+            line.setPrefSize(160, 32);
+            Label last = new Label();
+            Random random = new Random(3);
+            double[] v = {500};
+            Timeline t = new Timeline(new KeyFrame(Duration.millis(200), e -> {
+                v[0] = Math.max(0, v[0] + random.nextGaussian() * 20);
+                values.add(Math.round(v[0]));
+                while (values.size() > keep.getValue().intValue()) {
+                    values.remove(0);
+                }
+                last.setText(Math.round(v[0]) + " g");
+            }));
+            t.setCycleCount(Timeline.INDEFINITE);
+            line.sceneProperty().addListener((o, was, now) -> {
+                if (now == null) {
+                    t.stop();
+                } else {
+                    t.play();
+                }
+            });
+            javafx.scene.layout.HBox row = new javafx.scene.layout.HBox(10, new Label("Dough on the scale"), line, last);
+            row.setAlignment(Pos.CENTER_LEFT);
+            row.setPadding(new Insets(16));
+            return row;
+        }).description("A reading five times a second, the oldest dropped past the number kept.");
+
         ComponentSpec readout = catalog.component("Display", "LadReadout")
                 .description("A value shown, not typed: drawn as a read-only field, so it lines up with the fields beside it; "
                         + "its digits hold still as it changes; it says whether the value is known. It can be copied, and a "

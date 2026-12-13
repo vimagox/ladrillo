@@ -1,6 +1,6 @@
 # Display: values shown, not typed
 
-Built: `LadReadout`, `LadSteadyDigits` and `LadInfoLabel`, in `co.vimagox.ladrillo.display`.
+Built: `LadReadout`, `LadSteadyDigits`, `LadInfoLabel` and `LadSparkline`, in `co.vimagox.ladrillo.display`.
 
 ## The need
 
@@ -68,3 +68,17 @@ its text comes later. `cut` is a read-only property, worked out at each layout.
 - The info label has no stylesheet of its own: JavaFX uses the nearest user-agent stylesheet up the tree, so with one, a
   notice bar could not colour its text. Its glyph is the text's colour at 55 %, set from code, so CSS still overrides it.
 - The pale parts were first at 45 %, below 4.5:1 on a read-only fill; they are at 30 %, also for the units of the fields.
+
+## `LadSparkline`
+
+**The need.** Beside a number, whether it climbs, falls or holds: the last minute of memory, of a reading, of a queue.
+A chart is too much: axes, labels, legend and room.
+
+**Not in JavaFX.** `LineChart`, which is a chart, slow with many points and large however it is styled.
+
+**The design.** A region with a polyline and a dot for the last value, over a list the app keeps (a monitor's history),
+drawn oldest first across the width; the range is the values' own, or a fixed `min` and `max` so a small change reads
+as small. In the accent, as a theme sets it. A screen reader hears the last, the lowest and the highest values.
+
+**Decided.** The app's list, not the sparkline's: the history belongs to whatever measures it, and several views can
+share it. No area under the line and no axes: when it needs them it is a plot, which is for `ladrillo-plot`.

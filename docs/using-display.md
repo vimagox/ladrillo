@@ -54,3 +54,13 @@ copies.setDetails("Copies are made every night and kept for thirty days.");
 
 When the text is cut, or there are details, an info glyph shows at the right and the tooltip has the whole. It never
 widens its column and is one line tall even when empty. `.lad-info-label > .info-glyph` styles the glyph.
+
+## `LadSparkline`: the last values, at a glance
+
+```java
+ObservableList<Number> load = FXCollections.observableArrayList();   // the app adds, and drops the oldest
+LadSparkline line = new LadSparkline(load);
+line.setMin(0);                                                       // a fixed range; NaN for the values' own
+```
+
+`.lad-sparkline > .line` is the stroke, `.end` the last value's dot; both are `-fx-accent` by default.

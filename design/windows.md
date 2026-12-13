@@ -1,7 +1,8 @@
 # Windows, diagnostics and the status pill
 
-Built: `WindowGeometry` and `LadWindowFrame` in `co.vimagox.ladrillo.window`; `PulseWatch`, `LadPulseMonitor` and
-`LadHeapMonitor` in `co.vimagox.ladrillo.diagnostics`; `LadStatusPill` in `co.vimagox.ladrillo.pane`.
+Built: `WindowGeometry`, `LadWindowFrame` and `LadSplash` in `co.vimagox.ladrillo.window`; `PulseWatch`,
+`LadPulseMonitor`, `LadHeapMonitor`, `SceneCensus` and `DiagnosticReport` in `co.vimagox.ladrillo.diagnostics`;
+`LadStatusPill` in `co.vimagox.ladrillo.pane`.
 
 ## `WindowGeometry`
 
@@ -40,6 +41,30 @@ no radius and no shadow. `-lad-window-radius` and `-lad-window-border` for a the
 **Left out.** Close, minimize and maximize buttons: each app draws its own header; a frame that drew them would be
 undone by every app.
 
+## `LadSplash`
+
+**The need.** An app that takes a few seconds to start shows something at once: its logo, name and version, what it is
+doing and how far it has got. Each app writes it again: the work off the UI thread, progress across several steps, a
+minimum time so a quick start does not flash, a fade into the main window, and, the part most get wrong, a failed start
+that says why instead of a splash that stays forever or a window that never comes.
+
+**Not in JavaFX.** Two halves. The JVM's `-splash:` (in the jar's manifest) shows a picture before JavaFX is up, the
+fastest there is, but only a picture, and it must be closed. JavaFX's `Preloader` needs a launcher of its own and fits
+badly with `Application.launch`.
+
+**The design.** A region (the picture, the name, the version, the status, a bar; the steps listed with a mark each when
+asked) and `addStep(name, work)`: each step's work runs on one thread of the splash's, in order, and may report how far
+it has got. The bar is the steps done plus the current one's share; a single step that does not report leaves the bar
+unknown. `show()` puts it in a `LadWindowFrame` of its own, centred, and starts; `start()` is for an app that places it
+itself. When the steps are done and `minimumTime` (a second) has passed, it fades (through `Motion`), closes, and calls
+`onDone` on the UI thread. A step that throws stops the start: the status says which step and why, in red, with Copy
+details (the error and a `DiagnosticReport`) and Close, which calls `onFailed`. `closeImageSplash()` closes the
+`-splash:` picture, through reflection so a runtime without the desktop module still runs; `setClosesImageSplash(true)`
+does it once the splash's window is up.
+
+**Decided.** Steps, not a `Task`: a start is a list of things with names, and the names are what the person reads. No
+cancel: a start that cannot finish fails.
+
 ## `PulseWatch`, `LadPulseMonitor` and `LadHeapMonitor`
 
 **The need.** A small, always-visible sign that the UI thread keeps up, and of memory: the gap between frames, the
@@ -56,6 +81,28 @@ seconds while in a scene, a warning above 85 %, and a click that asks the runtim
 
 **Decided.** A running watch makes JavaFX draw every frame, so a monitor made without a watch counts only while it is in
 a scene.
+
+**Added: the collectors and a history.** `LadHeapMonitor`'s tooltip counts the collections the runtime has made and the
+time they took, read from `java.lang.management` through reflection, so a runtime made without that module reads
+nothing and still runs. `PulseWatch.getHistory()` keeps the largest gap of each of the last 60 seconds, and
+`LadHeapMonitor.getHistory()` the last 60 readings, for a `LadSparkline` beside each: a slow climb shows.
+
+## `SceneCensus` and `DiagnosticReport`
+
+**The need.** The JavaFX signs of a leak are windows that stay and nodes that grow as the person opens and closes the
+same view; a profiler shows objects, not windows and scene graphs. And a bug report needs the same facts each time:
+the Java and JavaFX versions, the system, the screens and their scale, memory, the collectors, the UI thread's stalls.
+
+**Not in JavaFX.** `Window.getWindows()`, from JavaFX 9.
+
+**The design.** `SceneCensus.take()` counts each window's nodes, the parts of controls' skins included; on JavaFX 8,
+which cannot list windows, it says it is not complete, and `SceneCensus.of(windows)` counts the windows the app gives.
+`DiagnosticReport.collect()` is the report as sections of lines; `add(section, text)` adds the app's own,
+`add(watch)` a pulse watch's gaps and stalls; `toString()` is the text, `copyToClipboard()` puts it there. It holds
+nothing about the person: no user name, no home folder, no paths.
+
+**Left out.** Heap dumps, allocation and profiling: Java Flight Recorder, Mission Control and VisualVM do them, and
+better. Ladrillo shows what an app shows its users and support; the tools are for the developer.
 
 ## `LadStatusPill`
 

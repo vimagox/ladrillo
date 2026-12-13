@@ -87,7 +87,7 @@ The needs, by the release they would go into:
   `design/inline-edit.md`).
 - **Display** (package `.display`; `design/display.md`; built): `LadReadout`, a value shown as a read-only field, with
   its unit and how fresh it is; `LadSteadyDigits`, a number whose digits don't move as it changes; `LadInfoLabel`, one
-  line that never wraps, with the whole text in a tooltip when it is cut.
+  line that never wraps, with the whole text in a tooltip when it is cut; `LadSparkline`, a small line of recent values.
 - `LadLabel` and `LabelColumn`: a field's label with a qualifier, a reference and help, following its field, and labels
   lined up across boxes (built; `design/label.md`).
 - `LadBusyOverlay`: a veil and a spinner over a node while something runs (built; `design/overlays.md`).
@@ -120,6 +120,12 @@ The needs, by the release they would go into:
 - `LadPulseMonitor`, `LadHeapMonitor` over `PulseWatch`: small indicators that the UI thread is keeping up, and of
   memory (built).
 - `LadStatusPill`: a status bar entry, which the monitors are (built).
+- `LadSplash`: the window an app shows while it starts, with its steps, progress and a failure that says why (built;
+  `design/windows.md`).
+- `SceneCensus` and `DiagnosticReport`: windows and their nodes, and what a bug report needs about where the app ran;
+  the monitors count the collections and keep a history for a `LadSparkline` (built).
+- `Fonts`, `TextZoom` and `LadFontPicker`: an app's own fonts loaded and checked, larger text for a whole window, and a
+  font family picked by its look (built; `design/text.md`).
 
 **A module of its own, later: `ladrillo-plot`**: a canvas plot with traces, axes, zoom and pan, much faster than
 the built-in charts for many points. Worth it, but it is a library in itself.
@@ -130,7 +136,11 @@ the built-in charts for many points. Worth it, but it is a library in itself.
 `LadSegmentedControl`'s tiles and menu segment (built; `design/segmented-control.md`).
 
 **Not for Ladrillo**: anything about one application, wrappers that only set defaults, non-UI utilities, and test
-helpers (Abanico has its own).
+helpers (Abanico has its own). Installers: building them (`jpackage`, signing, notarizing) happens at build time, and
+belongs in a Gradle plugin or an app template beside Abanico's, not in a library of components. What an installed app
+needs at run time may come to Ladrillo: the folder for its data on each system, one running copy that brings the first
+to the front, a notice of a newer version. Profiling (heap dumps, allocation) is for Java Flight Recorder, Mission
+Control and VisualVM.
 
 ## Phases
 
