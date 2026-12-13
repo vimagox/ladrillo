@@ -21,6 +21,7 @@ Nothing is released yet. [`docs/using-fields.md`](docs/using-fields.md) shows ho
 [`docs/using-motion.md`](docs/using-motion.md) shows `Motion`'s switch and moves.
 [`docs/using-trees.md`](docs/using-trees.md) shows `TreeSource`, `TreeFeel`, `LadColumnBrowser` and `LadTreePicker`.
 [`docs/using-layout.md`](docs/using-layout.md) shows `ScrollFades`, `LadCardGrid`, `LadSidebar`, `LadHint` and `LadCoachMark`.
+[`docs/using-windows.md`](docs/using-windows.md) shows `WindowGeometry`, `LadWindowFrame`, `LadStatusPill` and the monitors.
 [`docs/languages.md`](docs/languages.md) shows how the components speak another language (English and Spanish are in).
 [`design/direction.md`](design/direction.md) says what Ladrillo is and how its components are layered;
 [`PLAN.md`](PLAN.md) says what comes when.

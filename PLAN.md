@@ -30,7 +30,7 @@ the logo is the L of bricks).
    through one class.
 2. **Names with the `Lad` prefix**, as Swing's `J`: `LadTextField`, `LadSearchField`, `LadSegmentedControl`. A field extends
    its JavaFX control and never breaks what the parent promises. Packages by kind (`co.vimagox.ladrillo.field`, `.submit`, `.search`,
-   `.pane`, `.overlay`, `.tree`, `.motion`, `.window`). The needs below keep their short names; each gets the prefix.
+   `.pane`, `.overlay`, `.nav`, `.tree`, `.window`, `.diagnostics`). The needs below keep their short names; each gets the prefix.
 3. **Styled with CSS only, themable.** Each component brings its stylesheet (`getUserAgentStylesheet()`), with style classes
    and pseudo-classes documented. Colours are looked up from Modena's `-fx-accent`, `-fx-base` and `-fx-background`, so a
    component fits any app; the Ladrillo palette (`-ladrillo-*`) is an optional theme the site and the demos use.
@@ -113,17 +113,18 @@ The needs, by the release they would go into:
 - `NavHistory`: back, forward, recent and pinned places, as a model with no UI (built; `design/navigation.md`).
 
 **0.4, windows and diagnostics**
-- `WindowGeometry`: a window opens where it was, on a screen that still exists.
-- `FramelessWindow`: rounded corners, a border and a shadow for an undecorated stage.
-- `PulseMonitor`, `HeapMonitor`: small indicators that the UI thread is keeping up,
-  and of memory.
+- `WindowGeometry`: a window opens where it was, on a screen that still exists (built; `design/windows.md`).
+- `LadWindowFrame`: rounded corners, a border and a shadow for an undecorated stage (built).
+- `LadPulseMonitor`, `LadHeapMonitor` over `PulseWatch`: small indicators that the UI thread is keeping up, and of
+  memory (built).
+- `LadStatusPill`: a status bar entry, which the monitors are (built).
 
 **A module of its own, later: `ladrillo-plot`**: a canvas plot with traces, axes, zoom and pan, much faster than
 the built-in charts for many points. Worth it, but it is a library in itself.
 
 **Built early**: `Fit` (widths from texts; `design/fit.md`).
 
-**Maybe**: `ActionCard` (an in-page decision), `StatusPill` (a status bar entry),
+**Maybe**: `ActionCard` (an in-page decision),
 `ChoiceTile` (a choice shown as a preview), `SplitToggleButton`.
 
 **Not for Ladrillo**: anything about one application, wrappers that only set defaults, non-UI utilities, and test

@@ -1,0 +1,56 @@
+/* LadStatusPill: flat; a dot whose colour is the status; a small badge for a count. */
+.lad-status-pill {
+    -lad-success: #2E7D32;
+    -lad-warning: #B26A00;
+    -lad-error: #C62828;
+    -lad-pill-neutral: derive(-fx-text-background-color, 45%);
+    -fx-background-color: transparent;
+    -fx-background-radius: 1em;
+    -fx-padding: 0.2em 0.6em;
+    -fx-text-fill: -fx-text-background-color;
+}
+
+.lad-status-pill .text {
+    -fx-text-fill: -fx-text-background-color;
+}
+
+.lad-status-pill .dot {
+    -fx-fill: -lad-pill-neutral;
+}
+
+.lad-status-pill:busy .dot {
+    -fx-fill: -fx-accent;
+}
+
+.lad-status-pill:good .dot {
+    -fx-fill: -lad-success;
+}
+
+.lad-status-pill:warning .dot {
+    -fx-fill: -lad-warning;
+}
+
+.lad-status-pill:error .dot {
+    -fx-fill: -lad-error;
+}
+
+.lad-status-pill .badge {
+    -fx-background-color: -lad-error;
+    -fx-background-radius: 1em;
+    -fx-text-fill: white;
+    -fx-font-size: 0.85em;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0.45em;
+}
+
+.lad-status-pill:clickable {
+    -fx-cursor: hand;
+}
+
+.lad-status-pill:clickable:hover {
+    -fx-background-color: -fx-hover-base;
+}
+
+.lad-status-pill:clickable:armed {
+    -fx-background-color: -fx-pressed-base;
+}
