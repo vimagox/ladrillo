@@ -55,6 +55,8 @@ application {
 
 tasks.named<JavaExec>("run") {
     workingDir = projectDir
+    // who accepts, as the public repository and catalog show it: a public handle, never the machine's user name
+    systemProperty("abanico.approver", providers.gradleProperty("abanico.approver").getOrElse("vimagox"))
     javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(ladrilloJava)) })
     if (ladrilloJava >= 9) {
         // OpenJFX is compileOnly in the library: the app (here, the workbench) brings it
