@@ -10,6 +10,7 @@ junit4 = { module = "junit:junit", version.ref = "junit4" }
 hamcrest = { module = "org.hamcrest:hamcrest", version.ref = "hamcrest" }
 testfx-core = { module = "org.testfx:testfx-core", version.ref = "testfx" }
 testfx-junit = { module = "org.testfx:testfx-junit", version.ref = "testfx" }
+abanico-api = { module = "co.vimagox.abanico:abanico-api", version.ref = "abanico" }
 abanico-app = { module = "co.vimagox.abanico:abanico-app", version.ref = "abanico" }
 abanico-test = { module = "co.vimagox.abanico:abanico-test", version.ref = "abanico" }
 

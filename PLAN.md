@@ -36,8 +36,8 @@ the logo is the L of bricks).
    component fits any app; the Ladrillo palette (`-ladrillo-*`) is an optional theme the site and the demos use.
 4. **Accessible by default**: keyboard use for everything, a visible keyboard focus (`:key-focus`), accessible roles and text.
 5. **Built in Abanico first.** A `ladrillo-workbench` module (the Abanico Gradle plugin and libraries, from Maven Central). The component itself is written in `ladrillo`, in
-   its final package (Ladrillo is already the library, so there is nothing to promote); the workbench holds its variants and
-   checks. A component is released only when every variant passes and a person has tried it there and accepted its look.
+   its final package (Ladrillo is already the library, so there is nothing to promote); its variants are in `ladrillo-variants`,
+   which the workbench shows and checks. A component is released only when every variant passes and a person has tried it there and accepted its look.
 7. **The look is checked from styles, not pictures.** Approved pictures prove a look is unchanged, not that it is right,
    and they differ from one machine to the next. Instead, a style test per component, in the workbench with Abanico's `ResolvedLook`,
    reads back what JavaFX resolved for each state (border, fill, cursor; the palette; an app's override) and runs on every JavaFX version in CI. A person looks
@@ -153,10 +153,10 @@ Control and VisualVM.
    `LadTextField` (with `Submission`), `LadCheckBox`, `LadComboBox`, `LadSegmentedControl` and `LadSpinner` are in `ladrillo`, with
    their style tests in the workbench; their looks wait for a person.
 3. **The site**: landing page, a page per component (its variants as pictures, its API, its style classes), and the catalog.
-4. **Maven Central**: the build is ready (`RELEASING.md`): `ladrillo` and `ladrillo-plot` in the group `co.vimagox.ladrillo`,
-   with sources and javadoc jars, signed, staged and uploaded by `publishToCentral`. The namespace, token and key are Abanico's.
-   Still to do: the variants published as `ladrillo-variants`, from a module of their own, so another app's workbench shows
-   Ladrillo's components in a group of their own (each variant set already names its `library()`).
+4. **Maven Central**: the build is ready (`RELEASING.md`): `ladrillo`, `ladrillo-plot` and `ladrillo-variants` in the group
+   `co.vimagox.ladrillo`, with sources and javadoc jars, signed, staged and uploaded by `publishToCentral`. The namespace, token
+   and key are Abanico's. `ladrillo-variants`, a module of its own, lets another app's workbench show Ladrillo's components in a
+   group of their own.
 5. **0.2 to 0.4**, and the first `ladrillo-plot`.
 
 ## Questions

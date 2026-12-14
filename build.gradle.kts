@@ -11,7 +11,7 @@ import java.util.zip.ZipOutputStream
 // stageForCentral does all but the upload, to look at what would go. Credentials (a Central Portal user token) and the
 // signing key come from Gradle properties or the environment: centralUsername, centralPassword, signingInMemoryKey...
 
-val published = listOf(":ladrillo", ":ladrillo-plot")
+val published = listOf(":ladrillo", ":ladrillo-plot", ":ladrillo-variants")
 val centralDir = layout.buildDirectory.dir("central")
 val releaseVersion = providers.gradleProperty("version").getOrElse("unspecified")
 

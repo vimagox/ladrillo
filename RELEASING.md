@@ -7,6 +7,7 @@ the Central Portal, where a person looks at it and presses Publish. What it publ
 |---|---|
 | `ladrillo` | the library, with sources and javadoc jars |
 | `ladrillo-plot` | the plot, which depends on `ladrillo`, with sources and javadoc jars |
+| `ladrillo-variants` | every component's variants, for an Abanico workbench; depends on both and on `abanico-api` |
 
 Each with a POM Central accepts (name, description, URL, MIT licence, developer, source control), Gradle module metadata, checksums and
 a signature. JavaFX is not in any POM: an application brings its own. The bytecode is Java 8 whichever JDK builds it. The workbench
@@ -45,6 +46,10 @@ signing.gnupg.passphrase=<its passphrase>
    ```sh
    ./gradlew build --init-script <ladrillo>/gradle/try-local.init.gradle.kts
    ```
+
+   For `ladrillo-variants`, a workbench made from Abanico's library template, with
+   `implementation("co.vimagox.ladrillo:ladrillo-variants:0.1.0")`: `abanicoList` shows Ladrillo's components "from the library
+   Ladrillo", and `abanicoCheck` checks only its own.
 
    The docs for the version wait on a `release-x.y.z` branch (main publishes the site, which must not point at a version Central
    does not have yet). When the rehearsal is done, take the local copy away, so the version comes from Central from then on

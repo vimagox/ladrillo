@@ -1,5 +1,5 @@
-// The workbench: the variants of every component in :ladrillo, shown and checked with Abanico. The components themselves
-// live in :ladrillo; nothing is promoted from here.
+// The workbench: the variants in :ladrillo-variants, shown and checked with Abanico, and each component's style test. The
+// components themselves live in :ladrillo; nothing is promoted from here.
 plugins {
     id("ladrillo-java-library")
     application
@@ -15,11 +15,24 @@ abanico {
 }
 
 dependencies {
-    implementation(project(":ladrillo"))
-    implementation(project(":ladrillo-plot"))
+    implementation(project(":ladrillo-variants"))
     implementation(libs.abanico.app)
     testImplementation(libs.abanico.test)
     testImplementation(libs.testfx.junit)
+}
+
+// :ladrillo-variants as its class and resource folders, not its jar: Abanico takes a set that names its library() from a jar for
+// another library's, shown but never checked, and these are the workbench's own. A project offers its classes and its
+// resources as two folders; other dependencies stay jars.
+fun folders(c: Configuration): FileCollection {
+    fun view(elements: String) = c.incoming.artifactView {
+        attributes { attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(elements)) }
+    }.files
+    return view(LibraryElements.CLASSES) + view(LibraryElements.RESOURCES)
+}
+sourceSets {
+    main { runtimeClasspath = output + folders(configurations.runtimeClasspath.get()) }
+    test { runtimeClasspath = output + sourceSets.main.get().output + folders(configurations.testRuntimeClasspath.get()) }
 }
 
 tasks.test {
