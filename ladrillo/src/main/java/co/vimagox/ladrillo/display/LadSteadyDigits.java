@@ -28,8 +28,8 @@ import java.util.List;
  *
  * <p>Its preferred width is that of {@link #widestTextProperty() widestText} (a sample such as {@code "-000.000"}), so it
  * does not resize as the value changes; a wider text makes it grow. {@link #emptyTextProperty() emptyText} shows when
- * there is no text. The font and colour come from CSS ({@code -fx-font}, {@code -fx-text-fill}); style class
- * {@code steady-digits}. A screen reader reads the text as it is.
+ * there is no text. The font and colour come from CSS ({@code -fx-font}, {@code -fx-text-fill}: a label's colour by
+ * default); style class {@code steady-digits}. A screen reader reads the text as it is.
  */
 public class LadSteadyDigits extends Region {
 
@@ -362,5 +362,10 @@ public class LadSteadyDigits extends Region {
     @Override
     public List<CssMetaData<? extends Styleable, ?>> getCssMetaData() {
         return STYLEABLES;
+    }
+
+    @Override
+    public String getUserAgentStylesheet() {
+        return LadSteadyDigits.class.getResource("steady-digits.css").toExternalForm();
     }
 }

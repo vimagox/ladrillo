@@ -149,9 +149,9 @@ Control and VisualVM.
 1. **Skeleton** (done 2026-12-11, but CI and the site, which wait for the first push): the repo, the Gradle build on Java 8/17/21/25, CI, the brand files from the brand book, `README.md`,
    `AGENTS.md`, the workbench module wired to Abanico, and an empty site at vimagox.co/ladrillo (a second deploy key on
    vimagox.co, for this repository's CI).
-2. **0.1**: the first components, each written in `ladrillo` with its variants and checks in the workbench.
-   `LadTextField` (with `Submission`), `LadCheckBox`, `LadComboBox`, `LadSegmentedControl` and `LadSpinner` are in `ladrillo`, with
-   their style tests in the workbench; their looks wait for a person.
+2. **0.1**: every component built, each written in `ladrillo` with its variants in `ladrillo-variants` and its style test
+   in the workbench: what was planned for 0.1 and what was built since (0.2 to 0.4, the plot), as the jar holds them all.
+   Every look accepted (`RELEASE-0.1.md`).
 3. **The site**: landing page, a page per component (its variants as pictures, its API, its style classes), and the catalog.
 4. **Maven Central**: the build is ready (`RELEASING.md`): `ladrillo`, `ladrillo-plot` and `ladrillo-variants` in the group
    `co.vimagox.ladrillo`, with sources and javadoc jars, signed, staged and uploaded by `publishToCentral`. The namespace, token
@@ -166,4 +166,3 @@ Control and VisualVM.
   the result in `design/metadata-needs.md`).
 - The first field: `LadTextField`, plain and submitted (`design/submitting-field.md`). An answer that comes while the
   person is typing: keep the typing (proposed) or overwrite it?
-- Is 0.1 the right first set, given the fields and the form?

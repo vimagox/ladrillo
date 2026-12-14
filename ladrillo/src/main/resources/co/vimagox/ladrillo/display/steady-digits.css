@@ -1,0 +1,15 @@
+/* LadSteadyDigits: the colour of a label beside it, light or dark. In a read-out, a field's text colour, paler while the
+   value is not read yet or maybe out of date. (Here, not in lad-readout.css: a node's own stylesheet comes before its
+   parent's, whatever the selectors.) */
+.steady-digits {
+    -fx-text-fill: -fx-text-background-color;
+}
+
+.lad-readout > .steady-digits {
+    -fx-text-fill: -fx-text-inner-color;
+}
+
+.lad-readout:unknown > .steady-digits,
+.lad-readout:stale > .steady-digits {
+    -fx-text-fill: derive(-fx-text-inner-color, 30%);
+}

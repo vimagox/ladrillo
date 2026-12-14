@@ -8,18 +8,10 @@
     -fx-cursor: default;
 }
 
-.lad-readout > .steady-digits {
-    -fx-text-fill: -fx-text-inner-color;
-}
+/* the digits' colours are in steady-digits.css: a node's own stylesheet comes before its parent's */
 
 .lad-readout > .unit {
     -fx-fill: derive(-fx-text-inner-color, 30%);
-}
-
-/* not read yet, or maybe out of date: paler */
-.lad-readout:unknown > .steady-digits,
-.lad-readout:stale > .steady-digits {
-    -fx-text-fill: derive(-fx-text-inner-color, 30%);
 }
 
 /* a read is out: tinted as a field waiting for an answer */
