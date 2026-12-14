@@ -1,9 +1,10 @@
 /* A question inside the window: a dim scrim, and a card in Modena's colours. The destructive button and the error line
-   take -lad-danger; the scrim -lad-scrim. */
+   take -lad-danger; the alert glyph -lad-warning; the scrim -lad-scrim. */
 
 .lad-confirm-overlay {
     -lad-scrim: rgba(0, 0, 0, 0.35);
     -lad-danger: #C62828;
+    -lad-warning: #B26A00;
 }
 
 .lad-confirm-overlay > .scrim {
@@ -43,7 +44,7 @@
 }
 
 .lad-confirm-overlay .alert-glyph {
-    -fx-fill: #B26A00;
+    -fx-fill: -lad-warning;
 }
 
 .lad-confirm-overlay .question-glyph {

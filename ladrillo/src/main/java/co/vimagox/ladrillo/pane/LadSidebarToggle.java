@@ -13,7 +13,7 @@ import javafx.scene.shape.SVGPath;
  * is a real toggle: selected while the panel is open, Space and Enter press it, and a screen reader hears it as pressed
  * or not. Its tooltip and accessible text say what a press will do. Its glyph is mirrored for a panel on the right.
  *
- * <p>Style class {@code lad-sidebar-toggle}, with {@code glyph}.
+ * <p>Style class {@code lad-sidebar-toggle}, with {@code glyph}, drawn in the button's text colour.
  */
 public class LadSidebarToggle extends ToggleButton {
 
@@ -33,5 +33,10 @@ public class LadSidebarToggle extends ToggleButton {
                 () -> Words.get(isSelected() ? "sidebar.hide" : "sidebar.show"), selectedProperty());
         accessibleTextProperty().bind(words);
         Tooltips.install(this, words);
+    }
+
+    @Override
+    public String getUserAgentStylesheet() {
+        return LadSidebarToggle.class.getResource("lad-sidebar-toggle.css").toExternalForm();
     }
 }

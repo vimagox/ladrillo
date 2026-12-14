@@ -82,6 +82,7 @@ public class LadBreadcrumb<T> extends Region {
     public LadBreadcrumb() {
         getStyleClass().add("lad-breadcrumb");
         overflow.getStyleClass().addAll("lad-breadcrumb-step", "lad-breadcrumb-overflow");
+        overflow.pseudoClassStateChanged(CLICKABLE, true);   // it always opens the hidden steps
         overflow.setAccessibleText(Words.get("breadcrumb.more"));
         overflow.setOnAction(e -> {
             overflow.setVisited(false);

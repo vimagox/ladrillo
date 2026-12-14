@@ -1,0 +1,4 @@
+/* LadSidebarToggle: its glyph in the button's text colour, so a dark theme takes it as it takes the text. */
+.lad-sidebar-toggle > .glyph {
+    -fx-fill: -fx-text-base-color;
+}

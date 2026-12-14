@@ -98,7 +98,7 @@ The grid gives any card these pseudo-classes; only a `LadCard` has a look for th
 |---|---|
 | `lad-sidebar` | the panel, with an edge on its inner side |
 | `lad-sidebar-handle` | the handle on the inner edge, when it is resizable; the accent on hover and while dragged |
-| `lad-sidebar-toggle` | the toggle button, with its `glyph` |
+| `lad-sidebar-toggle` | the toggle button, with its `glyph` in the button's text colour |
 
 | Pseudo-class | When | Look |
 |---|---|---|

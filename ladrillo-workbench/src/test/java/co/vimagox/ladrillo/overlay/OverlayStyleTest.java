@@ -9,6 +9,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.SVGPath;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import org.junit.Test;
@@ -102,6 +103,31 @@ public class OverlayStyleTest {
             Region[] r = shown(sheet(".lad-confirm-overlay { -lad-danger: #8E1B5A; -lad-scrim: rgba(20, 0, 40, 0.5); }"));
             assertEquals(Color.web("#8E1B5A"), ((Button) r[4]).getTextFill());
             assertEquals(String.valueOf(Color.web("rgba(20, 0, 40, 0.5)")), String.valueOf(first(r[2])));
+            return null;
+        });
+    }
+
+    private static Color alertGlyph(String... sheets) {
+        Stage stage = new Stage();
+        StackPane host = new StackPane(new Label("Content"));
+        Scene scene = new Scene(host, 500, 400);
+        scene.getStylesheets().addAll(sheets);
+        stage.setScene(scene);
+        stage.show();
+        LadConfirmOverlay card = new LadConfirmOverlay().title("Leave without saving?").secondary("Stay", null);
+        card.setGraphic(LadConfirmOverlay.alertGlyph());
+        card.show(host);
+        host.applyCss();
+        Color fill = (Color) ((SVGPath) card.lookup(".alert-glyph")).getFill();
+        stage.hide();
+        return fill;
+    }
+
+    @Test
+    public void theAlertGlyphTakesTheWarningColourAnAppCanSet() throws Exception {
+        fx(() -> {
+            assertEquals(Color.web("#B26A00"), alertGlyph());
+            assertEquals(Color.web("#7A4D9E"), alertGlyph(sheet(".lad-confirm-overlay { -lad-warning: #7A4D9E; }")));
             return null;
         });
     }

@@ -103,6 +103,8 @@ public class LadBreadcrumbTest {
             assertTrue(crumb.firstShown() > 0);
             Node overflow = crumb.lookup(".lad-breadcrumb-overflow");
             assertTrue(overflow.isVisible());
+            assertTrue("the ellipsis is clickable, like the steps it stands for",
+                    overflow.getPseudoClassStates().contains(javafx.css.PseudoClass.getPseudoClass("clickable")));
             Labeled last = steps().get(steps().size() - 1);
             assertTrue(last.isVisible());
             assertTrue("the current step fits", last.getBoundsInParent().getMaxX() <= 200 + 0.5);

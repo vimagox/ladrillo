@@ -72,7 +72,7 @@ The view stack draws nothing of its own: it shows its views, on Modena's backgro
 | `:moving` | `.lad-view-stack` | a move between views runs (it takes no input then) | none of its own |
 | `:taken-over` | `.lad-view-stack` | a `Takeover` trip is open | none of its own |
 | `:current` | `.lad-breadcrumb-step` | the last step | bold, in the text colour |
-| `:clickable` | `.lad-breadcrumb-step` | the step can be clicked | the hand cursor, underlined on hover (through `.hyperlink`) |
+| `:clickable` | `.lad-breadcrumb-step` | the step can be clicked; the ellipsis always | the hand cursor, underlined on hover (through `.hyperlink`) |
 
 At rest the parents and the chevrons are faint, the current step bold. The faint colour is a looked-up colour, set on
 `.lad-breadcrumb`:

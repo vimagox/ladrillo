@@ -35,7 +35,7 @@ Ask only when there is something to lose:
 LadConfirmOverlay.ask(root, document::hasChanges, card, stage::close);
 ```
 
-Style it with `-lad-scrim` and `-lad-danger` on `.lad-confirm-overlay`, and the classes `card`, `title`, `message`,
+Style it with `-lad-scrim`, `-lad-danger` and `-lad-warning` on `.lad-confirm-overlay`, and the classes `card`, `title`, `message`,
 `error`, `primary`, `secondary`, `destructive`.
 
 ## The look
@@ -70,7 +70,7 @@ Both take Modena's colours, so a dark theme gets a dark veil and a dark card.
 | `.error` | the line `showError` sets, in `-lad-danger` |
 | `.buttons` | the row of buttons |
 | `.primary`, `.secondary`, `.destructive` | the buttons; the destructive one's text in `-lad-danger` |
-| `.alert-glyph`, `.question-glyph` | the glyphs `alertGlyph()` and `questionGlyph()` give: amber, and the accent |
+| `.alert-glyph`, `.question-glyph` | the glyphs `alertGlyph()` and `questionGlyph()` give: `-lad-warning`, and the accent |
 
 | Pseudo-class | When | Look |
 |---|---|---|
@@ -82,6 +82,7 @@ The colours are set with a rule on `.lad-confirm-overlay`:
 .lad-confirm-overlay {
     -lad-scrim: rgba(0, 0, 0, 0.35);  /* the scrim */
     -lad-danger: #C62828;             /* the error line and the destructive button's text */
+    -lad-warning: #B26A00;            /* the alert glyph */
 }
 ```
 
