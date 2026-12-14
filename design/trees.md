@@ -58,7 +58,7 @@ width.
 
 **The design.** A `LadField<T>`, so the checks, the messages and a submission work as on any field. A button that reads
 as a field: the text of the value's path (`display`: `leaf()`, `parentAndLeaf(sep)`, `leafAndParent(before, after)`),
-or the prompt, faint. It opens a pop-up with a `LadSearchField` that filters the tree through `TreeFilter`, the
+or the prompt, faint. It opens a pop-up with a `LadSearchField` that filters the tree (its ancestors kept and opened, given back as it was when cleared), the
 `recent` picks (each once, `recentLimit` five, those no longer in the tree left out), and the tree; Up and Down move
 through it while the focus stays in the text; Enter picks; Escape closes and keeps the value. A tree with fewer leaves
 than `cascadeBelow` opens a cascading menu instead. `select(value)` picks as the person would and says whether it could.

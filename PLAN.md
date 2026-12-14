@@ -76,8 +76,6 @@ The needs, by the release they would go into:
     optionally spaces, underscores and hyphens aside.
   - `LadSearchField`: a `LadTextField` that reads as search, with a clear button, Escape to clear and a focus key for its
     part of the window; `SearchResults`, attached to it, lists matches under it, previewed by the keys and taken with Enter.
-  - `TreeFilter`: filters a `TreeView` by text, keeping the ancestors of every match and opening them, and gives the tree
-    back as it was.
   - `SearchHighlight`: marks the matches on a page, scrolls to the current one and opens the section around it.
 - `LadButton` and `LadToggleButton`: a button tied to the work it starts (busy without fading, never twice, always back),
   kinds, attention, icon-only with a name, widths that hold still; a toggle with two texts (built; `design/buttons.md`).

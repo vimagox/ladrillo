@@ -2,8 +2,8 @@
 
 A design note. `TextMatch`, `LadSearchField` and `SearchResults` are built, to be reviewed in the workbench. It opens a second category beside the
 fields: **Search**, in the package `co.vimagox.ladrillo.search`. This note designs its first two parts, `TextMatch` and
-`LadSearchField` (with `SearchResults`); the two that follow, a tree filter and a highlight over a page, are sketched at the
-end and get notes of their own.
+`LadSearchField` (with `SearchResults`); the one that follows, a highlight over a page, is sketched at the
+end and gets a note of its own.
 
 ## The need
 
@@ -119,10 +119,6 @@ a model and a popup, not part of the field, so a field without results pays noth
 
 Each gets its own note; their needs shaped `TextMatch`.
 
-- **`TreeFilter<T>`** (built; `design/tree-filter.md`), attached to a `TreeView<T>`: shows the items whose words match and the branches that lead to
-  them, opened; the words of an item are a function the app gives (they need not be shown in the tree). Clearing gives
-  back the tree as it was: the same items, the same branches open and closed, the same selection. It can also list one
-  result per matching word, for a `SearchResults`.
 - **`SearchHighlight`** (built; `design/search-highlight.md`), over any node: marks every text on it that matches (a style class), one of them as the current
   match, opens a collapsed `TitledPane` around the current one and scrolls it into view; `next()` and `previous()` move
   through them.

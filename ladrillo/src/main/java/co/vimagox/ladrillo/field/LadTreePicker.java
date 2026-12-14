@@ -2,7 +2,6 @@ package co.vimagox.ladrillo.field;
 
 import co.vimagox.ladrillo.Words;
 import co.vimagox.ladrillo.search.LadSearchField;
-import co.vimagox.ladrillo.search.TreeFilter;
 import co.vimagox.ladrillo.tree.TreeSource;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.IntegerProperty;
@@ -52,7 +51,7 @@ import java.util.function.Function;
  * level and is never chosen. Disabled items are shown greyed and cannot be chosen, nor can a leaf under a disabled branch.
  *
  * <p>It opens a pop-up with a search field on top, the last few picks ({@link #getRecent() recent}), and the tree. Typing
- * filters the tree ({@link TreeFilter}); Up and Down move through it while the focus stays in the text; Enter picks;
+ * filters the tree; Up and Down move through it while the focus stays in the text; Enter picks;
  * Escape closes and keeps the value. A small tree ({@link #cascadeBelowProperty() cascadeBelow}) opens as a cascading menu
  * instead, one level per sub-menu.
  *
@@ -365,7 +364,7 @@ public class LadTreePicker<T> extends Button implements LadField<T> {
                 setTooltip(d == null ? null : wrapping(d));
             }
         });
-        TreeFilter<T> filter = TreeFilter.attach(tree);
+        PickerFilter<T> filter = PickerFilter.attach(tree);
         filter.setWords(i -> Collections.singletonList(getSource().label(i.getValue())));
         filter.bindTo(search.queryProperty());
         ListView<T> recentList = new ListView<>(recent.filtered(r -> pathTo(r) != null));

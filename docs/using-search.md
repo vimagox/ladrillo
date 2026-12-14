@@ -1,8 +1,7 @@
 # Using search
 
 The search parts help a screen find things: `TextMatch`, one rule for what a match is; `LadSearchField`, a box that
-reads as search; `SearchResults`, the matches in a list under it; `TreeFilter`, a tree filtered by text; and
-`SearchHighlight`, the matches marked on a page. They are in `co.vimagox.ladrillo.search`.
+reads as search; `SearchResults`, the matches in a list under it; and `SearchHighlight`, the matches marked on a page. They are in `co.vimagox.ladrillo.search`.
 
 ## What a match is
 
@@ -62,25 +61,6 @@ results.setOnTake(c -> open(c));                                          // Ent
   yourself, at once or later. `setCellFactory` draws a row your way, as for a `ListView`.
 - **Where and how big**: under the field and as wide as it, by default; `setAnchor(list, Side.RIGHT)` opens it beside
   another node. It shows `visibleRows` rows (10), then scrolls. `resultCount` says how many there are.
-
-## A tree filtered by text
-
-```java
-TreeFilter<Page> filter = TreeFilter.attach(tree);
-filter.setWords(item -> item.getValue().getWords());   // what an item is found by, shown in the tree or not
-filter.bindTo(field.queryProperty());                  // filters at each query and selects the first match
-```
-
-- The tree shows the items that match and the branches that lead to them, opened. A branch whose own words match shows
-  all its children (`setKeepsChildrenOfMatch(false)` to show only the matches).
-- **Clearing gives the tree back**: the same items (with their graphics), the same branches open and closed, the
-  selection as it was, or the row the person chose while it was filtered.
-- The words are read at each query, so they may change at any time; call `filter.filter(field.getQuery())` to apply a
-  change at once.
-- While filtered, `find(value -> ...)` and `isShown(item)` see the whole tree. Change the tree with
-  `filter.changeTree(() -> ...)`, which gives it back, runs your change and filters again.
-- **One result per word**: `results.setFind(q -> filter.matches(q, 50))` lists every matching word with its item, for
-  a `SearchResults` under the field.
 
 ## The matches marked on a page
 

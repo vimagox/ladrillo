@@ -30,7 +30,6 @@ own.
 |---|---|---|---|---|---|
 | [x] | `LadSearchField` | Navigation › Search | 3 | `LadSearchFieldStyleTest` | the glyph, the clear button, focus |
 | [x] | `SearchResults` | Navigation › Search | 4 | `SearchResultsStyleTest` | the list under the field, the previewed row, the match marked |
-| [x] | `TreeFilter` | Navigation › Trees | 3 | Modena's tree | the tree filtered and opened, and given back as it was |
 | [x] | `SearchHighlight` | Navigation › Search | 1 | `SearchHighlightStyleTest` | the marks, the current one, the section opened around it |
 | [x] | `TextMatch` | Navigation › Search | 1 | no look | what matches (every word, any order, case aside) |
 

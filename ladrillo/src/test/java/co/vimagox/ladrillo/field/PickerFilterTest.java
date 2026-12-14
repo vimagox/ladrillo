@@ -1,4 +1,6 @@
-package co.vimagox.ladrillo.search;
+package co.vimagox.ladrillo.field;
+
+import co.vimagox.ladrillo.search.TextMatch;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
@@ -22,7 +24,7 @@ import java.util.stream.Collectors;
 
 import static org.junit.Assert.*;
 
-public class TreeFilterTest {
+public class PickerFilterTest {
 
     private static <T> T fx(Callable<T> work) throws Exception {
         FxToolkit.registerPrimaryStage();
@@ -50,7 +52,7 @@ public class TreeFilterTest {
         final TreeItem<String> shortcuts = new TreeItem<>("Shortcuts");
         final TreeView<String> view = new TreeView<>(root);
         final Map<String, List<String>> hidden = new HashMap<>();
-        final TreeFilter<String> filter = TreeFilter.attach(view);
+        final PickerFilter<String> filter = PickerFilter.attach(view);
 
         Tree() {
             display.getChildren().addAll(brightness, night);
@@ -199,13 +201,13 @@ public class TreeFilterTest {
         fx(() -> {
             Tree t = new Tree();
             t.filter.filter("help");
-            List<TreeFilter.Match<String>> m = t.filter.matches("ou", 0);
+            List<PickerFilter.Match<String>> m = t.filter.matches("ou", 0);
             assertEquals(Arrays.asList("Sound", "Output", "About"),
-                    m.stream().map(TreeFilter.Match::getWord).collect(Collectors.toList()));
+                    m.stream().map(PickerFilter.Match::getWord).collect(Collectors.toList()));
             assertSame("hidden by the filter, found all the same", t.output, m.get(1).getItem());
             assertEquals(1, m.get(0).getSpans().get(0).getStart());
             assertEquals(3, m.get(0).getSpans().get(0).getEnd());
-            List<TreeFilter.Match<String>> short_ = t.filter.matches("shortcuts", 0);
+            List<PickerFilter.Match<String>> short_ = t.filter.matches("shortcuts", 0);
             assertEquals("one per word: a page found by two of its words is two", 2, short_.size());
             assertSame(short_.get(0).getItem(), short_.get(1).getItem());
             assertEquals(2, t.filter.matches("o", 2).size());

@@ -1,4 +1,6 @@
-package co.vimagox.ladrillo.search;
+package co.vimagox.ladrillo.field;
+
+import co.vimagox.ladrillo.search.TextMatch;
 
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ObjectProperty;
@@ -22,7 +24,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
- * Filters a {@link TreeView} by text: shows the items that match and the branches that lead to them, opened, and gives
+ * {@link LadTreePicker}'s filter of its tree by text: shows the items that match and the branches that lead to them, opened, and gives
  * the tree back as it was when the query is cleared (the same items, the same branches open and closed, the selection).
  *
  * <p>An item matches when its words, all together, match the query by the {@linkplain #ruleProperty() rule}: its
@@ -35,10 +37,9 @@ import java.util.function.Predicate;
  * {@link #isShown(TreeItem)} see the whole tree. An app changes a tree that may be filtered through
  * {@link #changeTree(Runnable)}.
  *
- * <p>{@link #matches(String, int)} gives one match per matching word, for a {@link SearchResults} list: a page found by
- * three of its words is three results.
+ * <p>{@link #matches(String, int)} gives one match per matching word: a page found by three of its words is three results.
  */
-public final class TreeFilter<T> {
+final class PickerFilter<T> {
 
     /** One word of an item that matches a query, with where it matches. */
     public static final class Match<T> {
@@ -90,7 +91,7 @@ public final class TreeFilter<T> {
     private boolean changing;                   // the filter is changing the tree or the selection
     private String lastQuery = "";
 
-    private TreeFilter(TreeView<T> tree) {
+    private PickerFilter(TreeView<T> tree) {
         this.tree = tree;
         // a selection made while filtered is the person's, unless the filter made it, or the tree moved it on a removal
         tree.getSelectionModel().selectedItemProperty().addListener((o, was, now) -> {
@@ -101,8 +102,8 @@ public final class TreeFilter<T> {
     }
 
     /** A filter for {@code tree}. */
-    public static <T> TreeFilter<T> attach(TreeView<T> tree) {
-        return new TreeFilter<>(Objects.requireNonNull(tree));
+    public static <T> PickerFilter<T> attach(TreeView<T> tree) {
+        return new PickerFilter<>(Objects.requireNonNull(tree));
     }
 
     /**
