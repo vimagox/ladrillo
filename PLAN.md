@@ -10,7 +10,7 @@ the logo is the L of bricks).
 ## Decided
 
 - Repository `vimagox/ladrillo` (public, MIT), local at `~/git/x/ladrillo`.
-- Maven `co.vimagox:ladrillo`, package `co.vimagox.ladrillo`.
+- Maven `co.vimagox.ladrillo:ladrillo` (and `:ladrillo-plot`), package `co.vimagox.ladrillo`.
 - Java 8 bytecode (`--release 8`), tested on Java 8 (JavaFX bundled with the JDK) and on 17, 21 and 25 (OpenJFX), as Abanico is.
   `-Pladrillo.java` picks the JDK.
 - Site at vimagox.co/ladrillo, built and published by CI the way vimagox.co/abanico is.
@@ -153,10 +153,10 @@ Control and VisualVM.
    `LadTextField` (with `Submission`), `LadCheckBox`, `LadComboBox`, `LadSegmentedControl` and `LadSpinner` are in `ladrillo`, with
    their style tests in the workbench; their looks wait for a person.
 3. **The site**: landing page, a page per component (its variants as pictures, its API, its style classes), and the catalog.
-4. **Maven Central**: needs the `co.vimagox` namespace verified (a DNS TXT record on vimagox.co, which is on Cloudflare),
-   a signing key (both done for Abanico, which is on Central since 0.1.0). With it, the jars carry their sources (`withSourcesJar()`,
-   for Abanico's Source tab), and the variants are published as `ladrillo-variants`, from a module of their own, so another
-   app's workbench shows Ladrillo's components in a group of their own (each variant set already names its `library()`).
+4. **Maven Central**: the build is ready (`RELEASING.md`): `ladrillo` and `ladrillo-plot` in the group `co.vimagox.ladrillo`,
+   with sources and javadoc jars, signed, staged and uploaded by `publishToCentral`. The namespace, token and key are Abanico's.
+   Still to do: the variants published as `ladrillo-variants`, from a module of their own, so another app's workbench shows
+   Ladrillo's components in a group of their own (each variant set already names its `library()`).
 5. **0.2 to 0.4**, and the first `ladrillo-plot`.
 
 ## Questions

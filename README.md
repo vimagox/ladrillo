@@ -47,9 +47,11 @@ same as `-Pladrillo.java`, as that build has its own setting).
 
 | Module | What it is |
 |---|---|
-| `ladrillo` | The library: what apps depend on (`co.vimagox:ladrillo`). Java 8 bytecode, no dependency but JavaFX. |
-| `ladrillo-plot` | The plot (`co.vimagox:ladrillo-plot`): many samples drawn on a canvas. A module of its own, as most apps never need it. |
+| `ladrillo` | The library: what apps depend on (`co.vimagox.ladrillo:ladrillo`). Java 8 bytecode, no dependency but JavaFX. |
+| `ladrillo-plot` | The plot (`co.vimagox.ladrillo:ladrillo-plot`): many samples drawn on a canvas. A module of its own, as most apps never need it. |
 | `ladrillo-workbench` | Every component in all its variants, to try them, with Abanico's checks (each variant builds and is accessible). |
+
+`ladrillo` and `ladrillo-plot` are published to Maven Central in the group `co.vimagox.ladrillo`: see [`RELEASING.md`](RELEASING.md).
 
 ## License
 

@@ -1,7 +1,7 @@
 # The plot
 
 The design is in [`design/plot.md`](../design/plot.md). The plot is a module of its own, `ladrillo-plot`
-(`co.vimagox:ladrillo-plot`), which brings `ladrillo` with it.
+(`co.vimagox.ladrillo:ladrillo-plot`), which brings `ladrillo` with it.
 
 ## A recording
 

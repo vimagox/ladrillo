@@ -45,8 +45,8 @@ import java.util.function.Function;
  * about is not taken: it is shown as the person's edit, with its message. The steps stop at their ends unless
  * {@linkplain #wrapAroundProperty() they wrap}.
  *
- * <p><b>A value between steps</b> follows {@link #fitProperty() fit}: kept ({@link Fit#ANY}, the default, as a
- * {@code Spinner} does), rounded to the nearest step when typed ({@link Fit#NEAREST}), or refused ({@link Fit#EXACT}). A value
+ * <p><b>A value between steps</b> follows {@link #fitProperty() fit}: kept ({@link LadSpinner.Fit#ANY}, the default, as a
+ * {@code Spinner} does), rounded to the nearest step when typed ({@link LadSpinner.Fit#NEAREST}), or refused ({@link LadSpinner.Fit#EXACT}). A value
  * outside the steps' range is invalid whatever the fit, never pulled in, and a value set by code is never rounded. When the
  * steps change, the value stays; {@code spinner.commitValue(spinner.getSteps().nearest(spinner.getValue()))} moves it to
  * the new steps, when the app wants that.
@@ -355,7 +355,7 @@ public class LadSpinner<T> extends Control implements LadField<T> {
         showArrows();
     }
 
-    /** The spinner's converter, with typed values fitted to the steps under {@link Fit#NEAREST}. */
+    /** The spinner's converter, with typed values fitted to the steps under {@link LadSpinner.Fit#NEAREST}. */
     private StringConverter<T> fitting() {
         StringConverter<T> c = getConverter();
         return new StringConverter<T>() {
@@ -438,7 +438,7 @@ public class LadSpinner<T> extends Control implements LadField<T> {
     }
 
     /**
-     * The step check, as {@code "step"} holds it: under {@link Fit#EXACT}, a value in range that is not a step says
+     * The step check, as {@code "step"} holds it: under {@link LadSpinner.Fit#EXACT}, a value in range that is not a step says
      * {@code between} (of the steps below and above it, as shown), or {@code notAChoice} for steps that cannot measure
      * distance ({@code null}: Ladrillo's words for it).
      */
@@ -635,7 +635,7 @@ public class LadSpinner<T> extends Control implements LadField<T> {
         converter.set(Objects.requireNonNull(value));
     }
 
-    /** What happens to a value that is not a step: kept ({@link Fit#ANY}, the default), rounded, or refused. */
+    /** What happens to a value that is not a step: kept ({@link LadSpinner.Fit#ANY}, the default), rounded, or refused. */
     public ObjectProperty<Fit> fitProperty() {
         return fit;
     }
