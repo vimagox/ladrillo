@@ -26,8 +26,7 @@ dependencies {
 </dependency>
 ```
 
-0.1.0 is on its way to Maven Central. Until it is there, build it from the repository with `./gradlew publishToMavenLocal`
-and add `mavenLocal()` to your repositories.
+Ladrillo is on Maven Central: `mavenCentral()` among your repositories is all it takes.
 
 ## A first field
 
