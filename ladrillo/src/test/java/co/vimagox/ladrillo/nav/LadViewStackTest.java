@@ -76,10 +76,15 @@ public class LadViewStackTest {
             assertSame(two, stack.getView());
             return null;
         });
-        Thread.sleep(60);
+        // the move starts with the next pulse, which a slow machine may not have drawn yet
+        boolean moved = false;
+        for (int i = 0; i < 200 && !moved; i++) {
+            Thread.sleep(5);
+            moved = fx(() -> two.body.getTranslateY() + one.body.getTranslateY() != 0);
+        }
+        assertTrue("the body moves", moved);
         fx(() -> {
             assertEquals("the header stays", 0, two.header.getTranslateY(), 0);
-            assertNotEquals("the body moves", 0, two.body.getTranslateY() + one.body.getTranslateY(), 0);
             stack.skip();
             assertFalse(stack.isMoving());
             assertEquals(Arrays.asList(two), stack.getChildren());
