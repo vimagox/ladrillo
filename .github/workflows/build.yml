@@ -59,13 +59,13 @@ jobs:
         run: ./gradlew :ladrillo-site:site -Pladrillo.java=21 -Porg.gradle.java.installations.auto-download=false
       - name: Keep the site
         if: matrix.java == 21
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: site
           path: ladrillo/ladrillo-site/build/site
       - name: Test reports
         if: failure()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: test-reports-java-${{ matrix.java }}
           path: ladrillo/**/build/reports/tests
