@@ -56,16 +56,13 @@ jobs:
           -Pladrillo.java=${{ matrix.java }} -Porg.gradle.java.installations.auto-download=false
       - name: The site (vimagox.co/ladrillo)
         if: matrix.java == 21
-        run: |
-          mkdir -p build/site
-          cp -R site/. build/site/
-          cp brand/favicon.svg brand/ladrillo-brick-wordmark-light.svg brand/ladrillo-brick-wordmark-dark.svg build/site/
+        run: ./gradlew :ladrillo-site:site -Pladrillo.java=21 -Porg.gradle.java.installations.auto-download=false
       - name: Keep the site
         if: matrix.java == 21
         uses: actions/upload-artifact@v5
         with:
           name: site
-          path: ladrillo/build/site
+          path: ladrillo/ladrillo-site/build/site
       - name: Test reports
         if: failure()
         uses: actions/upload-artifact@v5

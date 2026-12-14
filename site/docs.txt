@@ -1,0 +1,25 @@
+# The docs' pages, in order: a section's name, then its pages (files in docs/). The first heading of each is its title.
+Start
+getting-started.md
+languages.md
+Controls
+using-fields.md
+using-buttons.md
+using-focus-and-tooltips.md
+Display
+using-display.md
+using-text.md
+Feedback
+using-feedback.md
+using-overlays.md
+Layout
+using-layout.md
+using-motion.md
+Navigation
+using-search.md
+using-navigation.md
+using-trees.md
+App-wide
+using-windows.md
+Plot
+using-plot.md

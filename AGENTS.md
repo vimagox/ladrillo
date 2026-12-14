@@ -37,4 +37,5 @@ component is, the layers, the names) and `PLAN.md` (what comes when) before writ
   in the part it belongs to; add a part before a group grows past a screen.
 - Releases go to Maven Central as `co.vimagox.ladrillo:ladrillo`, `:ladrillo-plot` and `:ladrillo-variants`
   (`RELEASING.md`); the workbench is never published. A person uploads and presses Publish: agents only stage (`stageForCentral -Pcentral.sign=false`).
-- `brand/` holds copies of the brand book's files; `site/` is vimagox.co/ladrillo, published by CI from `main`.
+- `brand/` holds copies of the brand book's files; `site/` (the landing page, the template, `docs.txt`, the order of `docs/`) and `docs/` are vimagox.co/ladrillo,
+  rendered by `ladrillo-site` (`./gradlew :ladrillo-site:site`) with the workbench's catalog and published by CI from `main`.

@@ -18,4 +18,4 @@ rootProject.name = "ladrillo"
 // Abanico's libraries (abanico-app, abanico-test) are for the workbench only: the library never depends on them.
 providers.gradleProperty("abanico.source").orNull?.let { includeBuild(it) }
 
-include("ladrillo", "ladrillo-plot", "ladrillo-variants", "ladrillo-workbench")
+include("ladrillo", "ladrillo-plot", "ladrillo-variants", "ladrillo-workbench", "ladrillo-site")

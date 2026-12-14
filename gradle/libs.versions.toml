@@ -4,6 +4,8 @@ hamcrest = "2.2"
 testfx = "4.0.18"
 # Abanico, from Maven Central (-Pabanico.source=../abanico builds it from a clone instead)
 abanico = "0.1.0"
+# the site's Markdown (:ladrillo-site, never published)
+commonmark = "0.21.0"
 
 [libraries]
 junit4 = { module = "junit:junit", version.ref = "junit4" }
@@ -13,6 +15,9 @@ testfx-junit = { module = "org.testfx:testfx-junit", version.ref = "testfx" }
 abanico-api = { module = "co.vimagox.abanico:abanico-api", version.ref = "abanico" }
 abanico-app = { module = "co.vimagox.abanico:abanico-app", version.ref = "abanico" }
 abanico-test = { module = "co.vimagox.abanico:abanico-test", version.ref = "abanico" }
+commonmark = { module = "org.commonmark:commonmark", version.ref = "commonmark" }
+commonmark-tables = { module = "org.commonmark:commonmark-ext-gfm-tables", version.ref = "commonmark" }
+commonmark-anchors = { module = "org.commonmark:commonmark-ext-heading-anchor", version.ref = "commonmark" }
 
 [plugins]
 abanico = { id = "co.vimagox.abanico", version.ref = "abanico" }
