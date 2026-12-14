@@ -48,3 +48,19 @@ preview.fontProperty().bind(Bindings.createObjectBinding(() -> Font.font(family.
 
 `new LadFontPicker(families)` offers the app's own few. It is a `LadComboBox`: `validate`, `Submission.attach` and the
 rest work as they do there. Type a family's first letters to jump to it.
+
+## The look
+
+`Fonts` and `TextZoom` draw nothing and add no style class. `TextZoom` sets `-fx-font-size` in the scene root's own
+style, after what the app put there, so it wins over a stylesheet's font size on the root; give sizes in `em` and they
+follow it.
+
+The font picker looks like Modena's combo box. Each row is a family's name, with a sample in that family's font on the
+right. It has the states of a `LadComboBox` (`:invalid`, `:warning`, `:pending`) and their colours, as
+[Using the fields](using-fields.md#the-look) shows.
+
+| Style class | What it is |
+|---|---|
+| `lad-font-picker` | the picker, beside `lad-combo-box` |
+| `family` | a cell's family name |
+| `sample` | a cell's sample, drawn in the family's own font: style its colour, not its font |

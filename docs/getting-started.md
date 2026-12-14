@@ -50,7 +50,8 @@ optional, for a whole scene:
 scene.getStylesheets().add(LadTextField.class.getResource("/co/vimagox/ladrillo/ladrillo.css").toExternalForm());
 ```
 
-Each component has a style class of its own (`lad-text-field`, `lad-plot`), so a stylesheet of yours can change it.
+Each component has a style class of its own (`lad-text-field`, `lad-plot`), so a stylesheet of yours can change it: the
+look section at the end of each guide lists its parts, its pseudo-classes and the colours it looks up.
 
 ## Try them first
 

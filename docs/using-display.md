@@ -64,3 +64,53 @@ line.setMin(0);                                                       // a fixed
 ```
 
 `.lad-sparkline > .line` is the stroke, `.end` the last value's dot; both are `-fx-accent` by default.
+
+## The look
+
+Each takes Modena's colours unless a stylesheet says otherwise.
+
+### `LadReadout`
+
+It also has the style classes `text-input` and `text-field`, so Modena draws it as a read-only text field, on the
+background. Its pseudo-classes and their looks are in the table above.
+
+| Style class | What it is |
+|---|---|
+| `lad-readout` | the read-out |
+| `.steady-digits` | the value, in the field's text colour; paler while `:unknown` or `:stale` |
+| `.unit` | the unit, a `Text` after the value, paler |
+
+The colours are the fields', set with a rule on `.lad-readout`:
+
+```css
+.lad-readout {
+    -lad-pending: #CDEAF5;   /* the fill while :reading */
+    -lad-invalid: #C62828;   /* the border while :failed */
+}
+```
+
+### `LadSteadyDigits`
+
+Style class `steady-digits`: a label's text colour (`-fx-text-background-color`), so it reads on a light or a dark
+background. `-fx-text-fill` and `-fx-font` change it.
+
+### `LadInfoLabel`
+
+Style class `lad-info-label` (and Modena's `label`). It has no stylesheet of its own, so the pane it sits in styles it.
+
+| Style class | What it is |
+|---|---|
+| `.info-glyph` | the glyph at the right: the text's colour, paler, full on hover; a rule of yours wins |
+
+| Pseudo-class | When | Look |
+|---|---|---|
+| `:cut` | the text does not fit and ends in an ellipsis | none of its own |
+| `:empty` | there is no text | none of its own |
+
+### `LadSparkline`
+
+| Style class | What it is |
+|---|---|
+| `lad-sparkline` | the sparkline |
+| `.line` | the line: `-fx-accent`, 1.25 wide |
+| `.end` | the dot on the last value: `-fx-accent` |

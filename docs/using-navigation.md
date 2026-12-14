@@ -54,3 +54,31 @@ back.setOnAction(e -> history.back());
 history.go(page);
 prefs.put("pinned", String.join("\n", history.snapshot(Page::getId).getPinned()));
 ```
+
+## The look
+
+The view stack draws nothing of its own: it shows its views, on Modena's background. `NavHistory` has no UI.
+
+| Style class | What it is |
+|---|---|
+| `lad-view-stack` | the view stack |
+| `lad-breadcrumb` | the breadcrumb |
+| `lad-breadcrumb-step` | a step: a `hyperlink` when it can be clicked, a `label` when not |
+| `lad-breadcrumb-overflow` | the ellipsis that lists the steps that do not fit, a step too |
+| `lad-breadcrumb-separator` | the chevron between steps |
+
+| Pseudo-class | On | When | Look |
+|---|---|---|---|
+| `:moving` | `.lad-view-stack` | a move between views runs (it takes no input then) | none of its own |
+| `:taken-over` | `.lad-view-stack` | a `Takeover` trip is open | none of its own |
+| `:current` | `.lad-breadcrumb-step` | the last step | bold, in the text colour |
+| `:clickable` | `.lad-breadcrumb-step` | the step can be clicked | the hand cursor, underlined on hover (through `.hyperlink`) |
+
+At rest the parents and the chevrons are faint, the current step bold. The faint colour is a looked-up colour, set on
+`.lad-breadcrumb`:
+
+```css
+.lad-breadcrumb {
+    -lad-breadcrumb-faint: #8A8A8A;   /* the parents and the chevrons */
+}
+```
