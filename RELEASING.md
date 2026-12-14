@@ -32,7 +32,7 @@ signing.gnupg.passphrase=<its passphrase>
 ## Each release
 
 1. Make sure `main` is green on every Java version in CI, and that every component going out has been tried in the workbench and its
-   look accepted by a person (`AGENTS.md`).
+   look accepted by a person (`AGENTS.md`): its box ticked in the release's list (`RELEASE-0.1.md` for 0.1).
 2. **Rehearse it, as a user would.** The user docs speak of the released version from Maven Central only; the candidate goes to Maven
    local under that same version, unsigned, and a project of yours follows the docs word for word:
 
