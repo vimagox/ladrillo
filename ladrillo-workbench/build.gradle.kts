@@ -3,7 +3,7 @@
 plugins {
     id("ladrillo-java-library")
     application
-    id("co.vimagox.abanico")
+    alias(libs.plugins.abanico)
 }
 
 description = "Ladrillo's workbench: its components in all their variants, shown and checked with Abanico."

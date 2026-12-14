@@ -30,18 +30,20 @@ Nothing is released yet. [`docs/using-fields.md`](docs/using-fields.md) shows ho
 
 ## Building
 
-Ladrillo is built beside [Abanico](https://github.com/vimagox/abanico), the workbench where each component is shown in all its
-variants and checked before it comes into the library. Until Abanico is on Maven Central, clone both side by side. Gradle runs on Java 17 to 25
+Ladrillo is built with [Abanico](https://github.com/vimagox/abanico), the workbench where each component is shown in all its
+variants and checked before it comes into the library; the build takes Abanico from Maven Central. Gradle runs on Java 17 to 25
 (the wrapper is Gradle 9; set `JAVA_HOME` to one of them), whatever Java the build compiles and tests with:
 
 ```sh
-git clone https://github.com/vimagox/abanico.git
 git clone https://github.com/vimagox/ladrillo.git
 cd ladrillo
 ./gradlew build                         # Java 8 (a JDK that bundles JavaFX: Liberica Full, Zulu FX)
-./gradlew build -Pladrillo.java=21 -Pabanico.java=21   # or 17, 25 with OpenJFX (Abanico, built with it, has its own setting)
+./gradlew build -Pladrillo.java=21      # or 17, 25 with OpenJFX
 ./gradlew :ladrillo-workbench:run       # the workbench
 ```
+
+To work on Abanico at the same time, build it from a clone instead: `-Pabanico.source=../abanico` (and `-Pabanico.java=` the
+same as `-Pladrillo.java`, as that build has its own setting).
 
 | Module | What it is |
 |---|---|

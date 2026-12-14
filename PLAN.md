@@ -35,8 +35,7 @@ the logo is the L of bricks).
    and pseudo-classes documented. Colours are looked up from Modena's `-fx-accent`, `-fx-base` and `-fx-background`, so a
    component fits any app; the Ladrillo palette (`-ladrillo-*`) is an optional theme the site and the demos use.
 4. **Accessible by default**: keyboard use for everything, a visible keyboard focus (`:key-focus`), accessible roles and text.
-5. **Built in Abanico first.** A `ladrillo-workbench` module (the Abanico Gradle plugin, through `includeBuild("../abanico")`
-   until Abanico is on Maven Central; CI checks out vimagox/abanico beside it). The component itself is written in `ladrillo`, in
+5. **Built in Abanico first.** A `ladrillo-workbench` module (the Abanico Gradle plugin and libraries, from Maven Central). The component itself is written in `ladrillo`, in
    its final package (Ladrillo is already the library, so there is nothing to promote); the workbench holds its variants and
    checks. A component is released only when every variant passes and a person has tried it there and accepted its look.
 7. **The look is checked from styles, not pictures.** Approved pictures prove a look is unchanged, not that it is right,
@@ -155,7 +154,7 @@ Control and VisualVM.
    their style tests in the workbench; their looks wait for a person.
 3. **The site**: landing page, a page per component (its variants as pictures, its API, its style classes), and the catalog.
 4. **Maven Central**: needs the `co.vimagox` namespace verified (a DNS TXT record on vimagox.co, which is on Cloudflare),
-   a signing key, and Abanico published first or at the same time. With it, the jars carry their sources (`withSourcesJar()`,
+   a signing key (both done for Abanico, which is on Central since 0.1.0). With it, the jars carry their sources (`withSourcesJar()`,
    for Abanico's Source tab), and the variants are published as `ladrillo-variants`, from a module of their own, so another
    app's workbench shows Ladrillo's components in a group of their own (each variant set already names its `library()`).
 5. **0.2 to 0.4**, and the first `ladrillo-plot`.

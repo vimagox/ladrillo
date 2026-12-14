@@ -2,8 +2,8 @@
 junit4 = "4.13.2"
 hamcrest = "2.2"
 testfx = "4.0.18"
-# Abanico, from its sources (includeBuild) until it is on Maven Central
-abanico = "0.1.0-SNAPSHOT"
+# Abanico, from Maven Central (-Pabanico.source=../abanico builds it from a clone instead)
+abanico = "0.1.0"
 
 [libraries]
 junit4 = { module = "junit:junit", version.ref = "junit4" }
@@ -12,3 +12,6 @@ testfx-core = { module = "org.testfx:testfx-core", version.ref = "testfx" }
 testfx-junit = { module = "org.testfx:testfx-junit", version.ref = "testfx" }
 abanico-app = { module = "co.vimagox.abanico:abanico-app", version.ref = "abanico" }
 abanico-test = { module = "co.vimagox.abanico:abanico-test", version.ref = "abanico" }
+
+[plugins]
+abanico = { id = "co.vimagox.abanico", version.ref = "abanico" }

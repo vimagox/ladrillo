@@ -32,15 +32,10 @@ jobs:
       run:
         working-directory: ladrillo
     steps:
-      # Ladrillo, and Abanico beside it: the build includes ../abanico (its libraries and its Gradle plugin) until Abanico
-      # is on Maven Central.
+      # Abanico (its libraries and its Gradle plugin) comes from Maven Central
       - uses: actions/checkout@v5
         with:
           path: ladrillo
-      - uses: actions/checkout@v5
-        with:
-          repository: vimagox/abanico
-          path: abanico
       # The JDK the build compiles and tests with (a Gradle toolchain, found by its JAVA_HOME_<n>_X64)...
       - uses: actions/setup-java@v5
         with:
@@ -53,13 +48,12 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v5
-      # abanico.java too: the included Abanico build takes its own Java setting (8 by default), and only one JDK is here
       - name: Build and test
-        run: ./gradlew build -Pladrillo.java=${{ matrix.java }} -Pabanico.java=${{ matrix.java }} -Porg.gradle.java.installations.auto-download=false --continue
+        run: ./gradlew build -Pladrillo.java=${{ matrix.java }} -Porg.gradle.java.installations.auto-download=false --continue
       - name: The workbench's variants, checked by Abanico
         run: >
           ./gradlew :ladrillo-workbench:abanicoCheck :ladrillo-workbench:abanicoManifest
-          -Pladrillo.java=${{ matrix.java }} -Pabanico.java=${{ matrix.java }} -Porg.gradle.java.installations.auto-download=false
+          -Pladrillo.java=${{ matrix.java }} -Porg.gradle.java.installations.auto-download=false
       - name: The site (vimagox.co/ladrillo)
         if: matrix.java == 21
         run: |

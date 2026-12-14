@@ -23,9 +23,9 @@ component is, the layers, the names) and `PLAN.md` (what comes when) before writ
 ## Build
 
 - Gradle runs on Java 17 to 25 (the wrapper is Gradle 9): `JAVA_HOME` must be one of them, whatever `-Pladrillo.java` says.
-- `./gradlew build` builds and tests on Java 8; `-Pladrillo.java=17|21|25` on OpenJFX, with the same
-  `-Pabanico.java=...` for the included Abanico build (it defaults to 8). Abanico must be cloned beside this
-  repository (`../abanico`): its libraries and Gradle plugin are included builds.
+- `./gradlew build` builds and tests on Java 8; `-Pladrillo.java=17|21|25` on OpenJFX. Abanico (its libraries and Gradle
+  plugin) comes from Maven Central, at the version in `gradle/libs.versions.toml`; `-Pabanico.source=../abanico` builds it
+  from a clone instead, with the same `-Pabanico.java=...` as `-Pladrillo.java` (that build defaults to 8).
 - `ladrillo` is the library and its behaviour tests (no dependency on Abanico, even in tests); `ladrillo-workbench` holds
   only the variants, the Abanico checks and the style tests (`./gradlew :ladrillo-workbench:run` opens it). No promote
   step: the code is already home.
