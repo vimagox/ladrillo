@@ -33,7 +33,7 @@ jobs:
         working-directory: ladrillo
     steps:
       # Abanico (its libraries and its Gradle plugin) comes from Maven Central
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           path: ladrillo
       # The JDK the build compiles and tests with (a Gradle toolchain, found by its JAVA_HOME_<n>_X64)...
@@ -90,7 +90,7 @@ jobs:
         with:
           name: site
           path: site
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           repository: vimagox/vimagox.co
           ssh-key: ${{ secrets.VIMAGOX_CO_DEPLOY_KEY }}
