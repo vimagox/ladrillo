@@ -32,7 +32,17 @@ signing.gnupg.passphrase=<its passphrase>
 ## Each release
 
 1. Make sure `main` is green on every Java version in CI, and that every component going out has been tried in the workbench and its
-   look accepted by a person (`AGENTS.md`): its box ticked in the release's list (`RELEASE-0.1.md` for 0.1).
+   look accepted by a person (`AGENTS.md`). A person accepts a component on its page in the workbench (Accept), which keeps its
+   look's fingerprint in `ladrillo-workbench/abanico/accepted.txt`; the release's list of components is
+   `ladrillo-workbench/abanico/0.1.txt`. The gate says what is accepted, what changed since and what is left:
+
+   ```sh
+   ./gradlew :ladrillo-workbench:abanicoAccepted           # the report
+   ./gradlew :ladrillo-workbench:abanicoRequireAccepted    # fails unless the list is accepted and unchanged
+   ```
+
+   0.1.0 does not depend on the gate: its looks were accepted by hand on 2026-12-13, with `RELEASE-0.1.md` as the record.
+   From 0.1.1 on, a release goes out only when `abanicoRequireAccepted` passes.
 2. **Rehearse it, as a user would.** The user docs speak of the released version from Maven Central only; the candidate goes to Maven
    local under that same version, unsigned, and a project of yours follows the docs word for word:
 

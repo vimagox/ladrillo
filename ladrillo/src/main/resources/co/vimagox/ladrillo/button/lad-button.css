@@ -32,11 +32,11 @@
     -fx-background-color: -fx-shadow-highlight-color, -fx-outer-border, -fx-inner-border, -fx-body-color;
 }
 
-/* a link in the text: the accent, darker than Modena's hyperlink so it reads at 4.5:1 */
+/* a link in the text: the accent, darker than Modena's hyperlink so it reads at 4.5:1; lighter on a dark background */
 .lad-button.link,
 .lad-toggle-button.link {
     -fx-background-color: transparent;
-    -fx-text-fill: derive(-fx-accent, -30%);
+    -fx-text-fill: ladder(-fx-background, derive(-fx-accent, 45%) 49%, derive(-fx-accent, -30%) 50%);
     -fx-padding: 0.166667em 0.25em;
     -fx-cursor: hand;
 }

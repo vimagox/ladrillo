@@ -42,9 +42,23 @@ and a look for each state. [Using the fields](using-fields.md) has the rest.
 
 ## The look
 
-Every component brings its own stylesheet and looks up Modena's `-fx-accent`, `-fx-base` and `-fx-background`, so a
-dark theme or a colour of your own reaches it with nothing more to do. The Ladrillo palette, the colours of this site, is
-optional, for a whole scene:
+Ladrillo ships no themes: your app's theme is yours to bring, and the components follow it. Each one brings its own
+stylesheet and looks up Modena's colours, so the stylesheet of your light or dark theme reaches every component with
+nothing more to do. A dark theme sets at least these, on `.root`:
+
+```css
+.root {
+    -fx-base: #2B2B2B;                        /* controls */
+    -fx-background: #1E1E1E;                  /* windows and panes */
+    -fx-control-inner-background: #252525;    /* the inside of fields, lists and cards */
+    -fx-selection-bar-non-focused: #3A3A3A;   /* a selected row in a list that is not focused */
+}
+```
+
+The components also read `-fx-accent`, `-fx-focus-color` and the text colours Modena derives from these. The stylesheet
+above is the one Ladrillo's own checks run every component in; it is an example, not a theme Ladrillo ships.
+
+The Ladrillo palette, the colours of this site, is optional, for a whole scene:
 
 ```java
 scene.getStylesheets().add(LadTextField.class.getResource("/co/vimagox/ladrillo/ladrillo.css").toExternalForm());

@@ -159,6 +159,8 @@ Control and VisualVM.
 
 ## Questions
 
+- Themes: should Ladrillo ship light, dark and high-contrast stylesheets, or only document the looked-up colours an app's
+  own theme sets (as 0.1 does)? For after 0.1.
 - The direction (`design/direction.md`): agreed as written?
 - The first schema: what a field description must hold, gathered from a real app (`design/briefs/metadata-needs.md`,
   the result in `design/metadata-needs.md`).

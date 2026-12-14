@@ -149,6 +149,7 @@ public final class LadSearchFieldVariants implements VariantSet {
     private static Text piece(String s, boolean bold, boolean matches) {
         Text t = new Text(s);
         t.setFont(Font.font(Font.getDefault().getFamily(), bold ? FontWeight.BOLD : FontWeight.NORMAL, Font.getDefault().getSize()));
+        t.setStyle("-fx-fill: -fx-text-background-color;");   // the theme's text, light on a dark background
         t.setOpacity(matches ? 1 : 0.45);
         return t;
     }
