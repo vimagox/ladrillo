@@ -29,6 +29,28 @@ The docs and every component in all its variants are at [vimagox.co/ladrillo](ht
 [`design/direction.md`](design/direction.md) says what Ladrillo is and how its components are layered;
 [`PLAN.md`](PLAN.md) says what comes when.
 
+## Quick start
+
+You need git and a JDK 17, 21 or 25 as your `java` (`java -version` says which).
+
+```sh
+git clone https://github.com/vimagox/ladrillo.git
+cd ladrillo
+./gradlew :ladrillo-workbench:run -Pladrillo.java=25
+```
+
+With Java 17 or 21, put 17 or 21 in place of 25. The first run takes a few minutes while Gradle downloads what it needs;
+then the workbench opens with every component in all its variants. Open Controls, Fields, `LadTextField` in its tree and type in a field.
+
+With an agent, in that folder:
+
+```text
+Read docs/getting-started.md and docs/using-fields.md. Then, in a new folder next to this one, make a small JavaFX app that takes co.vimagox.ladrillo:ladrillo:0.1.0 from Maven Central and shows a form for a Parcel class of its own (a name, a weight in kg, a fragile check box) made of Ladrillo fields, and run it.
+```
+
+Next, to use Ladrillo in your app: [`docs/getting-started.md`](docs/getting-started.md). With no terminal at hand, every
+component is online at [vimagox.co/ladrillo/catalog](https://vimagox.co/ladrillo/catalog/).
+
 ## Building
 
 Ladrillo is built with [Abanico](https://github.com/vimagox/abanico), the workbench where each component is shown in all its
@@ -56,6 +78,10 @@ same as `-Pladrillo.java`, as that build has its own setting).
 
 `ladrillo`, `ladrillo-plot` and `ladrillo-variants` are published to Maven Central in the group `co.vimagox.ladrillo`: see
 [`RELEASING.md`](RELEASING.md).
+
+Ladrillo's siblings are [Huella](https://vimagox.co/huella/), which records what a person does in a JavaFX app as readable steps and
+plays them back, and [Cimiento](https://vimagox.co/cimiento/), a command line that makes a JavaFX app with Ladrillo, Huella
+and Abanico wired together.
 
 ## License
 

@@ -260,8 +260,10 @@ public final class PlotVariants implements VariantSet {
             };
             apply.run();
             limits.addListener(o -> apply.run());
+            // the theme's colour until a colour of its own is chosen
+            javafx.beans.property.BooleanProperty own = ctx.bool("Reference line in a colour of its own", false);
             ObjectProperty<Color> c = ctx.color("Reference colour", Color.web("#5a5a5a"));
-            target.colorProperty().bind(c);
+            target.colorProperty().bind(javafx.beans.binding.Bindings.when(own).then(c).otherwise((Color) null));
             StackPane box = new StackPane(p);
             box.setPadding(new Insets(12));
             box.setPrefSize(640, 420);

@@ -12,6 +12,13 @@ abanico {
     title.set("Ladrillo")
     // looks are checked from resolved styles in :ladrillo's tests (PLAN.md, item 7): abanicoCheck checks builds and accessibility
     pictures.set(false)
+    // the accessibility rules also in a dark theme and at twice the text size
+    themes.put("Dark", "/co/vimagox/ladrillo/workbench/dark.css")
+    textScales.add(2.0)
+    // a person accepts each component in the workbench (abanico/accepted.txt); a release requires its list accepted and unchanged
+    accepted.set("abanico/accepted.txt")
+    toAccept.put("0.1", "abanico/0.1.txt")
+    requireAccepted.add("0.1")
 }
 
 dependencies {
@@ -48,6 +55,8 @@ application {
 
 tasks.named<JavaExec>("run") {
     workingDir = projectDir
+    // who accepts, as the public repository and catalog show it: a public handle, never the machine's user name
+    systemProperty("abanico.approver", providers.gradleProperty("abanico.approver").getOrElse("vimagox"))
     javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(ladrilloJava)) })
     if (ladrilloJava >= 9) {
         // OpenJFX is compileOnly in the library: the app (here, the workbench) brings it

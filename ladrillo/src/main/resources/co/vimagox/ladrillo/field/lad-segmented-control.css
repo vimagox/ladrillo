@@ -15,8 +15,15 @@
 .lad-segmented-control:invalid > .segments > .segment {
     -fx-outer-border: -lad-invalid;
     -fx-body-color: -lad-invalid-tint;
+    -fx-text-base-color: ladder(-lad-invalid-tint, -fx-light-text-color 45%, -fx-dark-text-color 46%);
     -fx-focus-color: -lad-invalid;
     -fx-faint-focus-color: transparent;
+}
+
+/* the chosen segment keeps Modena's body, so its text follows that body again */
+.lad-segmented-control:invalid > .segments > .segment:selected {
+    -fx-text-base-color: ladder(-fx-color, -fx-light-text-color 45%, -fx-dark-text-color 46%, -fx-dark-text-color 59%,
+            -fx-mid-text-color 60%);
 }
 
 /* a check warns: every segment's border and the focus ring */
@@ -38,6 +45,7 @@
 /* Modena's chosen segment is a highlight, a border and a body drawn from -fx-color: the body is the pending fill */
 .lad-segmented-control:pending > .segments > .segment:selected {
     -fx-background-color: -fx-shadow-highlight-color, -fx-outer-border, -lad-pending;
+    -fx-text-base-color: ladder(-lad-pending, -fx-light-text-color 45%, -fx-dark-text-color 46%);
 }
 
 /* a menu segment: a small arrow after its word */
@@ -50,7 +58,7 @@
     -fx-max-height: 4;
 }
 
-/* tiles: apart, the picture above the word, the chosen one with an accent edge and a pale fill */
+/* tiles: apart, the picture above the word, the chosen one with an accent edge and a pale fill (a deep one on a dark background) */
 .lad-segmented-control:tiles > .segments {
     -fx-hgap: 8;
     -fx-vgap: 8;
@@ -63,14 +71,15 @@
 }
 
 .lad-segmented-control:tiles > .segments > .segment:selected {
-    -fx-background-color: -fx-accent, derive(-fx-accent, 96%);
+    -fx-background-color: -fx-accent, ladder(-fx-background, derive(-fx-accent, -70%) 49%, derive(-fx-accent, 96%) 50%);
     -fx-background-insets: 0, 2;
     -fx-background-radius: 4, 2;
     -fx-text-fill: -fx-text-background-color;
 }
 
 .lad-segmented-control:tiles > .segments > .segment:selected:focused {
-    -fx-background-color: -fx-faint-focus-color, -fx-accent, derive(-fx-accent, 96%);
+    -fx-background-color: -fx-faint-focus-color, -fx-accent, ladder(-fx-background, derive(-fx-accent, -70%) 49%,
+            derive(-fx-accent, 96%) 50%);
     -fx-background-insets: -2, 0, 2;
     -fx-background-radius: 6, 4, 2;
 }

@@ -26,8 +26,7 @@ dependencies {
 </dependency>
 ```
 
-0.1.0 is on its way to Maven Central. Until it is there, build it from the repository with `./gradlew publishToMavenLocal`
-and add `mavenLocal()` to your repositories.
+Ladrillo is on Maven Central: `mavenCentral()` among your repositories is all it takes.
 
 ## A first field
 
@@ -42,9 +41,23 @@ and a look for each state. [Using the fields](using-fields.md) has the rest.
 
 ## The look
 
-Every component brings its own stylesheet and looks up Modena's `-fx-accent`, `-fx-base` and `-fx-background`, so a
-dark theme or a colour of your own reaches it with nothing more to do. The Ladrillo palette, the colours of this site, is
-optional, for a whole scene:
+Ladrillo ships no themes: your app's theme is yours to bring, and the components follow it. Each one brings its own
+stylesheet and looks up Modena's colours, so the stylesheet of your light or dark theme reaches every component with
+nothing more to do. A dark theme sets at least these, on `.root`:
+
+```css
+.root {
+    -fx-base: #2B2B2B;                        /* controls */
+    -fx-background: #1E1E1E;                  /* windows and panes */
+    -fx-control-inner-background: #252525;    /* the inside of fields, lists and cards */
+    -fx-selection-bar-non-focused: #3A3A3A;   /* a selected row in a list that is not focused */
+}
+```
+
+The components also read `-fx-accent`, `-fx-focus-color` and the text colours Modena derives from these. The stylesheet
+above is the one Ladrillo's own checks run every component in; it is an example, not a theme Ladrillo ships.
+
+The Ladrillo palette, the colours of this site, is optional, for a whole scene:
 
 ```java
 scene.getStylesheets().add(LadTextField.class.getResource("/co/vimagox/ladrillo/ladrillo.css").toExternalForm());
@@ -56,17 +69,18 @@ look section at the end of each guide lists its parts, its pseudo-classes and th
 ## Try them first
 
 Every component is shown in all its variants in [the catalog](https://vimagox.co/ladrillo/catalog/). To try them running, in light and dark, with
-the keyboard alone and with larger text, open Ladrillo's workbench:
+the keyboard alone and with larger text, open Ladrillo's workbench. You need git and a JDK 17, 21 or 25 as your `java`; put its
+number in place of 25:
 
 ```sh
 git clone https://github.com/vimagox/ladrillo.git
 cd ladrillo
-./gradlew :ladrillo-workbench:run                          # Java 8
-./gradlew :ladrillo-workbench:run -Pladrillo.java=21       # or 17, 25 with OpenJFX
+./gradlew :ladrillo-workbench:run -Pladrillo.java=25       # or 17, 21: OpenJFX comes from Maven Central
+./gradlew :ladrillo-workbench:run                          # Java 8, with a JDK 8 that bundles JavaFX installed too
 ```
 
 If your app has an [Abanico](https://vimagox.co/abanico/) workbench of its own, add
-`co.vimagox.ladrillo:ladrillo-variants` to it and Ladrillo's components show beside yours, in a group of their own.
+`co.vimagox.ladrillo:ladrillo-variants:0.1.0` to it and Ladrillo's components show beside yours, in a group of their own.
 
 ## Where to go next
 

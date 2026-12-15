@@ -1,7 +1,7 @@
-# 0.1: what goes out, and whose look is accepted
+# 0.1: what went out, and whose look is accepted
 
-Every component Ladrillo has goes out in 0.1: the fields, feedback and overlays planned for it (`PLAN.md`), and the
-layout, navigation, trees, windows, diagnostics, text and the plot built since, as the jar holds them all. Each is to be
+Every one of Ladrillo's components came out in 0.1: the fields, feedback and overlays planned for it (`PLAN.md`), and the
+layout, navigation, trees, windows, diagnostics, text and the plot built since, as the jar holds them all. Each was
 tried in the workbench
 (`./gradlew :ladrillo-workbench:run`, with `-Pladrillo.java=17|21|25` for OpenJFX) and its look accepted by a person: in
 light and dark, with the keyboard alone, and with larger text. Agents never tick a box here.
@@ -99,8 +99,8 @@ own.
 |---|---|---|---|---|---|
 | [x] | `LadPlot` | Display › Plots | 8 | `LadPlotStyleTest` | many samples, live, shared ranges, hover and measurement lines, limits, light and dark |
 
-0.1's plan: 27 components, 74 variants; with the rest of the jar and the plot, every one of the workbench's 106.
+0.1 in numbers: 47 components, with every one of the workbench's 103 variants.
 
-## Before the release, besides the boxes
+## At the release, besides the boxes
 
-- `ladrillo`, `ladrillo-plot` and `ladrillo-variants` go out together, at 0.1.0 (`RELEASING.md`).
+- `ladrillo`, `ladrillo-plot` and `ladrillo-variants` went out together, at 0.1.0, on Maven Central (`RELEASING.md`).
