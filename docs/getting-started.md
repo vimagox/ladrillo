@@ -69,13 +69,14 @@ look section at the end of each guide lists its parts, its pseudo-classes and th
 ## Try them first
 
 Every component is shown in all its variants in [the catalog](https://vimagox.co/ladrillo/catalog/). To try them running, in light and dark, with
-the keyboard alone and with larger text, open Ladrillo's workbench:
+the keyboard alone and with larger text, open Ladrillo's workbench. You need git and a JDK 17, 21 or 25 as your `java`; put its
+number in place of 25:
 
 ```sh
 git clone https://github.com/vimagox/ladrillo.git
 cd ladrillo
-./gradlew :ladrillo-workbench:run                          # Java 8
-./gradlew :ladrillo-workbench:run -Pladrillo.java=21       # or 17, 25 with OpenJFX
+./gradlew :ladrillo-workbench:run -Pladrillo.java=25       # or 17, 21: OpenJFX comes from Maven Central
+./gradlew :ladrillo-workbench:run                          # Java 8, with a JDK 8 that bundles JavaFX installed too
 ```
 
 If your app has an [Abanico](https://vimagox.co/abanico/) workbench of its own, add

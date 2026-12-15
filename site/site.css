@@ -104,6 +104,37 @@ pre { margin: 0 0 20px; padding: 16px 18px; overflow: auto; background: var(--co
   line-height: 1.55; }
 :not(pre) > code { padding: 1px 5px; background: var(--code-bg); border-radius: 4px; }
 
+/* the quick start: a terminal, dark in every theme; the prompts are drawn, so a copy gives the commands alone */
+.quick-start { max-width: 760px; margin-top: 36px; }
+.quick-start .needs { margin: 0 0 10px; font-weight: 600; }
+.quick-start .next { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+.terminal { --term-bg: var(--brand-ink); --term-ink: #F8F4F4; --term-dim: #B9AFC6; --term-line: #3E3356;
+  margin: 0; background: var(--term-bg); color: var(--term-ink); border: 1px solid var(--term-line); border-radius: 8px; overflow: hidden; }
+.terminal-bar { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--term-line);
+  font: 500 13px/1 var(--body); color: var(--term-dim); }
+.terminal-bar i { width: 10px; height: 10px; border-radius: 50%; background: #5A5068; }
+.terminal-bar > span { margin-left: 10px; }
+.terminal-tabs { display: flex; gap: 2px; margin-left: 10px; align-self: stretch; }
+.terminal-tabs[hidden], .terminal-bar [hidden] { display: none; }
+.terminal button { min-height: 28px; padding: 0 10px; background: none; border: 0; border-radius: 4px; color: var(--term-dim);
+  font: inherit; cursor: pointer; }
+.terminal-tabs button { border-radius: 0; border-bottom: 2px solid transparent; }
+.terminal-tabs button[aria-selected="true"] { color: var(--term-ink); border-bottom-color: var(--orange); }
+.terminal button:hover { color: var(--term-ink); }
+.terminal button:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
+.terminal .terminal-copy { margin-left: auto; border: 1px solid var(--term-line); }
+.terminal pre { margin: 0; padding: 14px 18px; min-height: 8.75rem; overflow-x: auto; white-space: pre; background: none; border: 0; border-radius: 0;
+  color: var(--term-ink); }
+.terminal pre + pre { border-top: 1px solid var(--term-line); }
+.terminal pre[hidden] { display: none; }
+.terminal .terminal-agent { white-space: pre-wrap; }
+.terminal .p::before { content: "$ "; color: var(--term-dim); user-select: none; }
+.terminal .a::before { content: "> "; color: var(--term-dim); user-select: none; }
+.terminal .c { color: var(--term-dim); }
+@media (prefers-color-scheme: dark) {
+  .terminal { --term-bg: #171026; }
+}
+
 /* ---------------------------------------------------------------- docs */
 
 .docs { display: grid; grid-template-columns: 220px minmax(0, 1fr) 200px; gap: 40px; max-width: 1240px; margin: 0 auto; padding: 32px 24px 0; }
