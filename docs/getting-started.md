@@ -79,7 +79,7 @@ cd ladrillo
 ```
 
 If your app has an [Abanico](https://vimagox.co/abanico/) workbench of its own, add
-`co.vimagox.ladrillo:ladrillo-variants` to it and Ladrillo's components show beside yours, in a group of their own.
+`co.vimagox.ladrillo:ladrillo-variants:0.1.0` to it and Ladrillo's components show beside yours, in a group of their own.
 
 ## Where to go next
 

@@ -57,6 +57,10 @@ same as `-Pladrillo.java`, as that build has its own setting).
 `ladrillo`, `ladrillo-plot` and `ladrillo-variants` are published to Maven Central in the group `co.vimagox.ladrillo`: see
 [`RELEASING.md`](RELEASING.md).
 
+Ladrillo's siblings are [Huella](https://vimagox.co/huella/), which records what a person does in a JavaFX app as readable steps and
+plays them back, and [Cimiento](https://vimagox.co/cimiento/), a command line that makes a JavaFX app with Ladrillo, Huella
+and Abanico wired together.
+
 ## License
 
 MIT
