@@ -97,7 +97,7 @@ h1, h2, h3 { font-family: var(--heading); font-weight: 700; letter-spacing: -0.0
 .ways a { font-weight: 600; }
 
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: start; }
-.split h3 { margin: 0 0 8px; font-size: 22px; }
+.split h2, .split h3 { margin: 0 0 8px; font-size: 22px; }
 .split p { color: var(--muted); }
 
 pre { margin: 0 0 20px; padding: 16px 18px; overflow: auto; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
@@ -110,7 +110,7 @@ pre { margin: 0 0 20px; padding: 16px 18px; overflow: auto; background: var(--co
 .quick-start .next { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
 .terminal { --term-bg: var(--brand-ink); --term-ink: #F8F4F4; --term-dim: #B9AFC6; --term-line: #3E3356;
   margin: 0; background: var(--term-bg); color: var(--term-ink); border: 1px solid var(--term-line); border-radius: 8px; overflow: hidden; }
-.terminal-bar { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--term-line);
+.terminal-bar { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 14px; border-bottom: 1px solid var(--term-line);
   font: 500 13px/1 var(--body); color: var(--term-dim); }
 .terminal-bar i { width: 10px; height: 10px; border-radius: 50%; background: #5A5068; }
 .terminal-bar > span { margin-left: 10px; }
