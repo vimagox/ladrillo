@@ -31,25 +31,37 @@ The docs and every component in all its variants are at [vimagox.co/ladrillo](ht
 
 ## Quick start
 
-You need git and a JDK 17, 21 or 25 as your `java` (`java -version` says which).
+Add it to your app, from Maven Central. There is nothing to clone or build:
 
-```sh
-git clone https://github.com/vimagox/ladrillo.git
-cd ladrillo
-./gradlew :ladrillo-workbench:run -Pladrillo.java=25
+```kotlin
+// build.gradle.kts
+implementation("co.vimagox.ladrillo:ladrillo:0.1.0")
 ```
 
-With Java 17 or 21, put 17 or 21 in place of 25. The first run takes a few minutes while Gradle downloads what it needs;
-then the workbench opens with every component in all its variants. Open Controls, Fields, `LadTextField` in its tree and type in a field.
+```java
+import co.vimagox.ladrillo.field.LadTextField;
 
-With an agent, in that folder:
+LadTextField<Double> weight = LadTextField.forDecimal("0.0##", "kg");
+weight.setValue(2.5);       // 2.5, with kg inside the box
+```
+
+The field is a `TextField`: put it anywhere one goes. [Getting started](docs/getting-started.md) has Maven, the look, and how to
+build components of your own on Ladrillo.
+
+With an agent, in your app's folder:
 
 ```text
-Read docs/getting-started.md and docs/using-fields.md. Then, in a new folder next to this one, make a small JavaFX app that takes co.vimagox.ladrillo:ladrillo:0.1.0 from Maven Central and shows a form for a Parcel class of its own (a name, a weight in kg, a fragile check box) made of Ladrillo fields, and run it.
+Add Ladrillo to this app, following https://vimagox.co/ladrillo/docs/getting-started.html and
+https://vimagox.co/ladrillo/docs/using-fields.html: co.vimagox.ladrillo:ladrillo:0.1.0, from Maven Central. Find a field where
+people type a number, make it a LadTextField with its unit and its limits, and run the build. Tell me what changed, and which
+other fields would gain from the same.
 ```
 
-Next, to use Ladrillo in your app: [`docs/getting-started.md`](docs/getting-started.md). With no terminal at hand, every
-component is online at [vimagox.co/ladrillo/catalog](https://vimagox.co/ladrillo/catalog/).
+Other ways to start:
+
+- **You are starting an app**: [Cimiento](https://vimagox.co/cimiento/) makes one with Ladrillo already in it.
+- **You only want to look**: every component is online, in [the catalog](https://vimagox.co/ladrillo/catalog/).
+- **You want to try them running**: open Ladrillo's workbench, from a clone, as [below](#building).
 
 ## Building
 

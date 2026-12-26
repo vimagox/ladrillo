@@ -12,27 +12,37 @@
     </div>
     <p class="versions">Java 8, and Java 11 to 25 with OpenJFX. MIT licensed. 0.1.0 on Maven Central: <code>co.vimagox.ladrillo</code>.</p>
     <div class="quick-start">
-      <p class="needs">Try it now. You need git and a JDK 17, 21 or 25 as your <code>java</code>; with 17 or 21, put it in place of 25.</p>
+      <p class="needs">Add it to your app: one dependency, from Maven Central.</p>
       <figure class="terminal">
         <div class="terminal-bar">
           <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-          <span>Terminal</span>
+          <span>Quick start</span>
           <div class="terminal-tabs" role="tablist" aria-label="Quick start" hidden>
-            <button type="button" role="tab" id="qs-shell-tab" aria-controls="qs-shell" aria-selected="true">Terminal</button>
+            <button type="button" role="tab" id="qs-gradle-tab" aria-controls="qs-gradle" aria-selected="true">Gradle</button>
+            <button type="button" role="tab" id="qs-maven-tab" aria-controls="qs-maven" aria-selected="false" tabindex="-1">Maven</button>
             <button type="button" role="tab" id="qs-agent-tab" aria-controls="qs-agent" aria-selected="false" tabindex="-1">Agent</button>
           </div>
           <button class="terminal-copy" type="button" hidden>Copy</button>
         </div>
-<pre id="qs-shell" role="tabpanel" aria-labelledby="qs-shell-tab"><code><span class="p">git clone https://github.com/vimagox/ladrillo.git</span>
-<span class="p">cd ladrillo</span>
-<span class="p">./gradlew :ladrillo-workbench:run -Pladrillo.java=25</span>
-<span class="c"># a few minutes the first time, then the workbench opens: every component in all its variants</span></code></pre>
-<pre id="qs-agent" role="tabpanel" aria-labelledby="qs-agent-tab" class="terminal-agent"><code><span class="c"># or, in that folder, say this to your coding agent</span>
-<span class="a">Read docs/getting-started.md and docs/using-fields.md. Then, in a new folder next to this one, make a small JavaFX app that takes co.vimagox.ladrillo:ladrillo:0.1.0 from Maven Central and shows a form for a Parcel class of its own (a name, a weight in kg, a fragile check box) made of Ladrillo fields, and run it.</span></code></pre>
+<pre id="qs-gradle" role="tabpanel" aria-labelledby="qs-gradle-tab"><code><span class="c">// build.gradle.kts, in dependencies</span>
+<span class="l">implementation("co.vimagox.ladrillo:ladrillo:0.1.0")</span>
+
+<span class="c">// in your app</span>
+<span class="l">import co.vimagox.ladrillo.field.LadTextField;</span>
+
+<span class="l">LadTextField&lt;Double&gt; weight = LadTextField.forDecimal("0.0##", "kg");</span></code></pre>
+<pre id="qs-maven" role="tabpanel" aria-labelledby="qs-maven-tab"><code><span class="c">&lt;!-- pom.xml, in dependencies --&gt;</span>
+<span class="l">&lt;dependency&gt;</span>
+<span class="l">  &lt;groupId&gt;co.vimagox.ladrillo&lt;/groupId&gt;</span>
+<span class="l">  &lt;artifactId&gt;ladrillo&lt;/artifactId&gt;</span>
+<span class="l">  &lt;version&gt;0.1.0&lt;/version&gt;</span>
+<span class="l">&lt;/dependency&gt;</span></code></pre>
+<pre id="qs-agent" role="tabpanel" aria-labelledby="qs-agent-tab" class="terminal-agent"><code><span class="c"># in your app's folder, say this to your coding agent</span>
+<span class="a">Add Ladrillo to this app, following https://vimagox.co/ladrillo/docs/getting-started.html and https://vimagox.co/ladrillo/docs/using-fields.html: co.vimagox.ladrillo:ladrillo:0.1.0, from Maven Central. Find a field where people type a number, make it a LadTextField with its unit and its limits, and run the build. Tell me what changed, and which other fields would gain from the same.</span></code></pre>
       </figure>
-      <p class="next">In the workbench, open Controls, Fields, <code>LadTextField</code> and type in a field.
-        Next: <a href="{{root}}docs/getting-started.html">use it in your app</a>. No terminal at hand?
-        <a href="{{root}}catalog/">Every component is online</a>.</p>
+      <p class="next">Next: <a href="{{root}}docs/getting-started.html">the look, and components of your own</a>. Just looking?
+        <a href="{{root}}catalog/">Every component is online</a>. Starting an app?
+        <a href="https://vimagox.co/cimiento/">Cimiento</a> makes one with Ladrillo in it.</p>
     </div>
   </div>
 </section>
@@ -190,7 +200,7 @@ document.querySelectorAll('.terminal').forEach(function (t) {
   copy.hidden = false;
   copy.addEventListener('click', function () {
     var panel = t.querySelector('[role=tabpanel]:not([hidden])') || t;
-    var text = Array.prototype.map.call(panel.querySelectorAll('.p, .a'), function (l) { return l.textContent; }).join('\n');
+    var text = Array.prototype.map.call(panel.querySelectorAll('.p, .a, .l'), function (l) { return l.textContent; }).join('\n');
     navigator.clipboard.writeText(text).then(function () {
       copy.textContent = 'Copied';
       setTimeout(function () { copy.textContent = 'Copy'; }, 1500);

@@ -31,6 +31,8 @@ Ladrillo is on Maven Central: `mavenCentral()` among your repositories is all it
 ## A first field
 
 ```java
+import co.vimagox.ladrillo.field.LadTextField;
+
 LadTextField<Double> weight = LadTextField.forDecimal("0.0##", "kg");
 weight.setValue(2.5);                                         // shows 2.5, with kg inside the box
 weight.valueProperty().addListener((o, was, now) -> apply(now));
@@ -38,6 +40,26 @@ weight.valueProperty().addListener((o, was, now) -> apply(now));
 
 The field is a `TextField`: put it anywhere one goes. What it adds is a value of your type, checks with their messages,
 and a look for each state. [Using the fields](using-fields.md) has the rest.
+
+## Where each one is
+
+Each part has a package of its own under `co.vimagox.ladrillo`:
+
+| Package | What is in it |
+|---|---|
+| `field` | the fields (`LadTextField`, `LadComboBox`, `LadSpinner`...), `LadLabel`, `LadInlineEdit`, `LadTreePicker`, `LadFontPicker`, `Fit`, and their `Validators`, `Message` and `Converters` |
+| `submit` | `Submission`, for a value that is sent and answered later |
+| `button` | `LadButton`, `LadToggleButton` |
+| `display` | `LadReadout`, `LadSteadyDigits`, `LadInfoLabel`, `LadSparkline`, `LadHint` |
+| `search` | `LadSearchField`, `SearchResults`, `SearchHighlight`, `TextMatch` |
+| `nav` | `LadViewStack`, `Takeover`, `LadBreadcrumb`, `NavHistory` |
+| `tree` | `LadColumnBrowser`, `TreeSource`, `TreeFeel` |
+| `pane` | `LadCard`, `LadCardGrid`, `LadSidebar`, `LadNoticeBar`, `LadOperationStatus`, `LadStatusPill`, `ScrollFades` |
+| `overlay` | `LadBusyOverlay`, `LadConfirmOverlay`, `LadCoachMark` |
+| `window` | `LadWindowFrame`, `LadSplash`, `WindowGeometry` |
+| `diagnostics` | the monitors and `DiagnosticReport` |
+| `plot` | `LadPlot`, in `ladrillo-plot` |
+| `co.vimagox.ladrillo` itself | `Words`, `Motion`, `Fonts`, `TextZoom`, `KeyFocus`, `Tooltips`, `StateStore` |
 
 ## The look
 
@@ -65,6 +87,51 @@ scene.getStylesheets().add(LadTextField.class.getResource("/co/vimagox/ladrillo/
 
 Each component has a style class of its own (`lad-text-field`, `lad-plot`), so a stylesheet of yours can change it: the
 look section at the end of each guide lists its parts, its pseudo-classes and the colours it looks up.
+
+## Components of your own
+
+Ladrillo's components are generic; your app's are made from them. Compose rather than extend: a pane that holds Ladrillo's parts and
+shows only what your app needs of them.
+
+```java
+import co.vimagox.ladrillo.field.LadTextField;
+import co.vimagox.ladrillo.field.Validators;
+import javafx.beans.property.ObjectProperty;
+import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+
+/** A weight in kg, with its label: required, and at most 30. */
+public class WeightRow extends HBox {
+    private final LadTextField<Double> field = LadTextField.forDecimal("0.0##", "kg");
+
+    public WeightRow(String name) {
+        super(8);
+        getStyleClass().add("weight-row");
+        Label label = new Label(name);
+        label.setLabelFor(field);
+        field.validate("required", Validators.required()).validate("max", Validators.atMost(30));
+        getChildren().addAll(label, field);
+    }
+
+    public ObjectProperty<Double> valueProperty() {
+        return field.valueProperty();
+    }
+}
+```
+
+Such a class can live in your app. For a library of them, with a workbench that shows and checks each one in all its states, start from
+[Abanico's template](https://github.com/vimagox/abanico-template) and add Ladrillo to it:
+
+```kotlin
+// library/build.gradle.kts
+dependencies { api("co.vimagox.ladrillo:ladrillo:0.1.0") }
+
+// workbench/build.gradle.kts, among its dependencies: Ladrillo's components beside yours
+implementation("co.vimagox.ladrillo:ladrillo-variants:0.1.0")
+```
+
+The template's README says how to add a component, by hand or with an agent. None of this needs a clone of Ladrillo; that is for
+changing Ladrillo itself.
 
 ## Try them first
 
