@@ -5,7 +5,7 @@ testfx = "4.0.18"
 # Abanico, from Maven Central (-Pabanico.source=../abanico builds it from a clone instead)
 abanico = "0.2.0"
 # the site's Markdown (:ladrillo-site, never published)
-commonmark = "0.21.0"
+commonmark = "0.33.0"
 
 [libraries]
 junit4 = { module = "junit:junit", version.ref = "junit4" }
