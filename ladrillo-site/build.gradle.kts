@@ -1,4 +1,4 @@
-// Ladrillo's web site (vimagox.co/ladrillo): the landing page and the docs, rendered from site/ and docs/, and the workbench's
+// Ladrillo's web site (vimagox.dev/ladrillo): the landing page and the docs, rendered from site/ and docs/, and the workbench's
 // catalog. Not published. ./gradlew :ladrillo-site:site writes it to ladrillo-site/build/site.
 plugins {
     id("ladrillo-java-library")

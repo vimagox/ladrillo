@@ -54,7 +54,7 @@ jobs:
         run: >
           ./gradlew :ladrillo-workbench:abanicoCheck :ladrillo-workbench:abanicoManifest
           -Pladrillo.java=${{ matrix.java }} -Porg.gradle.java.installations.auto-download=false
-      - name: The site (vimagox.co/ladrillo)
+      - name: The site (vimagox.dev/ladrillo)
         if: matrix.java == 21
         run: ./gradlew :ladrillo-site:site -Pladrillo.java=21 -Porg.gradle.java.installations.auto-download=false
       - name: Keep the site
@@ -70,12 +70,12 @@ jobs:
           name: test-reports-java-${{ matrix.java }}
           path: ladrillo/**/build/reports/tests
 
-  # Publishes the site built by the Java 21 job to vimagox.co/ladrillo: the site's files go into ladrillo/ in the
+  # Publishes the site built by the Java 21 job to vimagox.dev/ladrillo: the site's files go into ladrillo/ in the
   # vimagox/vimagox.co repository, and Vercel deploys that repository's main. Only for pushes to this repository's main,
   # after every Java version passed. VIMAGOX_CO_DEPLOY_KEY is this repository's own deploy key on vimagox.co (a second
   # one beside Abanico's), and can write only there.
   publish:
-    name: Publish vimagox.co/ladrillo
+    name: Publish vimagox.dev/ladrillo
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'vimagox/ladrillo'
     runs-on: ubuntu-latest

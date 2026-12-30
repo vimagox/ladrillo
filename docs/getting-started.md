@@ -135,7 +135,7 @@ changing Ladrillo itself.
 
 ## Try them first
 
-Every component is shown in all its variants in [the catalog](https://vimagox.co/ladrillo/catalog/). To try them running, in light and dark, with
+Every component is shown in all its variants in [the catalog](https://vimagox.dev/ladrillo/catalog/). To try them running, in light and dark, with
 the keyboard alone and with larger text, open Ladrillo's workbench. You need git and a JDK 17, 21 or 25 as your `java`; put its
 number in place of 25:
 
@@ -146,7 +146,7 @@ cd ladrillo
 ./gradlew :ladrillo-workbench:run                          # Java 8, with a JDK 8 that bundles JavaFX installed too
 ```
 
-If your app has an [Abanico](https://vimagox.co/abanico/) workbench of its own, add
+If your app has an [Abanico](https://vimagox.dev/abanico/) workbench of its own, add
 `co.vimagox.ladrillo:ladrillo-variants:0.1.0` to it and Ladrillo's components show beside yours, in a group of their own.
 
 ## Where to go next

@@ -13,7 +13,7 @@ the logo is the L of bricks).
 - Maven `co.vimagox.ladrillo:ladrillo` (and `:ladrillo-plot`), package `co.vimagox.ladrillo`.
 - Java 8 bytecode (`--release 8`), tested on Java 8 (JavaFX bundled with the JDK) and on 17, 21 and 25 (OpenJFX), as Abanico is.
   `-Pladrillo.java` picks the JDK.
-- Site at vimagox.co/ladrillo, built and published by CI the way vimagox.co/abanico is.
+- Site at vimagox.dev/ladrillo, built and published by CI the way vimagox.dev/abanico is.
 - **Words**: every word a component writes itself comes from `Words`, in English and Spanish, with an app's words first
   (`design/words.md`); an English app writes nothing.
 - **Default look**: Modena's colours (`-fx-accent`, `-fx-base`, `-fx-background`), so a component fits any app; the Ladrillo
@@ -145,7 +145,7 @@ Control and VisualVM.
 ## Phases
 
 1. **Skeleton** (done 2026-12-11, but CI and the site, which wait for the first push): the repo, the Gradle build on Java 8/17/21/25, CI, the brand files from the brand book, `README.md`,
-   `AGENTS.md`, the workbench module wired to Abanico, and an empty site at vimagox.co/ladrillo (a second deploy key on
+   `AGENTS.md`, the workbench module wired to Abanico, and an empty site at vimagox.dev/ladrillo (a second deploy key on
    vimagox.co, for this repository's CI).
 2. **0.1**: every component built, each written in `ladrillo` with its variants in `ladrillo-variants` and its style test
    in the workbench: what was planned for 0.1 and what was built since (0.2 to 0.4, the plot), as the jar holds them all.

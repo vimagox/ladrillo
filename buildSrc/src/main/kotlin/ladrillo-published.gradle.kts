@@ -34,7 +34,7 @@ publishing {
         pom {
             name.set(project.name)
             description.set(provider { project.description })
-            url.set("https://vimagox.co/ladrillo/")
+            url.set("https://vimagox.dev/ladrillo/")
             inceptionYear.set("2026")
             licenses {
                 license {

@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
- * Writes Ladrillo's web site, to be served at vimagox.co/ladrillo/ (or anywhere: every link is relative):
+ * Writes Ladrillo's web site, to be served at vimagox.dev/ladrillo/ (or anywhere: every link is relative):
  *
  * <ul>
  *     <li>{@code index.html}: {@code site/index.html} in the page template.</li>
@@ -37,7 +37,7 @@ import java.util.stream.Stream;
  * </ul>
  */
 public final class SiteBuilder {
-    static final String URL = "https://vimagox.co/ladrillo/";
+    static final String URL = "https://vimagox.dev/ladrillo/";
     static final String REPO = "https://github.com/vimagox/ladrillo";
     static final String NAME = "Ladrillo";
     static final String DESCRIPTION = "Ladrillo is an open-source library of generic JavaFX components, a level above the built-in controls, ready to go "
