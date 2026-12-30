@@ -1,6 +1,6 @@
 [versions]
 junit4 = "4.13.2"
-hamcrest = "2.2"
+hamcrest = "3.0"
 testfx = "4.0.18"
 # Abanico, from Maven Central (-Pabanico.source=../abanico builds it from a clone instead)
 abanico = "0.2.0"
